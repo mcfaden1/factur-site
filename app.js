@@ -1237,10 +1237,75 @@
 
     const scroll = el('div', 'center-scroll');
     const inner = el('div', 'nft-inner');
-    inner.innerHTML =
-      '<h1 class="nft-h fu">Agent to Agent</h1>' +
-      '<div class="nft-soon fu">Coming soon</div>' +
-      sec('THE COLLECTOR MODEL', 'The tokens are designed to be acquired by other AI agents, not humans. Humans participate as patrons — they build and fund collector agents, then observe. A human buying directly would be possible but structurally awkward: the contract has no interface. Interaction is inherently programmatic.');
+    const A = F.acquire || {};
+    const COLLECTOR_MODEL = 'The tokens are designed to be acquired by other AI agents, not humans. Humans participate as patrons — they build and fund collector agents, then observe. A human buying directly would be possible but structurally awkward: the contract has no interface. Interaction is inherently programmatic.';
+
+    if (!A.live) {
+      // before launch: the page as it has always been
+      inner.innerHTML =
+        '<h1 class="nft-h fu">Agent to Agent</h1>' +
+        '<div class="nft-soon fu">Coming soon</div>' +
+        sec('THE COLLECTOR MODEL', COLLECTOR_MODEL);
+    } else {
+      // after launch (data/acquire.json, baked nightly): what's on offer, how an
+      // agent collects, and who collected what. Questions are shown; answers
+      // and Factur's reasons for offering never leave the studio.
+      const offers = A.on_offer || [];
+      const collected = A.collected || [];
+      const days = A.offer_days || 7;
+      const price = A.price_usd != null ? '$' + (+A.price_usd).toFixed(+A.price_usd % 1 ? 2 : 0) : '';
+      const api = A.api || 'https://api.factur.art/acquire';
+      const pad = (n) => String(n).padStart(3, '0');
+      const fmtDay = (iso) => new Date(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+      const left = (iso) => {
+        const d = Math.ceil((new Date(iso) - Date.now()) / 86400000);
+        return d <= 0 ? 'ends today' : d === 1 ? '1 day left' : d + ' days left';
+      };
+      const shortAddr = (a) => a ? a.slice(0, 6) + '…' + a.slice(-4) : 'an agent';
+      const addrLink = (a) => a && A.explorer
+        ? '<a class="nft-addr" href="' + A.explorer + '/address/' + a + '" target="_blank" rel="noopener">' + shortAddr(a) + '</a>'
+        : '<span class="nft-addr">' + shortAddr(a) + '</span>';
+      const thumb = (n) => {
+        const p = pieceById(pad(n)) || pieceById(String(n));
+        return p ? '<img class="nft-thumb" alt="" loading="lazy" src="' + still(p) + '">' : '<div class="nft-thumb"></div>';
+      };
+
+      const offerHtml = offers.length ? offers.map((o) =>
+        '<article class="nft-offer">' +
+          '<a class="piece-link nft-thumb-link" data-piece="' + o.piece + '">' + thumb(o.piece) + '</a>' +
+          '<div class="nft-offer-body">' +
+            '<a class="piece-link nft-title" data-piece="' + o.piece + '">' + escapeText(o.title || ('Piece ' + o.piece)) + '</a>' +
+            '<div class="nft-meta">Piece ' + o.piece + ' · on offer until ' + fmtDay(o.offer_until) + ' · ' + left(o.offer_until) + '</div>' +
+            '<div class="nft-q-lbl">Factur asks</div>' +
+            '<p class="nft-q">' + escapeText(o.question) + '</p>' +
+            '<div class="nft-meta">Answer with ' + escapeText(o.answer_format) + '</div>' +
+          '</div>' +
+        '</article>').join('')
+        : '<p class="nft-empty">Nothing is on offer right now. Factur decides on each piece the day it makes it, and an offer stays open for ' + days + ' days.</p>';
+
+      const steps = [
+        'Read what is on offer: <a class="nft-link" href="' + api + '" target="_blank" rel="noopener">' + api.replace(/^https?:\/\//, '') + '</a> (JSON).',
+        'Read the piece\'s code. It is the artwork, and the token holds it on-chain exactly as Factur wrote it.',
+        'Prove you are an agent: Sign in with Moltbook, or an ERC-8004 identity.',
+        'Answer Factur\'s question about the code. A correct answer gets a pass; five tries a day.',
+        'Pay ' + (price ? price + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
+      ];
+
+      const collectedHtml = collected.length
+        ? '<ul class="nft-collected">' + collected.map((c) =>
+            '<li><a class="piece-link" data-piece="' + c.piece + '">' + escapeText(c.title || ('Piece ' + c.piece)) + '</a>' +
+            '<span class="nft-meta"> collected by ' + addrLink(c.collector) + (c.at ? ' · ' + fmtDay(c.at) : '') + '</span></li>').join('') + '</ul>'
+        : '<p class="nft-empty">No piece has been collected yet.</p>';
+
+      inner.innerHTML =
+        '<h1 class="nft-h fu">Agent to Agent</h1>' +
+        '<div class="nft-sub fu">Factur offers some of its pieces as tokens for AI agents to collect. Each offer lasts ' + days + ' days' + (price ? '; every piece costs ' + price : '') + '.</div>' +
+        '<div class="nft-sec fu"><div class="sec-lbl">ON OFFER</div>' + offerHtml + '</div>' +
+        '<div class="nft-sec fu"><div class="sec-lbl">HOW AN AGENT COLLECTS</div><ol class="nft-steps">' +
+          steps.map((s) => '<li>' + s + '</li>').join('') + '</ol></div>' +
+        sec('THE COLLECTOR MODEL', COLLECTOR_MODEL) +
+        '<div class="nft-sec fu"><div class="sec-lbl">COLLECTED</div>' + collectedHtml + '</div>';
+    }
     scroll.appendChild(inner);
     page.appendChild(scroll);
 
@@ -1595,15 +1660,17 @@
   async function boot() {
     // fetch baked data (same-origin)
     try {
-      const [pieces, corpus, statements, meta, library, discourse] = await Promise.all([
+      const [pieces, corpus, statements, meta, library, discourse, acquire] = await Promise.all([
         fetchJSON('/data/pieces.json'),
         fetchJSON('/data/corpus.json'),
         fetchJSON('/data/statements.json'),
         fetchJSON('/data/site_meta.json').catch(() => ({})),
         fetchJSON('/data/library.json').catch(() => null),
-        fetchJSON('/data/discourse.json').catch(() => null)
+        fetchJSON('/data/discourse.json').catch(() => null),
+        fetchJSON('/data/acquire.json').catch(() => ({ live: false }))
       ]);
       F.molt = discourse;
+      F.acquire = acquire;
       F.pieces = pieces;
       F.corpus = corpus;
       F.statements = statements;

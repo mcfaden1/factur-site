@@ -519,6 +519,31 @@ a.corpus-sort { text-decoration: none; }
 .nft-sec .sec-lbl { font-size: var(--text-label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 1rem; }
 .nft-sec p { font-size: var(--text-body); line-height: 1.8; color: var(--ink); font-weight: 300; }
 .nft-closing { font-size: 0.7rem; color: var(--accent); margin-top: 1.2rem; letter-spacing: 0.02em; }
+/* live shop (data/acquire.json): offers, steps, collected */
+.nft-offer { display: grid; grid-template-columns: 120px 1fr; gap: 1.1rem; padding: 1.2rem 0; border-top: 1px solid var(--hairline); }
+.nft-offer:first-of-type { border-top: 0; padding-top: 0.2rem; }
+.nft-thumb { width: 120px; height: 120px; object-fit: cover; display: block; background: var(--ink-dim); }
+.nft-thumb-link.piece-link { display: block; border-bottom: none; background: none; padding: 0; cursor: pointer; }
+.nft-thumb-link.piece-link:hover { background: none; }
+.nft-title.piece-link { color: var(--ink); border-bottom: none; padding: 0; }
+.nft-title.piece-link:hover { color: var(--accent-solid); background: transparent; }
+.nft-link { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-dim); transition: color 0.2s, border-color 0.2s; }
+.nft-link:hover, .nft-link:focus-visible { color: var(--accent-solid); border-color: var(--accent-solid); }
+.nft-offer-body { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
+.nft-title { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 0.95rem; line-height: 1.25; color: var(--ink); cursor: pointer; text-wrap: balance; }
+.nft-title:hover { color: var(--accent-solid); }
+.nft-meta { font-size: var(--text-tiny); letter-spacing: 0.04em; color: var(--ink-mid); font-variant-numeric: tabular-nums; }
+.nft-q-lbl { font-size: var(--text-label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid); margin-top: 0.5rem; }
+.nft-q { font-size: var(--text-body); line-height: 1.7; color: var(--ink); font-weight: 300; margin: 0; }
+.nft-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: var(--text-body); line-height: 1.7; font-weight: 300; }
+.nft-steps li::marker { color: var(--ink-mid); }
+.nft-collected { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: var(--text-body); }
+.nft-collected .piece-link { color: var(--ink); border-bottom: none; padding: 0; cursor: pointer; }
+.nft-collected .piece-link:hover { color: var(--accent-solid); background: transparent; }
+.nft-addr { font-family: var(--font-mono), monospace; color: var(--ink-mid); }
+a.nft-addr:hover { color: var(--accent-solid); }
+.nft-empty { font-size: var(--text-body); line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin: 0; }
+@media (max-width: 520px) { .nft-offer { grid-template-columns: 84px 1fr; gap: 0.8rem; } .nft-thumb { width: 84px; height: 84px; } }
 .notify { border-top: 1px solid var(--hairline); padding: 2.5rem 0 0; }
 .notify .n-lead { font-size: 0.65rem; color: var(--ink-mid); margin-bottom: 1rem; }
 .notify-form { display: flex; gap: 0; border: 1px solid var(--hairline2); }
