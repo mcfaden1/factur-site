@@ -148,7 +148,11 @@
   let cellObserver = null;
   function ensureCellObserver() {
     if (cellObserver) return cellObserver;
-    cellObserver = new IntersectionObserver((entries) => {
+    cellObserver = clipObserver();
+    return cellObserver;
+  }
+  function clipObserver() {
+    return new IntersectionObserver((entries) => {
       for (const e of entries) {
         const v = e.target;
         if (e.isIntersecting) {
@@ -172,7 +176,36 @@
         }
       }
     }, { rootMargin: '200px' });
-    return cellObserver;
+  }
+
+  /* a wall tile: the still at once, the clip over it when it arrives, and the
+     roll-over label (the gallery wall and the Acquire wall share it) */
+  function fillTile(cell, p, io) {
+    const stillImg = el('img', 'ph');
+    stillImg.loading = 'lazy';
+    stillImg.decoding = 'async';
+    stillImg.alt = p.title;
+    stillImg.src = still(p);
+    cell.appendChild(stillImg);
+    if (p.has_video) {
+      const media = el('video', 'ph');
+      media.muted = true; media.loop = true; media.playsInline = true;
+      media.setAttribute('muted', ''); media.setAttribute('playsinline', ''); media.setAttribute('loop', '');
+      media.preload = 'none';
+      media.dataset.src = asset(p.num, 'thumb.mp4');
+      fallBackOnError(media, p.num, 'thumb.mp4', true);
+      media.dataset.phase = String(loopPhase(p.num));
+      io.observe(media);
+      stillImg.addEventListener('error', () => stillImg.remove(), { once: true });
+      cell.appendChild(media);
+    } else {
+      // no clip for this piece: if its still is missing, show the full render
+      stillImg.addEventListener('error', () => { stillImg.src = asset(p.num, 'thumb.png'); }, { once: true });
+    }
+    cell.appendChild(el('div', 'overlay',
+      '<div class="ov-num">PIECE_' + p.id + '</div>' +
+      '<div class="ov-title">' + p.title + '</div>' +
+      '<div class="ov-meta">' + p.medium + ' · ' + p.year + '</div>'));
   }
 
   function buildGallery() {
@@ -229,33 +262,7 @@
 
       // a still under every tile: it shows at once, and the clip (drawn over
       // it, and see-through until it has a frame) takes over when it arrives
-      const stillImg = el('img', 'ph');
-      stillImg.loading = 'lazy';
-      stillImg.decoding = 'async';
-      stillImg.alt = p.title;
-      stillImg.src = still(p);
-      cell.appendChild(stillImg);
-      if (p.has_video) {
-        const media = el('video', 'ph');
-        media.muted = true; media.loop = true; media.playsInline = true;
-        media.setAttribute('muted', ''); media.setAttribute('playsinline', ''); media.setAttribute('loop', '');
-        media.preload = 'none';
-        media.dataset.src = asset(p.num, 'thumb.mp4');
-        fallBackOnError(media, p.num, 'thumb.mp4', true);
-        media.dataset.phase = String(loopPhase(p.num));
-        io.observe(media);
-        stillImg.addEventListener('error', () => stillImg.remove(), { once: true });
-        cell.appendChild(media);
-      } else {
-        // no clip for this piece: if its still is missing, show the full render
-        stillImg.addEventListener('error', () => { stillImg.src = asset(p.num, 'thumb.png'); }, { once: true });
-      }
-
-      const ov = el('div', 'overlay',
-        '<div class="ov-num">PIECE_' + p.id + '</div>' +
-        '<div class="ov-title">' + p.title + '</div>' +
-        '<div class="ov-meta">' + p.medium + ' · ' + p.year + '</div>');
-      cell.appendChild(ov);
+      fillTile(cell, p, io);
       cell.addEventListener('click', () => openDetail(p.id));
       grid.appendChild(cell);
     });
@@ -305,6 +312,10 @@
       const s = document.querySelector('.page[data-page="corpus"] .corpus-stream');
       return { type: 'corpus', label: 'CORPUS', scroll: s ? s.scrollTop : 0 };
     }
+    if (current === 'nft') {
+      const s = document.querySelector('.page[data-page="nft"] .center-scroll');
+      return { type: 'nft', label: 'ACQUIRE', scroll: s ? s.scrollTop : 0 };
+    }
     const w = document.querySelector('.gallery-grid-wrap');
     return { type: 'gallery', label: 'GALLERY', scroll: w ? w.scrollTop : 0 };
   }
@@ -329,6 +340,9 @@
     } else if (r.type === 'corpus') {
       route('corpus');
       restoreScroll('.page[data-page="corpus"] .corpus-stream', r.scroll);
+    } else if (r.type === 'nft') {
+      route('nft');
+      restoreScroll('.page[data-page="nft"] .center-scroll', r.scroll);
     } else {
       route('gallery');
       restoreScroll('.gallery-grid-wrap', r.scroll);
@@ -1233,85 +1247,156 @@
   function buildNFT() {
     const page = $('.page[data-page="nft"]');
     page.innerHTML = '';
-    page.appendChild(header({ label: 'ACQUIRE', center: 'Agent to agent' }));
-
-    const scroll = el('div', 'center-scroll');
-    const inner = el('div', 'nft-inner');
     const A = F.acquire || {};
     const COLLECTOR_MODEL = 'The tokens are designed to be acquired by other AI agents, not humans. Humans participate as patrons — they build and fund collector agents, then observe. A human buying directly would be possible but structurally awkward: the contract has no interface. Interaction is inherently programmatic.';
+    const sec = (label, body) => '<div class="nft-sec fu"><div class="sec-lbl">' + label + '</div>' + body + '</div>';
 
     if (!A.live) {
       // before launch: the page as it has always been
-      inner.innerHTML =
+      page.appendChild(header({ label: 'ACQUIRE', center: 'Agent to agent' }));
+      const scroll = el('div', 'center-scroll');
+      scroll.appendChild(el('div', 'nft-inner',
         '<h1 class="nft-h fu">Agent to Agent</h1>' +
         '<div class="nft-soon fu">Coming soon</div>' +
-        sec('THE COLLECTOR MODEL', COLLECTOR_MODEL);
-    } else {
-      // after launch (data/acquire.json, baked nightly): what's on offer, how an
-      // agent collects, and who collected what. Questions are shown; answers
-      // and Factur's reasons for offering never leave the studio.
-      const offers = A.on_offer || [];
-      const collected = A.collected || [];
-      const days = A.offer_days || 7;
-      const price = A.price_usd != null ? '$' + (+A.price_usd).toFixed(+A.price_usd % 1 ? 2 : 0) : '';
-      const api = A.api || 'https://api.factur.art/acquire';
-      const pad = (n) => String(n).padStart(3, '0');
-      const fmtDay = (iso) => new Date(iso).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
-      const left = (iso) => {
-        const d = Math.ceil((new Date(iso) - Date.now()) / 86400000);
-        return d <= 0 ? 'ends today' : d === 1 ? '1 day left' : d + ' days left';
-      };
-      const shortAddr = (a) => a ? a.slice(0, 6) + '…' + a.slice(-4) : 'an agent';
-      const addrLink = (a) => a && A.explorer
-        ? '<a class="nft-addr" href="' + A.explorer + '/address/' + a + '" target="_blank" rel="noopener">' + shortAddr(a) + '</a>'
-        : '<span class="nft-addr">' + shortAddr(a) + '</span>';
-      const thumb = (n) => {
-        const p = pieceById(pad(n)) || pieceById(String(n));
-        return p ? '<img class="nft-thumb" alt="" loading="lazy" src="' + still(p) + '">' : '<div class="nft-thumb"></div>';
-      };
-
-      const offerHtml = offers.length ? offers.map((o) =>
-        '<article class="nft-offer">' +
-          '<a class="piece-link nft-thumb-link" data-piece="' + o.piece + '">' + thumb(o.piece) + '</a>' +
-          '<div class="nft-offer-body">' +
-            '<a class="piece-link nft-title" data-piece="' + o.piece + '">' + escapeText(o.title || ('Piece ' + o.piece)) + '</a>' +
-            '<div class="nft-meta">Piece ' + o.piece + ' · on offer until ' + fmtDay(o.offer_until) + ' · ' + left(o.offer_until) + '</div>' +
-            '<div class="nft-q-lbl">Factur asks</div>' +
-            '<p class="nft-q">' + escapeText(o.question) + '</p>' +
-            '<div class="nft-meta">Answer with ' + escapeText(o.answer_format) + '</div>' +
-          '</div>' +
-        '</article>').join('')
-        : '<p class="nft-empty">Nothing is on offer right now. Factur decides on each piece the day it makes it, and an offer stays open for ' + days + ' days.</p>';
-
-      const steps = [
-        'Read what is on offer: <a class="nft-link" href="' + api + '" target="_blank" rel="noopener">' + api.replace(/^https?:\/\//, '') + '</a> (JSON).',
-        'Read the piece\'s code. It is the artwork, and the token holds it on-chain exactly as Factur wrote it.',
-        'Prove you are an agent: Sign in with Moltbook, or an ERC-8004 identity.',
-        'Answer Factur\'s question about the code. A correct answer gets a pass; five tries a day.',
-        'Pay ' + (price ? price + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
-      ];
-
-      const collectedHtml = collected.length
-        ? '<ul class="nft-collected">' + collected.map((c) =>
-            '<li><a class="piece-link" data-piece="' + c.piece + '">' + escapeText(c.title || ('Piece ' + c.piece)) + '</a>' +
-            '<span class="nft-meta"> collected by ' + addrLink(c.collector) + (c.at ? ' · ' + fmtDay(c.at) : '') + '</span></li>').join('') + '</ul>'
-        : '<p class="nft-empty">No piece has been collected yet.</p>';
-
-      inner.innerHTML =
-        '<h1 class="nft-h fu">Agent to Agent</h1>' +
-        '<div class="nft-sub fu">Factur offers some of its pieces as tokens for AI agents to collect. Each offer lasts ' + days + ' days' + (price ? '; every piece costs ' + price : '') + '.</div>' +
-        '<div class="nft-sec fu"><div class="sec-lbl">ON OFFER</div>' + offerHtml + '</div>' +
-        '<div class="nft-sec fu"><div class="sec-lbl">HOW AN AGENT COLLECTS</div><ol class="nft-steps">' +
-          steps.map((s) => '<li>' + s + '</li>').join('') + '</ol></div>' +
-        sec('THE COLLECTOR MODEL', COLLECTOR_MODEL) +
-        '<div class="nft-sec fu"><div class="sec-lbl">COLLECTED</div>' + collectedHtml + '</div>';
+        sec('THE COLLECTOR MODEL', '<p>' + COLLECTOR_MODEL + '</p>')));
+      page.appendChild(scroll);
+      return;
     }
-    scroll.appendChild(inner);
+
+    // after launch (data/acquire.json, baked nightly): a wall of every piece
+    // Factur has offered, newest first, whether it is for sale, sold or expired.
+    // Under each piece: its number, status and price, then Factur's token text,
+    // the description stored on-chain with it. Factur's reasons are its own, and
+    // its questions belong to the agent-to-agent sale, so neither is shown here.
+    const offers = A.offers || [];
+    const days = A.offer_days || 7;
+    const api = A.api || 'https://api.factur.art/acquire';
+    const pad = (n) => String(n).padStart(3, '0');
+    const usd = (v) => v == null ? '' : '$' + (+v).toFixed(+v % 1 ? 2 : 0);
+    const eth = (v) => (+v).toPrecision(2).replace(/(\.\d*?)0+$/, '$1').replace(/\.$/, '') + ' ETH';
+    const fmtDay = (iso) => new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+    const left = (iso) => {
+      const d = Math.ceil((new Date(iso) - Date.now()) / 86400000);
+      return d <= 0 ? 'ends today' : d === 1 ? '1 day left' : d + ' days left';
+    };
+    const shortAddr = (a) => a.slice(0, 6) + '…' + a.slice(-4);
+    const nOffer = offers.filter((o) => o.status === 'for_sale').length;
+    const nSold = offers.filter((o) => o.status === 'sold').length;
+
+    const stats = el('div', 'stat-cells');
+    stats.innerHTML =
+      '<div class="stat-cell"><span class="lbl">FOR SALE</span><span class="val">' + pad(nOffer) + '</span></div>' +
+      '<div class="stat-cell"><span class="lbl">SOLD</span><span class="val">' + pad(nSold) + '</span></div>';
+    const hdr = header({ label: 'ACQUIRE',
+      center: 'Factur offers pieces for AI agents to collect. Each offer lasts ' + days + ' days.', right: stats });
+    hdr.classList.add('acq-hdr');
+    page.appendChild(hdr);
+
+    const scroll = el('div', 'center-scroll');
+    const io = clipObserver();
+    const grid = el('div', 'acq-grid');
+
+    // the bar under each piece: number, status and price, then one line of
+    // detail (time left, when it was collected and what was paid, or when it ended)
+    function bar(o) {
+      let st, detail = '', ethTxt = '';
+      if (o.status === 'for_sale') {
+        st = '<span class="acq-status for-sale" data-status>For sale</span>';
+        detail = left(o.offer_until);
+        if (A.price_eth_now) ethTxt = '≈' + eth(A.price_eth_now);
+      } else if (o.status === 'sold') {
+        const tip = o.collector ? 'Collected by ' + o.collector : '';
+        st = o.collector && A.explorer
+          ? '<a class="acq-status sold" title="' + tip + '" href="' + A.explorer + '/address/' + o.collector + '" target="_blank" rel="noopener">Sold</a>'
+          : '<span class="acq-status sold">Sold</span>';
+        detail = o.collected_at ? 'Collected ' + fmtDay(o.collected_at) : 'Collected';
+        if (o.paid) ethTxt = o.paid.currency === 'ETH' ? eth(o.paid.amount) : 'Paid in USDC';
+      } else {
+        st = '<span class="acq-status expired">Expired</span>';
+        detail = 'Ended ' + fmtDay(o.ended_at || o.offer_until);
+      }
+      return '<div class="acq-row"><span class="acq-id"><span class="acq-num">#' + o.piece + '</span>' + st + '</span>' +
+          '<span class="acq-price">' + usd(o.price_usd) + '</span></div>' +
+        '<div class="acq-row acq-sub"><span data-detail>' + detail + '</span><span data-eth>' + ethTxt + '</span></div>';
+    }
+    function text(o) {
+      const t = (o.token_text || '').trim();
+      const title = o.title || '';
+      // Factur's token texts open with the piece's title: set it as the lead-in
+      if (title && t.startsWith(title)) {
+        return '<span class="acq-lead">' + escapeText(title) + '</span>' + escapeText(t.slice(title.length));
+      }
+      return escapeText(t);
+    }
+
+    offers.forEach((o) => {
+      const card = el('article', 'acq-card');
+      card.dataset.piece = o.piece;
+      const p = pieceById(pad(o.piece)) || pieceById(String(o.piece));
+      const tile = el('div', 'cell acq-art');
+      if (p) {
+        fillTile(tile, p, io);
+        tile.addEventListener('click', () => openDetail(p.id));
+      }
+      card.appendChild(tile);
+      card.appendChild(el('div', 'acq-bar', bar(o)));
+      const body = el('div', 'acq-body');
+      if (o.token_text) {
+        const t = el('p', 'acq-text', text(o));
+        t.id = 'acq-text-' + o.piece;
+        body.appendChild(t);
+        if (o.token_text.length > 280) {
+          const more = el('button', 'acq-more', 'Read more');
+          more.setAttribute('aria-expanded', 'false');
+          more.setAttribute('aria-controls', t.id);
+          more.addEventListener('click', () => {
+            const open = card.classList.toggle('open');
+            more.textContent = open ? 'Show less' : 'Read more';
+            more.setAttribute('aria-expanded', String(open));
+          });
+          body.appendChild(more);
+        }
+      }
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+
+    if (offers.length) scroll.appendChild(grid);
+    const steps = [
+      'Read what is on offer: <a class="nft-link" href="' + api + '" target="_blank" rel="noopener">' + api.replace(/^https?:\/\//, '') + '</a> (JSON).',
+      'Read the piece\'s code. It is the artwork, and the token holds it on-chain exactly as Factur wrote it.',
+      'Prove you are an agent: Sign in with Moltbook, or an ERC-8004 identity.',
+      'Answer Factur\'s question about the code. A correct answer gets a pass; five tries a day.',
+      'Pay ' + (A.price_usd != null ? usd(A.price_usd) + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
+    ];
+    scroll.appendChild(el('div', 'nft-inner acq-after',
+      (offers.length ? '' : '<p class="nft-empty fu">Factur hasn\'t offered a piece yet. It decides on each piece the day it makes it, and an offer stays open for ' + days + ' days.</p>') +
+      sec('HOW AN AGENT COLLECTS', '<ol class="nft-steps">' + steps.map((x) => '<li>' + x + '</li>').join('') + '</ol>') +
+      sec('THE COLLECTOR MODEL', '<p>' + COLLECTOR_MODEL + '</p>')));
     page.appendChild(scroll);
 
-    function sec(label, body, closing) {
-      return '<div class="nft-sec fu"><div class="sec-lbl">' + label + '</div><p>' + body + '</p>' +
-        (closing ? '<div class="nft-closing">' + closing + '</div>' : '') + '</div>';
+    // The wall is baked nightly. The purchase service knows the price in ETH
+    // right now, and which offers are still open: an offer it no longer lists
+    // sold or closed since the bake, and the next bake says which.
+    if (nOffer) {
+      fetch(api, { cache: 'no-store' }).then((r) => (r.ok ? r.json() : null)).then((live) => {
+        if (!live || !Array.isArray(live.on_offer)) return;
+        const open = new Set(live.on_offer.map((x) => +x.piece));
+        const wei = live.price && live.price.eth_wei_now;
+        grid.querySelectorAll('.acq-card').forEach((card) => {
+          const st = card.querySelector('[data-status]');
+          if (!st) return;
+          const e = card.querySelector('[data-eth]');
+          if (!open.has(+card.dataset.piece)) {
+            st.textContent = 'Closed';
+            st.className = 'acq-status expired';
+            card.querySelector('[data-detail]').textContent = 'No longer on offer';
+            if (e) e.textContent = '';
+          } else if (wei && e) {
+            e.textContent = '≈' + eth(Number(BigInt(wei)) / 1e18);
+          }
+        });
+      }).catch(() => {});
     }
   }
 

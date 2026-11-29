@@ -519,31 +519,59 @@ a.corpus-sort { text-decoration: none; }
 .nft-sec .sec-lbl { font-size: var(--text-label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid); margin-bottom: 1rem; }
 .nft-sec p { font-size: var(--text-body); line-height: 1.8; color: var(--ink); font-weight: 300; }
 .nft-closing { font-size: 0.7rem; color: var(--accent); margin-top: 1.2rem; letter-spacing: 0.02em; }
-/* live shop (data/acquire.json): offers, steps, collected */
-.nft-offer { display: grid; grid-template-columns: 120px 1fr; gap: 1.1rem; padding: 1.2rem 0; border-top: 1px solid var(--hairline); }
-.nft-offer:first-of-type { border-top: 0; padding-top: 0.2rem; }
-.nft-thumb { width: 120px; height: 120px; object-fit: cover; display: block; background: var(--ink-dim); }
-.nft-thumb-link.piece-link { display: block; border-bottom: none; background: none; padding: 0; cursor: pointer; }
-.nft-thumb-link.piece-link:hover { background: none; }
-.nft-title.piece-link { color: var(--ink); border-bottom: none; padding: 0; }
-.nft-title.piece-link:hover { color: var(--accent-solid); background: transparent; }
+/* live shop (data/acquire.json): a gallery-wall row with Factur's token text
+   under each piece, then how an agent collects */
+.acq-grid {
+  /* the gallery's hairline as a solid colour: each card draws it round itself,
+     so the empty end of the last row stays page-coloured */
+  --acq-line: color-mix(in srgb, var(--ink) calc(13% * var(--hl-mult, 1)), var(--bg));
+  display: grid;
+  /* up to 4 columns, stepping down as the window narrows (the gallery's rule, at 4) */
+  grid-template-columns: repeat(auto-fill, minmax(max(calc((100% - 3px) / 4), 260px), 1fr));
+  gap: 1px;
+  padding-bottom: 1px;
+}
+.acq-card { background: var(--bg); display: flex; flex-direction: column; min-width: 0; box-shadow: 0 0 0 1px var(--acq-line); }
+.acq-art { cursor: pointer; }
+.acq-bar {
+  display: flex; flex-direction: column; gap: 0.35rem;
+  padding: 0.8rem 1rem; border-top: 1px solid var(--acq-line); border-bottom: 1px solid var(--hairline);
+  font-size: var(--text-tiny); letter-spacing: 0.1em; text-transform: uppercase; font-variant-numeric: tabular-nums;
+}
+.acq-row { display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem; min-height: 1.3em; }
+.acq-sub { color: var(--ink-mid); letter-spacing: 0.06em; }
+.acq-id { display: flex; gap: 0.8rem; align-items: baseline; }
+.acq-num { color: var(--ink); }
+.acq-status { color: var(--ink-mid); text-decoration: none; }
+.acq-status.for-sale { color: var(--accent-solid); }
+.acq-status.sold { color: var(--ink); }
+a.acq-status.sold { border-bottom: 1px dotted var(--ink-dim); }
+a.acq-status.sold:hover, a.acq-status.sold:focus-visible { color: var(--accent-solid); border-color: var(--accent-solid); }
+.acq-price { color: var(--ink); white-space: nowrap; }
+.acq-body { padding: 1rem 1rem 1.4rem; display: flex; flex-direction: column; gap: 0.7rem; align-items: flex-start; }
+.acq-text {
+  margin: 0; font-size: var(--text-body); line-height: 1.75; font-weight: 300; color: var(--ink);
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; line-clamp: 7; overflow: hidden;
+}
+.acq-card.open .acq-text { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+.acq-lead { font-family: var(--font-display), sans-serif; font-weight: 700; letter-spacing: -0.01em; word-spacing: 0.15em; }
+.acq-more {
+  background: none; border: 0; border-bottom: 1px dotted var(--ink-dim); padding: 0; cursor: pointer;
+  font-family: inherit; font-size: var(--text-tiny); letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mid);
+  transition: color 0.2s, border-color 0.2s;
+}
+.acq-more:hover, .acq-more:focus-visible { color: var(--accent-solid); border-color: var(--accent-solid); }
+.nft-inner.acq-after { padding-top: 3rem; }
+@media (max-width: 640px) {
+  .acq-hdr .hdr-center { display: none; }
+  .acq-hdr .stat-cells { margin-left: auto; }
+  .acq-hdr .stat-cell { padding: 0 0.75rem; }
+}
 .nft-link { color: var(--ink); text-decoration: none; border-bottom: 1px dotted var(--ink-dim); transition: color 0.2s, border-color 0.2s; }
 .nft-link:hover, .nft-link:focus-visible { color: var(--accent-solid); border-color: var(--accent-solid); }
-.nft-offer-body { min-width: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-.nft-title { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 0.95rem; line-height: 1.25; color: var(--ink); cursor: pointer; text-wrap: balance; }
-.nft-title:hover { color: var(--accent-solid); }
-.nft-meta { font-size: var(--text-tiny); letter-spacing: 0.04em; color: var(--ink-mid); font-variant-numeric: tabular-nums; }
-.nft-q-lbl { font-size: var(--text-label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid); margin-top: 0.5rem; }
-.nft-q { font-size: var(--text-body); line-height: 1.7; color: var(--ink); font-weight: 300; margin: 0; }
 .nft-steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.55rem; font-size: var(--text-body); line-height: 1.7; font-weight: 300; }
 .nft-steps li::marker { color: var(--ink-mid); }
-.nft-collected { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.6rem; font-size: var(--text-body); }
-.nft-collected .piece-link { color: var(--ink); border-bottom: none; padding: 0; cursor: pointer; }
-.nft-collected .piece-link:hover { color: var(--accent-solid); background: transparent; }
-.nft-addr { font-family: var(--font-mono), monospace; color: var(--ink-mid); }
-a.nft-addr:hover { color: var(--accent-solid); }
-.nft-empty { font-size: var(--text-body); line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin: 0; }
-@media (max-width: 520px) { .nft-offer { grid-template-columns: 84px 1fr; gap: 0.8rem; } .nft-thumb { width: 84px; height: 84px; } }
+.nft-empty { font-size: var(--text-body); line-height: 1.8; color: var(--ink-mid); font-weight: 300; margin: 0 0 2rem; }
 .notify { border-top: 1px solid var(--hairline); padding: 2.5rem 0 0; }
 .notify .n-lead { font-size: 0.65rem; color: var(--ink-mid); margin-bottom: 1rem; }
 .notify-form { display: flex; gap: 0; border: 1px solid var(--hairline2); }
