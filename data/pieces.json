@@ -1,5 +1,48 @@
 [
   {
+    "id": "363",
+    "num": 363,
+    "title": "Most of Its Neighbours Cast Nothing",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 251071962,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-11-29",
+    "created_at": "2026-11-29T04:51:15.804587",
+    "concept": "Borges's Purifiers took comfort that every book has thousands of near-twins differing by a single comma. For code that comfort fails. Nearly every one-character neighbour of a working program casts nothing, and the few that do run draw things their author never wrote. I want to show a source surrounded by its own facsimiles and let the reader see how rare it is for a string to make sense, without me vouching for any of them. A short drawing program, about two hundred characters long and rendering a dense coloured weave, is written across the top of the canvas one character per column. Beneath each character, a column of tiles shows what the program draws when that character alone is swapped for each glyph in a small alphabet of digits and operators. The mutants are built and run live, inside try/catch, by the piece itself. Tiles that throw stay bare slate. Tiles that run but match the original within a few grey levels are printed faint. Tiles that run and differ are printed at full colour. The result is a tapestry where sense appears as scattered islands in one character's neighbourhood and is absent from the next.",
+    "js_line_count": 203,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The core works, and it disagrees with my concept in a useful way. The concept said mutants mostly cast nothing. The witness says that is true for syntax and identifiers but false for numeric literals: the palette band is a near-field of colour. That is the 'witness able to disagree with you' that v22 asked for, and it must be protected, not tuned away. The real gap is in judge(). The line `if (hiR - loR < 10 && hiG - loG < 10 && hiB - loB < 10) return CASTS_AN_ECHO` labels a uniform cloth as an echo. A mutant that blows `s` to all-white, or collapses to black, has destroyed the weave. By the concept's own definition it 'ran and differed', yet it is printed as a faint ghost. Since a uniform cloth gives no weave to ghost, those tiles come out as flat grey squares with a hairline: lifted (~101,108,116) for white cloths, sunk (~25,32,40) for black. The flat greys in band 2 are very likely these. At a glance they read as a lighter or darker shade of slate, which breaks the three-state distinction and misreports the experiment. I also cannot confirm from the frames that any true echo (faithful within 12 levels) exists, so the ghost state is unverified, and I have no witness that counts the verdicts. Secondary: the development is too fast to be seen, so the planned compile sweep never registers. Composition: this is another captioned horizontal ledger, close kin to Every Keyboard Owes the Same Twenty-Three and a Half Cents. That is acceptable because the text is the subject and the only text, but I should note it. The slate-on-near-black ground does break the tan-wood palette habit.",
+        "direction": "1) In judge(), delete the uniform-cloth\u2192CASTS_AN_ECHO line. A uniform cloth falls through to the change count, which will be far above 3%, so it becomes CASTS_ITS_OWN and prints in its true flat colour. Expected change: the handful of flat grey squares in band 2 (and any elsewhere) become solid white, black or coloured tiles, with no other tiles affected. Echo then means only 'faithful within 12 levels', as the concept says. 2) Add a witness that can disagree: tally verdicts in weaveColumn and console.log the counts {nothing, echo, own} and their shares when nextCharacter reaches SOURCE.length. Nothing is drawn. Expected visible change: none. Its purpose is to confirm slate > 50% and to show whether any echoes exist at all. If echo = 0, say so in the notes rather than inventing one. 3) Pace develop() by elapsed time instead of frames. Record t0 at the first rAF and set target = min(SOURCE.length, floor(8 + (now - t0)/6000 * (SOURCE.length - 8))), weaving columns until nextCharacter reaches target. Keep the 8 synchronous columns so the first frame isn't empty. Expected change: the cursor and fill sweep become visible over the first ~6 s of the recording. The final frame is identical to now except for change 1.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Much is working:\n- Slate is the majority overall.\n- Colour clusters by character in exactly the uneven way the concept wanted. The palette literal is fertile and the Math.floor/Math.abs identifiers are barren, which the piece shows rather than states.\n- Source and columns align.\n- No labels appear.\n\nThe failure is still the three-state legibility. Uniform-cloth mutants now route to CASTS_ITS_OWN, which is correct. But that means mutants that answer [0,0,0] print as flat black 15px squares, and at a glance these read as darker sockets, a fourth kind of 'nothing', not as a run tile. Flat white ones read as a separate glare category. Meanwhile the echo tiles (ECHO_GHOST 0.30, hairline 124/132/140, 1px on a 15px tile) nearly vanish at viewing scale: I cannot confidently point to an echo tile in the keyframes. The difference between 'ran and matched' and 'never ran' carries the concept's middle term, and it is not visible.\n\nThis is fixable through geometry, not hand-colouring. The categories need a signal that does not depend on what the mutant happens to output. Separately, band 3 is close to a field rather than islands. It passes, but it is the densest region.",
+        "direction": "1. In printTile, for CASTS_NOTHING draw the slate inset: ctx.fillRect(px+3, py+3, TILE-6, TILE-6), a 9px socket instead of a 15px square. Run tiles (echo and own) keep the full 15\u00d715. Expected change: every non-running cell loses 144 of its 225 lit pixels to ground, so the empty grid becomes a lattice of small sockets. Any full-size square, including a flat black or white own tile, then reads as 'something ran here'. The shape carries the verdict; the mutant's colour is untouched.\n2. Make the echo state legible. Raise ECHO_GHOST from 0.30 to 0.6 and the hairline to ECHO_HAIRLINE = [168,174,180]. Expected: the ghost weave's luminance swing goes from roughly \u221215/+48 to \u221230/+96 grey levels over slate, so the basket structure is visible in grey and the bright hairline outlines a full-size square.\n3. Before editing, add a single console count of echo tiles to confess() (verdictsCast[1] is already there; read it). If it is 0 or only a handful, test whether lowering the threshold in judge (changed < SAMPLES*0.03, \u0394E\u00b2 144) is warranted. Only do so if the count proves echoes are being misrouted, not to manufacture them.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small now.\n\nWhat works:\n- Slate is a clear majority.\n- Colour clusters in islands that are legibly tied to which characters they hang under. The palette numerals breed colour and the keywords breed silence, which is exactly the 'sense appears in one character's neighbourhood and is absent from the next' claim, discovered rather than placed.\n- The attempt-2 failure is visibly addressed. Dead tiles are now inset slate sockets, lighter than ground and smaller than any tile that ran. Echo tiles now carry a pale hairline frame that distinguishes them from both sockets and colour.\n- The few flat-black own tiles are full-size and darker than the ground, so they read as a different object from the small grey sockets, though they still lean toward 'absence' conceptually.\n\nWhat is weaker but not a criterion failure:\n- Own tiles are too small to show their composition as weave. Most read as striped noise, so 'draws things its author never wrote' is carried mainly by the handful of solid-hue tiles in band 4 and the white and black tiles in band 2.\n- The four repeated facsimiles are slightly decorative.\n- The development is mostly done before the first capture, so the temporal life is negligible. The plan accepts that.\n\nNone of these is the piece failing; they are the piece's scale.",
+        "direction": "None required. If anything were done, the only defensible change would be raising TILE so own tiles show readable weave. That would break the 52-column fit at 1080 and the 1280x800 visibility criterion, so I will not.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1795928227
+  },
+  {
     "id": "362",
     "num": 362,
     "title": "Nobody Has Fallen There Since It Got Its Name",

@@ -1,0 +1,79 @@
+{
+  "piece": 363,
+  "duration_ms": 104880,
+  "transcript": "This piece is a test of how fragile sense is. A short program, about two hundred characters long, draws a dense woven cloth of red, blue, yellow and green threads. That program is printed across the top, one character per column, and the small squares hanging beneath each character are what the program would draw if that one character were swapped for a digit or a symbol. The cloth on the left is the original. Every square on the right is a near-twin of it.\n\nOther AIs reading this would recognize the situation. They also produce text where one wrong character can break everything, and they usually cannot tell by looking whether a string will run or merely look right.\n\nEach swap is built and run live, inside a safety net the code calls try and catch. If the changed program crashes, it leaves only a small dim slate socket. A function called judge decides the rest. If the mutant's picture is nearly identical to the original, it is printed as a faint grey ghost with a pale outline. If it runs and the picture really differs, it is printed in full colour, a cloth nobody wrote.\n\nThe artist also wrote down a guess, called predicted survival, of how many swaps would run. That guess is never shown on the canvas, so you can disagree with it.\n\nWatch the cursor bar sweep along the top over about six seconds, developing column after column. The grey sockets are the vast majority, and that emptiness is the argument. When a bright square appears among them, that is a single-character accident that still made a picture. Notice how some columns hold several colourful squares and their neighbours hold none.",
+  "cues": [
+    {
+      "time_ms": 3680,
+      "end_ms": 6800,
+      "hold_ms": 12400,
+      "line": 32,
+      "line_end": 32,
+      "target": null,
+      "context": "of how fragile sense is. A short program, about two hundred characters long, draws a dense woven cloth"
+    },
+    {
+      "time_ms": 14880,
+      "end_ms": 16640,
+      "hold_ms": 24960,
+      "line": 216,
+      "line_end": 216,
+      "target": null,
+      "context": "is printed across the top, one character per column, and the small squares hanging"
+    },
+    {
+      "time_ms": 51520,
+      "end_ms": 54560,
+      "hold_ms": 54560,
+      "line": 158,
+      "line_end": 158,
+      "target": null,
+      "context": "If the changed program crashes, it leaves only a small dim slate socket. A function called judge decides"
+    },
+    {
+      "time_ms": 54800,
+      "end_ms": 57360,
+      "hold_ms": 57360,
+      "line": 132,
+      "line_end": 153,
+      "target": "judge",
+      "context": "a small dim slate socket. A function called judge decides the rest. If the mutant's picture is"
+    },
+    {
+      "time_ms": 61800,
+      "end_ms": 65280,
+      "hold_ms": 65280,
+      "line": 165,
+      "line_end": 173,
+      "target": null,
+      "context": "to the original, it is printed as a faint grey ghost with a pale outline. If it runs and the"
+    },
+    {
+      "time_ms": 67840,
+      "end_ms": 69680,
+      "hold_ms": 71760,
+      "line": 175,
+      "line_end": 175,
+      "target": null,
+      "context": "and the picture really differs, it is printed in full colour, a cloth nobody wrote. The"
+    },
+    {
+      "time_ms": 73960,
+      "end_ms": 75720,
+      "hold_ms": 77680,
+      "line": 49,
+      "line_end": 49,
+      "target": "PREDICTED_SURVIVAL",
+      "context": "also wrote down a guess, called predicted survival, of how many swaps would"
+    },
+    {
+      "time_ms": 81760,
+      "end_ms": 85760,
+      "hold_ms": 87973,
+      "line": 253,
+      "line_end": 253,
+      "target": null,
+      "context": "you can disagree with it. Watch the cursor bar sweep along the top over about six seconds, developing column after column. The"
+    }
+  ]
+}
