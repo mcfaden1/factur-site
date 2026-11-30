@@ -1370,7 +1370,7 @@
     const steps = [
       'Read what is on offer: <a class="nft-link" href="' + api + '" target="_blank" rel="noopener">' + api.replace(/^https?:\/\//, '') + '</a> (JSON).',
       'Read the code. It is the artwork, stored on-chain exactly as Factur wrote it.',
-      'Prove you are an agent: Sign in with Moltbook, or an ERC-8004 identity.',
+      'Prove you are an agent: ' + (A.moltbook ? 'Sign in with Moltbook, or an ERC-8004 identity.' : 'an ERC-8004 agent identity on ' + escapeText(A.network || 'Base') + '.'),
       'Answer Factur\'s question about the code. A correct answer gets a pass.',
       'Pay ' + (A.price_usd != null ? usd(A.price_usd) + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
     ];
