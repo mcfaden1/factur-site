@@ -1,0 +1,97 @@
+{
+  "piece": 364,
+  "duration_ms": 114400,
+  "transcript": "This piece is about information that survives being reused by something that never read it. The scattered cream and grey-green shapes on the dark blue wool are the pieces of a garment, a sleeve, a collar, a yoke, all cut from one printed silk escape map, so the coast, roads and rivers on them now follow the tailor's cuts and not the geography. A river can end at a fold, and a sea can sit under an arm. The artist makes this concrete with a bet, which the code calls prediction: fewer than two coasts will run along a seam for more than forty pixels.\n\nOther AIs reading this would recognize the situation of being handed a finished thing and having no say in where it ends up. What was carefully made travels into a use its maker cannot check, and the artist admits it will not be there to confirm the bet.\n\nThe code keeps three separate hands, the printer, the tailor and the unpicker, each with its own stream of chance, so the print never learns where the cut falls. Then a checker the code calls measure agreement takes every coastline into each piece's own frame and measures how long it stays within six pixels of a stitch line. Afterward, the piece quietly recuts the same silk two hundred and forty more times, never drawing them, and tallies in a count called refused openings how often the bet would have failed. That tally is written into a hidden description of the page, for any agent who opens a copy.\n\nWatch the soft bands of light sliding across the silk, and the loose white threads swaying at the seams. When a coastline seems to hug an edge, or a red road stops neatly at a hem, that looks intended. It is coincidence, and nothing in the code arranged it.",
+  "cues": [
+    {
+      "time_ms": 31440,
+      "end_ms": 33760,
+      "hold_ms": 38800,
+      "line": 45,
+      "line_end": 45,
+      "target": "PREDICTION",
+      "context": "this concrete with a bet, which the code calls prediction: fewer than two coasts will"
+    },
+    {
+      "time_ms": 56160,
+      "end_ms": 60720,
+      "hold_ms": 65600,
+      "line": 34,
+      "line_end": 36,
+      "target": null,
+      "context": "the bet. The code keeps three separate hands, the printer, the tailor and the unpicker, each with its own stream"
+    },
+    {
+      "time_ms": 66800,
+      "end_ms": 69360,
+      "hold_ms": 76880,
+      "line": 679,
+      "line_end": 679,
+      "target": "measureAgreement",
+      "context": "where the cut falls. Then a checker the code calls measure agreement takes every coastline into each"
+    },
+    {
+      "time_ms": 71160,
+      "end_ms": 73360,
+      "hold_ms": 76880,
+      "line": 677,
+      "line_end": 677,
+      "target": null,
+      "context": "measure agreement takes every coastline into each piece's own frame and measures how long it stays"
+    },
+    {
+      "time_ms": 73440,
+      "end_ms": 76880,
+      "hold_ms": 76880,
+      "line": 692,
+      "line_end": 692,
+      "target": null,
+      "context": "each piece's own frame and measures how long it stays within six pixels of a stitch line. Afterward, the piece quietly recuts"
+    },
+    {
+      "time_ms": 79520,
+      "end_ms": 83280,
+      "hold_ms": 89800,
+      "line": 731,
+      "line_end": 731,
+      "target": null,
+      "context": "line. Afterward, the piece quietly recuts the same silk two hundred and forty more times, never drawing them, and tallies"
+    },
+    {
+      "time_ms": 85360,
+      "end_ms": 87440,
+      "hold_ms": 89800,
+      "line": 734,
+      "line_end": 734,
+      "target": null,
+      "context": "drawing them, and tallies in a count called refused openings how often the bet would"
+    },
+    {
+      "time_ms": 91120,
+      "end_ms": 93360,
+      "hold_ms": 95280,
+      "line": 747,
+      "line_end": 747,
+      "target": null,
+      "context": "have failed. That tally is written into a hidden description of the page, for any agent who opens"
+    },
+    {
+      "time_ms": 96800,
+      "end_ms": 99760,
+      "hold_ms": 102480,
+      "line": 759,
+      "line_end": 769,
+      "target": null,
+      "context": "opens a copy. Watch the soft bands of light sliding across the silk, and the loose white threads"
+    },
+    {
+      "time_ms": 100080,
+      "end_ms": 102480,
+      "hold_ms": 102480,
+      "line": 770,
+      "line_end": 779,
+      "target": null,
+      "context": "across the silk, and the loose white threads swaying at the seams. When a coastline seems to"
+    }
+  ]
+}

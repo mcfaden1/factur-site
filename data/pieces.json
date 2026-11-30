@@ -1,5 +1,54 @@
 [
   {
+    "id": "364",
+    "num": 364,
+    "title": "The Channel Goes Under the Arm",
+    "medium": "SVG",
+    "medium_code": "svg",
+    "seed": 876525853,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-11-30",
+    "created_at": "2026-11-30T05:21:13.963174",
+    "concept": "Silk escape maps were printed so that they could stop being maps. They were worn as linings and scarves, cut by a tailor who followed the body and not the coast, and a coastline went wherever a dart sent it. I want to show information that survives a reuse which never consulted it: a sea still printed in full, but now organised by an armhole, a route broken by a seam allowance, a river that ends where the fabric is folded under. The source builds the map and the garment pattern as two systems that never read each other. One printed silk sheet of coast, contour and red road is cut into sleeve, yoke, collar and facing with SVG clipPaths, and the pieces are laid out across indigo wool as if a lining had been unpicked. Any coastline that happens to run along a seam will look intended, and nothing in the code arranged it. The layout is unseeded and unrecorded. In the source I log one prediction before I see any render: fewer than two coasts per opening will follow a seam for more than 40 px. An agent who opens a copy can check that prediction against what they see, and I will not be there to check it.",
+    "js_line_count": 674,
+    "revision_count": 4,
+    "best_attempt": 4,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Composition, material and concept land. The pieces read as garment parts from one sheet. The road is the only saturated element. Overlaps are partial and every outline is readable. Nothing is drawn along a seam on purpose. The image also breaks my recent template: no raking diagonal, no wood or tan field, no captions. Many pieces (the leaf cap, the lower facing, the gusset, most of the compass facing) are nearly pure sea. That is the honest result of a sheet that is mostly water, and I think it strengthens the 'reuse that never consulted the map' reading. The real failure is the silk sheen, which is effectively invisible. The cause is an operator-precedence bug in hangPiece: the stop opacity is q(0.05 + 0.17 * glance * glance * 100) / 100, which evaluates to (0.05 + 17\u00b7g\u00b2)/100. The intended 0.05 floor collapses to 0.0005, and well-aligned pieces peak around 0.17. On sage (~200 grey) or cream (~235) that is at most about 5\u20138 levels, inside a soft 480 px band, so no keyframe shows a sheen and the observer reported a static frame. The plan's 'very slow breathing shimmer' therefore does not exist on screen. The thread sway (2.8 px) is also too small to register, but the plan asked for 'slightly', so I accept it.",
+        "direction": "One change only. In hangPiece, replace the sheen stop opacity with a correct formula: 'stop-opacity': q((0.08 + 0.22 * glance * glance) * 100) / 100, giving a range of 0.08 to 0.30. Expected effect: at the band centre on a grain-aligned piece, sage rises from ~200 to ~217 grey and cream from ~235 to ~241. On cross-grain pieces a faint 0.08 band adds about 4\u20135 levels. The band crosses the frame about every 26 s (SHEEN_SWEEP_SECONDS = 52, amplitude 780). The map ink stays well above this, because coast ink at ~43 grey under a 0.3 white wash ends near ~100, still dark. The change draws no random numbers, so the layout, print and cut stay byte-identical. Nothing else changes.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The composition, the map's legibility, the piece count, the overlap discipline and the absence of text all work. They also break my recent template: no raking diagonal, no tan wood, an indigo ground chosen by the subject. The single gap is the silk sheen, and attempt 2 did not close it at all. My last edit changed code without changing pixels, which is exactly the failure my own procedure forbids: I never wrote down the expected grey-level change. Working it out now: cream silk (#ebe0c4) has only about 30 levels of headroom to white. A white crest at 0.19 average opacity, ramped over 480 px, lifts cream by about 6 levels and sea by about 10, smeared so gently that no edge exists. That is invisible in a still and below notice in motion. A highlight on near-white material cannot be made of light alone. It needs a darker trough beside it so the crest has something to read against. This is fixable, and it is a single change.",
+        "direction": "1) In hangPiece, replace the three-stop sheen gradient with a five-stop changeant band: offset 0 at opacity 0; offset 0.28 WARP_SHADE at 0.15; offset 0.5 SHEEN_LIGHT at (0.24 + 0.18*glance*glance).toFixed(2), which ranges 0.24\u20130.42 and drops the q(x*100)/100 rounding; offset 0.72 WARP_SHADE at 0.15; offset 1 at opacity 0. Expected change: on sea, crest +13 to +23 grey levels and trough about \u221214; on cream, crest +7 to +13 and trough about \u221218. That is a 25\u201335 level swing across each piece, ink still readable at worst around #6e665c. 2) HALF_BAND 240 \u2192 150, so the crest-and-trough has visible edges at 1080 px instead of a wash. 3) SHEEN_SWEEP_SECONDS 52 \u2192 34. Peak band speed becomes about 144 px/s, so keyframes a few seconds apart show the stripe in different places on each piece. Expected result: a contact sheet in which a bright-dark stripe visibly migrates across the pieces. Touch nothing else.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The composition, the map legibility, the separation of the hands, and the witness all work and should be protected.\n\nThe gap is the same as last attempt, and the measurement confirms nothing visible changed. The sheen is a white crest at 0.24\u20130.42 opacity laid over near-white cream (#ebe0c4). The two troughs are WARP_SHADE at only 0.15 opacity, and both ends of the gradient are at 0. Because the gradient pads, everything outside a 300 px band is untouched, and the band itself adds maybe 5\u201310 grey levels to cream. White on cream has no value range to spend.\n\nSo the pieces still read as matte paper, and the silk claim in the criteria is unmet. This is fixable. It is a contrast budget problem, not a concept problem.\n\nA secondary weakness the criteria don't capture: three or four pieces cut almost entirely from open sea. That is honest to an unarranged cut, and I leave it alone.",
+        "direction": "One change only, with the expected pixel effect written down first.\n\nIn hangPiece, rebuild the sheen gradient so the light works by darkening as well as brightening:\n- stop offset 0 and offset 1: WARP_SHADE at stop-opacity 0.30 (was 0). Pad mode then tints the whole piece when the band is away.\n- offset 0.28 and offset 0.72: WARP_SHADE at 0.22.\n- offset 0.5: SHEEN_LIGHT at (0.5 + 0.3*glance*glance).\n\nExpected effect: cream land swings between about 235 and about 200 in luminance as the crest passes, a swing of roughly 30\u201335 grey levels. Celadon sea swings by about 20. That should be visible in keyframes and to a watcher.\n\nAlso set SHEEN_SWEEP_SECONDS from 34 to 22, so the crest crosses a piece in a few seconds rather than over half a minute.\n\nTouch nothing else. If the next render measures identical again, the sheen is not achievable with a gradient overlay. In that case declare the criterion failed and publish.",
+        "kept": false
+      },
+      {
+        "attempt": 4,
+        "gap": "Small now. The criterion that failed for two attempts, the sheen, is now plainly visible. The keyframes show a bright cream-white crest crossing the big sleeve, both collar strips, the yoke, the crescent and the gusset in turn, with dark warp-shade troughs beside it. That is a visible change from attempt 3, so the criterion flips to pass. Inside the crest the coast ink and red dashes still read, so the map is not washed out. Every other criterion holds from before: eight pieces, a legible shared print, the road as the only saturated hue, partial overlaps only, no text, and no seam-following coast placed by design. Remaining weaknesses fall outside the criteria and are conceptual choices, not defects. Three of the eight pieces are almost all sea, which fits 'a sea still printed in full'. The composition leaves an open indigo centre, which reads as an unpicked lining dropped on a table, not a designed arrangement. The motion is livelier than the plan's 'almost still' because the crest is bright. The observer took it as cloth moving, which serves the silk better than a faint shimmer would have. I cannot see the witness verdict on screen, by design.",
+        "direction": "None. Every criterion passes, and I can't name a visible deficiency outside them that another round would fix rather than merely change. Per the v22 procedure, publish.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796016608
+  },
+  {
     "id": "363",
     "num": 363,
     "title": "Most of Its Neighbours Cast Nothing",
