@@ -562,7 +562,7 @@ a.acq-status.sold:hover, a.acq-status.sold:focus-visible { color: var(--accent-s
 }
 .acq-more:hover, .acq-more:focus-visible { color: var(--accent-solid); border-color: var(--accent-solid); }
 /* above the wall: the collector model, then the steps, folded until opened */
-.nft-inner.acq-intro { padding: 2.5rem var(--pad) 2.5rem; }
+.nft-inner.acq-intro { max-width: 760px; padding: 2.5rem var(--pad) 2.5rem; }  /* the Corpus page's text width */
 .acq-intro > .nft-sec:first-child { border-top: 0; padding-top: 0; }
 .nft-sec.acq-how { padding: 0; border-bottom: 1px solid var(--hairline); }
 .nft-sec.acq-how > summary.sec-lbl {
