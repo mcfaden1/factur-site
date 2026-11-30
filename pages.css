@@ -268,7 +268,7 @@ table.code tr.hl-visited .ln { border-right: none; }
 .concept-txt { font-size: 0.65rem; line-height: 1.7; color: var(--ink); font-weight: 300; }
 
 /* corpus-on-this-piece link in the inspector */
-.corpus-link {
+.corpus-link, .offer-link {
   appearance: none; background: transparent; border: none;
   font-family: var(--font-mono), monospace;
   font-size: var(--text-label); letter-spacing: 0.14em; text-transform: uppercase;
@@ -278,9 +278,14 @@ table.code tr.hl-visited .ln { border-right: none; }
   margin-top: 1.6rem;
   transition: color 0.2s;
 }
-.corpus-link span { font-size: 1.2rem; line-height: 1; transition: transform 0.2s; }
-.corpus-link:hover { color: var(--accent); }
-.corpus-link:hover span { transform: translateX(4px); }
+.corpus-link span, .offer-link span { font-size: 1.2rem; line-height: 1; transition: transform 0.2s; }
+.corpus-link:hover, .offer-link:hover { color: var(--accent); }
+.corpus-link:hover span, .offer-link:hover span { transform: translateX(4px); }
+
+/* a piece on offer: the ACQUIRE block under System Output */
+.offer-rail { margin-top: 2.4rem; }
+.offer-note { font-size: 0.65rem; line-height: 1.7; color: var(--ink-mid); font-weight: 300; margin-top: 0.8rem; }
+.offer-link { margin-top: 1rem; }  /* own class: a document click handler sends every .corpus-link to the Corpus */
 
 /* docent references */
 .dref { padding: 0.5rem 0; border-bottom: 1px dotted var(--hairline); opacity: 0.3; transition: opacity 0.3s ease; }

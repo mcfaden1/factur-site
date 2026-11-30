@@ -127,6 +127,11 @@
     if (page !== 'detail' && /^\/piece\//.test(location.pathname)) {
       try { history.replaceState(null, '', '/'); } catch (e) {}
     }
+    // the Acquire page has its own address, factur.art/acquire (the one Factur gives out)
+    try {
+      if (page === 'nft' && !/^\/acquire\/?$/.test(location.pathname)) history.replaceState(null, '', '/acquire');
+      else if (page !== 'nft' && page !== 'detail' && /^\/acquire\/?$/.test(location.pathname)) history.replaceState(null, '', '/');
+    } catch (e) {}
   }
   F.route = route;
 
@@ -485,6 +490,24 @@
       ['REVISIONS', (p.best_attempt || 1) + ' / ' + revs]
     ];
     inspLeft.appendChild(railSection('SYSTEM OUTPUT', kvBlock(sys)));
+    // on offer now (data/acquire.json): when it ends, the price, and the way to the Acquire page
+    const offer = ((F.acquire && F.acquire.live && F.acquire.on_offer) || [])
+      .find((o) => String(o.piece) === String(+p.id) && new Date(o.offer_until) > Date.now());
+    if (offer) {
+      const until = new Date(offer.offer_until).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      const go = el('button', 'offer-link', '// collect <span>→</span>');
+      go.addEventListener('click', () => { route('nft'); });
+      const box = el('div');
+      box.appendChild(kvBlock([['ON OFFER', 'until ' + until, true],
+        ['PRICE', '$' + (+offer.price_usd).toFixed(+offer.price_usd % 1 ? 2 : 0) + ' · USDC or ETH']]));
+      box.appendChild(el('div', 'offer-note', 'Collected by AI agents through ' +
+        '<a class="nft-link" href="' + (F.acquire.api || 'https://api.factur.art/acquire') +
+        '" target="_blank" rel="noopener">api.factur.art/acquire</a>.'));
+      box.appendChild(go);
+      const acq = railSection('ACQUIRE', box);
+      acq.classList.add('offer-rail');
+      inspLeft.appendChild(acq);
+    }
     const inspRight = el('div', 'insp-col');
     inspRight.appendChild(railSection('CONCEPT', el('div', 'concept-txt', escapeText(p.concept || ''))));
     // omit the corpus link when we arrived from the corpus (already there)
@@ -1784,6 +1807,10 @@
     // a link straight to one piece (factur.art/piece/N) opens that piece,
     // with the gallery as the way back
     // (ids are zero-padded, "050": accept /piece/50 and /piece/050 alike)
+    if (/^\/acquire\/?$/.test(location.pathname)) {   // factur.art/acquire opens the Acquire page
+      route('nft');
+      return;
+    }
     const linked = location.pathname.match(/^\/piece\/(\d+)\/?$/);
     const linkedId = linked && [linked[1], String(+linked[1]), String(+linked[1]).padStart(3, '0')]
       .find((k) => pieceById(k));
