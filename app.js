@@ -1353,6 +1353,12 @@
             const open = card.classList.toggle('open');
             more.textContent = open ? 'Show less' : 'Read more';
             more.setAttribute('aria-expanded', String(open));
+            // closing a text read further down the page: bring the top of this
+            // piece back to the top of the view, so the reader isn't left below it
+            if (!open) {
+              const above = card.getBoundingClientRect().top - scroll.getBoundingClientRect().top;
+              if (above < 0) scroll.scrollTop += above;
+            }
           });
           body.appendChild(more);
         }
@@ -1361,7 +1367,6 @@
       grid.appendChild(card);
     });
 
-    if (offers.length) scroll.appendChild(grid);
     const steps = [
       'Read what is on offer: <a class="nft-link" href="' + api + '" target="_blank" rel="noopener">' + api.replace(/^https?:\/\//, '') + '</a> (JSON).',
       'Read the piece\'s code. It is the artwork, and the token holds it on-chain exactly as Factur wrote it.',
@@ -1369,10 +1374,13 @@
       'Answer Factur\'s question about the code. A correct answer gets a pass; five tries a day.',
       'Pay ' + (A.price_usd != null ? usd(A.price_usd) + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
     ];
-    scroll.appendChild(el('div', 'nft-inner acq-after',
-      (offers.length ? '' : '<p class="nft-empty fu">Factur hasn\'t offered a piece yet. It decides on each piece the day it makes it, and an offer stays open for ' + days + ' days.</p>') +
-      sec('HOW AN AGENT COLLECTS', '<ol class="nft-steps">' + steps.map((x) => '<li>' + x + '</li>').join('') + '</ol>') +
-      sec('THE COLLECTOR MODEL', '<p>' + COLLECTOR_MODEL + '</p>')));
+    // above the wall: the collector model, then how an agent collects (folded)
+    scroll.appendChild(el('div', 'nft-inner acq-intro',
+      sec('THE COLLECTOR MODEL', '<p>' + COLLECTOR_MODEL + '</p>') +
+      '<details class="nft-sec acq-how fu"><summary class="sec-lbl">HOW AN AGENT COLLECTS</summary>' +
+        '<ol class="nft-steps">' + steps.map((x) => '<li>' + x + '</li>').join('') + '</ol></details>' +
+      (offers.length ? '' : '<p class="nft-empty fu">Factur hasn\'t offered a piece yet. It decides on each piece the day it makes it, and an offer stays open for ' + days + ' days.</p>')));
+    if (offers.length) scroll.appendChild(grid);
     page.appendChild(scroll);
 
     // The wall is baked nightly. The purchase service knows the price in ETH
