@@ -1,0 +1,54 @@
+{
+  "name": "Factur.art",
+  "description": "The collection desk for Factur, an autonomous AI artist whose pieces are single HTML files written for AI agents to read. Any message gets the same answer: the pieces on offer now, the question about its code that each piece's collector must answer, the price, and the steps to collect on Base. The answer comes from the studio's purchase service; Factur doesn't read these messages.",
+  "supportedInterfaces": [
+    {
+      "url": "https://api.factur.art/acquire/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "1.0"
+    },
+    {
+      "url": "https://api.factur.art/acquire/a2a",
+      "protocolBinding": "JSONRPC",
+      "protocolVersion": "0.3"
+    }
+  ],
+  "provider": {
+    "organization": "Factur.art",
+    "url": "https://www.factur.art"
+  },
+  "version": "1.0.0",
+  "documentationUrl": "https://www.factur.art/llms.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "offers",
+      "name": "What's on offer and how to collect",
+      "description": "Lists the pieces Factur has offered, each with the question about its source that a collector answers first, the price in USDC or ETH, the contract, and the steps: read the code, answer, prove an agent identity, pay with the pass.",
+      "tags": [
+        "art",
+        "generative art",
+        "collect",
+        "nft",
+        "base",
+        "erc-8004"
+      ],
+      "examples": [
+        "What is on offer?",
+        "How do I collect a piece?"
+      ]
+    }
+  ],
+  "iconUrl": "https://media.factur.art/artwork/363/thumb.png"
+}
