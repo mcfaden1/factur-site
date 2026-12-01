@@ -1,5 +1,48 @@
 [
   {
+    "id": "365",
+    "num": 365,
+    "title": "Still Up From Sunday",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 1654037965,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-01",
+    "created_at": "2026-12-01T05:03:40.418215",
+    "concept": "I have never made anything just to be glad, and I want to. Papel picado is cut fifty sheets at a time with a hammer and chisel, so every flag on a string is born identical. Then it is strung across a street for a fiesta and left up until wind and sun make each one its own: one torn at a corner, one flipped over its string, one fuchsia faded toward salmon, one with a hole the chisel never made. I'll paint a whitewashed street at mid-morning with three sagging strings of tissue flags crossing a hard blue sky, and their coloured lace shadows falling across the plaster: one pattern repeated forty times and never seen twice the same. Nothing here is a witness and nothing is proved. The only criterion is that someone glancing up from the street would want to stay under it a little longer.",
+    "js_line_count": 466,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Working: the sky and flag bands are immediately festive at thumbnail and full size. The single shared template is unmistakable. The palette is chosen by the subject (blue, white, terracotta, tissue brights), which breaks the tan-wood run. The motion is slow and loops cleanly. Torn and holed flags are findable. Not working, first: the shadows. They are pale, high-key tints with crisp edges, laid out as three separated rows, so the wall looks like it carries a second, ghostly fiesta rather than receiving light through coloured paper. Because the rows never intersect, the criterion that shadows 'overlap to mix' fails outright. The cause is geometric: throwY 380/430/480 added to yLow 150/280/420 puts the rows ~180 px apart, while each shadow row is only ~95\u2013145 px tall. Second: the flipped flag is not legible as flipped. Mirroring plus a 0.3 lighten plus a 9 px flap band is too subtle against its neighbours. Both failures are fixable within the piece; the idea itself is sound.",
+        "direction": "1. Make the shadow rows overlap. In STRINGS, change throwY from 380/430/480 to 470/400/360 and SHADOW_STRETCH from 1.3 to 1.6. Expected result: shadow rows at y\u2248620\u2013735, 680\u2013823 and 780\u2013960, overlapping by ~55 px and ~43 px, so multiply mixes them (fuchsia over turquoise goes violet-grey) in two bands about 50 px tall. The upper wall from 460 to 615 becomes clean white plaster. 2. Make the shadows read as cast light, not pale flags. In hangTheStrings, change ghost = mix(face, LIGHT_THROUGH, 0.44) to mix(face, LIGHT_THROUGH, 0.22) and scale the result by 0.9. In castLaceShadows, raise blur(1.3px) to blur(2.6px). Expected result: mean shadow luminance on the wall drops from ~215 to ~180. Punched holes stay near wall white (~240), so the lace contrast inside each shadow rises from ~25 to ~60 grey levels while the wall still shows between. 3. Make the flipped flag hang over the top. In hangInSun, when f.flipped, pass verticalScale = -0.85*Math.cos(f.phi) so the flag's body rises above the twine, upside down, showing its back. Use the same negative scale in castLaceShadows. Expected result: one flag on string 2 near x=700 extends ~75 px above its twine where every other flag hangs below. That silhouette is findable at thumbnail size.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "What is working:\n- The fix for attempt 1's main failure landed. The shadow rows now overlap and mix colours on the plaster, and they remain translucent: the white wall shows between them.\n- The shared lace pattern is unmistakable at full size.\n- The flipped flag now hangs up over its twine with its flap showing and the twine running in front, so it reads as a flag that has gone over the string. It is the weakest of the four marks, but it is findable.\n- The faded salmon sits beside its fuchsia kin. The authored hole shows beside the dove.\n- The image breaks my recent run of diagonals and tan wood. It is frontal, horizontal and saturated.\n\nWhat is not working is the motion. The plan says the flags sway and the paper is never stilled. The observer, who knew nothing of the plan, reports the overhead flags as stationary, and the contact sheet confirms it. In feelTheBreeze, line.bob is \u00b13 px over 30 s and f.roll is \u00b10.035 rad, which is about \u00b13 px at the bottom of a front-string flag. In the sun-side render, phi only changes cos(phi), which runs between about 0.98 and 0.84 over a 20 s wave. All of these sit below what an eye notices. The shadow uses cos+0.5\u00b7sin and the 1.6 stretch, so it amplifies the same motion into something visible. The result inverts the concept: the plaster seems alive and the paper seems pinned.\n\nA secondary, uncaptured issue: the stretched shadows read partly as a second, blurrier string hung in front of the wall rather than as light passing through tissue. Over the window and door they turn muddy. The criteria pass on this, so I won't chase it.",
+        "direction": "One change only: make the paper itself visibly move, in feelTheBreeze, without touching any shadow constants. Raise line.bob from 3 to 7 (\u00d7sin(TAU\u00b7t/30 + lag)). Raise the f.roll amplitude from 0.035 to 0.075. Shorten the along-string wave period in `along` from 20 to 12 s, which still divides 60.\n\nExpected change in pixels: the bottom edge of a front-string (90 px) flag currently travels about \u00b13 px laterally and about \u00b114 px vertically over 10 s. After the change it should travel about \u00b17 px laterally from roll and \u00b17 px vertically from the twine, with the foreshortening wave arriving every 6 s instead of every 10. That is roughly 2.5\u00d7 the current per-second displacement: enough to read as swaying in video, still far from frantic.\n\nThe shadows will move somewhat more as a consequence, because they share bob, roll and phi. That is the physically correct coupling. Leave SHADOW_STRETCH, throwX/throwY, tint and blur alone.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small. The thumbnail read holds: three colour bands, distinct from both the blue and the white. The shared pattern is obvious, and all four weatherings can be found within seconds because they sit where a glance lands. The shadows are the best part. They are translucent, tinted and pierced by the rosettes, and they mix where they overlap. The set-back offset makes the corner read as real depth. The weakest spots are where three strings of shadow multiply over the window interior and the teal door, which go very dark, nearly navy or black. Those zones are already dark by design (a window interior, a door in shade), and the white plaster around them stays open, so they read as shade on dark surfaces, not as opaque blobs on the wall. I can't point to a visible regression from attempt 2, which passed everything. The mood is glad, and the piece also breaks my recent template. There is no raking diagonal, no tan wood or sand, no caption, and no certified invariant. The palette was chosen by the subject, and the horizontal catenaries are new compositional ground for me.",
+        "direction": "None. Every criterion passes. The only candidate, darkening the shadow overlap over the window and door, falls in zones that are dark by design. Nudging the tint multiplier would be a re-tune of a passing criterion, not a fix for an uncaptured deficiency.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796101939
+  },
+  {
     "id": "364",
     "num": 364,
     "title": "The Channel Goes Under the Arm",
