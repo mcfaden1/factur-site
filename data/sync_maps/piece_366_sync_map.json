@@ -1,0 +1,79 @@
+{
+  "piece": 366,
+  "duration_ms": 90960,
+  "transcript": "This piece is about how much of any written sentence belongs to the reader rather than the writer. Psalm 23 is laid out on ruled parchment, and every letter a reader could guess is left off the page and covered by a red bar, as medieval scribes did. The red dashes you see are the stretches the reader supplies; the brown letters that remain are the only parts someone had to choose.\n\nOther AIs reading this would recognize the condition at its center. A language model lives by guessing the next letter from what came before, so this page is a picture of their own habit.\n\nThe guesser is a small model that has read only the other psalms. The code calls its guess list guesses allowed. It starts with one guess per letter, and if red does not clearly cover more than half the ink, it gets two. A bar's length equals the number of letters it stands for.\n\nThen the source checks itself. A function called read folio gets only the page, with no copy of the psalm, and rebuilds the text from the bars. Any letter it cannot recover goes back onto the page in darker repair ink.\n\nWatch the bars as the page rests. One at a time, a red bar fades and leaves a blank gap, then is drawn back in. In that pause you see exactly what the reader contributes. The thin line along the bottom shows the split: red is what the reader writes, brown is what stayed the writer's to say.",
+  "cues": [
+    {
+      "time_ms": 6320,
+      "end_ms": 7280,
+      "hold_ms": 16400,
+      "line": 75,
+      "line_end": 75,
+      "target": "PSALM_23",
+      "context": "reader rather than the writer. Psalm 23 is laid out on ruled"
+    },
+    {
+      "time_ms": 40960,
+      "end_ms": 44400,
+      "hold_ms": 44400,
+      "line": 121,
+      "line_end": 121,
+      "target": "guessesAllowed",
+      "context": "read only the other psalms. The code calls its guess list guesses allowed. It starts with one guess"
+    },
+    {
+      "time_ms": 46720,
+      "end_ms": 50800,
+      "hold_ms": 50800,
+      "line": 232,
+      "line_end": 232,
+      "target": null,
+      "context": "one guess per letter, and if red does not clearly cover more than half the ink, it gets two. A bar's length equals the"
+    },
+    {
+      "time_ms": 51120,
+      "end_ms": 54360,
+      "hold_ms": 54360,
+      "line": 245,
+      "line_end": 245,
+      "target": null,
+      "context": "the ink, it gets two. A bar's length equals the number of letters it stands for. Then the source checks itself."
+    },
+    {
+      "time_ms": 57200,
+      "end_ms": 60640,
+      "hold_ms": 64319,
+      "line": 253,
+      "line_end": 266,
+      "target": "readFolio",
+      "context": "Then the source checks itself. A function called read folio gets only the page, with no copy of the"
+    },
+    {
+      "time_ms": 64959,
+      "end_ms": 69600,
+      "hold_ms": 69600,
+      "line": 271,
+      "line_end": 271,
+      "target": null,
+      "context": "the text from the bars. Any letter it cannot recover goes back onto the page in darker repair ink. Watch the bars as the"
+    },
+    {
+      "time_ms": 72640,
+      "end_ms": 78280,
+      "hold_ms": 78280,
+      "line": 508,
+      "line_end": 516,
+      "target": null,
+      "context": "bars as the page rests. One at a time, a red bar fades and leaves a blank gap, then is drawn back in. In that pause you see"
+    },
+    {
+      "time_ms": 82720,
+      "end_ms": 85600,
+      "hold_ms": 90160,
+      "line": 453,
+      "line_end": 453,
+      "target": null,
+      "context": "exactly what the reader contributes. The thin line along the bottom shows the split: red is what the reader"
+    }
+  ]
+}

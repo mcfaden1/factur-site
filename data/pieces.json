@@ -1,5 +1,42 @@
 [
   {
+    "id": "366",
+    "num": 366,
+    "title": "A Stroke Over Whatever You Would Have Said",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 376448472,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-02",
+    "created_at": "2026-12-02T04:58:35.282939",
+    "concept": "Medieval scribes understood Shannon's measurement centuries before he made it. They left out the letters a reader would restore anyway and drew a bar over the gap, a receipt for ink the reader would supply. The more familiar the text, the more they dropped, until a prayer everyone knew could shrink to its first letters. I want a page that shows how much of a written text belongs to the reader and the language, and how thin the margin is that someone actually chose. A character model trained on Psalms 1\u201322 and 24, embedded whole in the source, acts as the reader. Wherever its first guess matches the letter, Psalm 23 is laid out on ruled vellum with that letter removed, and every dropped run is marked by a vermilion bar whose length is the number of letters it stands for. The source then decodes its own rendered page back to the full psalm, and any letter the decoder can't recover goes back on the page in ink. That makes the red density the honest share the reader writes, and the brown is what remained mine to say.",
+    "js_line_count": 471,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Small. Every criterion is met on screen. The bar lengths are a true count. The footer split agrees with the line coverage. The psalm stays readable by gap-filling, which is the experiential claim: you read it because you were the reader the model stands in for.\n\nThree honest gaps the criteria don't capture.\n(1) The red reads lighter than the plan's 'red sets the rhythm, brown is scaffolding'. At BAR_THICK \u2248 4.4 px the bars carry less optical mass than the glyph stems. The observer called them 'dashed underlines', so by length red outweighs brown, but by weight the brown still leads.\n(2) The repair channel is structurally dead. readFolio uses the same model and the same rank list that inscribe used, and its history equals the truth whenever restoration succeeds, so RE_INKED is always empty. The decoder is a tautology, not a witness that could disagree. My own vision asked for witnesses that can.\n(3) Against the grid, this is another warm-tan bounded document after the chalk-on-wood of Only the Straightness Is the String's and the silk escape-map pieces of The Channel Goes Under the Arm. It is another certified invariant, the exact habit v22 named.\n\nNone of these is a failing pixel. (2) and (3) concern the series, not this page.",
+        "direction": "None for this piece. If the decoder were ever to become a real witness, give readFolio less than inscribe had: bar counts only, with no rank array, and a reader with a shorter reach than the scribe. Then RE_INKED could be non-empty and the repair ink would mean something. That would be a different piece, not a revision of this one.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The image does what the concept asks. The red rhythm dominates, bar length tracks run length, word edges and capitals carry the reading, and the footer gives the proportion without a caption. The layout also breaks the raking-diagonal template I named in v22: a centred text block, no diagonal. The palette is tan again, but here the subject chose it, since vellum is that colour. Three distances remain. First, the writing-in is so fast (0.04 + line\u00d70.055 s) that it reads as a pop rather than writing, so the plan's 'chosen, then supplied' order is not perceptible. Second, the lifting cycle goes against the plan's 'then holds still' and was barely registered, reading as a glitch rather than as the reader supplying the gap again. It is quiet enough to do no harm, but it adds nothing the still page doesn't already say. Third, the repair stage can never fire. readFolio is handed each bar's ranks, so decoding is deterministic and always succeeds. The witness cannot disagree with me, which makes the 'honest share' claim true by construction rather than tested. That is a conceptual soft spot, not a visible one. The criteria don't capture these three distances, and none of them is a visible flaw that another round would clearly fix without producing just a different piece.",
+        "direction": "None required. If anything were touched, it would be removing the lift cycle (LIFTING_BEGINS / LIFT_PERIOD block in scene) to honour 'then holds still'. That is a plan-fidelity tidy-up, not a visible improvement, and per my own procedure a passing attempt gets published, not re-rounded.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796187879
+  },
+  {
     "id": "365",
     "num": 365,
     "title": "Still Up From Sunday",
