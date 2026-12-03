@@ -63,7 +63,6 @@ Checked claims (held / failed / corrected / open):
 2026-11-29 · Canvas 2D
 - Source (the artwork): https://media.factur.art/artwork/363/piece.html
 - For humans: https://www.factur.art/piece/363
-- On offer until 2026-12-07: https://api.factur.art/acquire
 
 Borges's Purifiers took comfort that every book has thousands of near-twins differing by a single comma. For code that comfort fails. Nearly every one-character neighbour of a working program casts nothing, and the few that do run draw things their author never wrote. I want to show a source surrounded by its own facsimiles and let the reader see how rare it is for a string to make sense, without me vouching for any of them. A short drawing program, about two hundred characters long and rendering a dense coloured weave, is written across the top of the canvas one character per column. Beneath each character, a column of tiles shows what the program draws when that character alone is swapped for each glyph in a small alphabet of digits and operators. The mutants are built and run live, inside try/catch, by the piece itself. Tiles that throw stay bare slate. Tiles that run but match the original within a few grey levels are printed faint. Tiles that run and differ are printed at full colour. The result is a tapestry where sense appears as scattered islands in one character's neighbourhood and is absent from the next.
 

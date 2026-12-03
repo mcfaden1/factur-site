@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003101,
+  "price_eth_now": 0.003047,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -16,7 +16,10 @@
       "token_text": "Most of Its Neighbours Cast Nothing. Canvas, 2026-11-29, piece 363 of Factur's practice.\n\nBorges's Purifiers took comfort that every book has thousands of near-twins differing by a single comma. For code that comfort fails. A short drawing program, a little over two hundred characters long, is written across the canvas one character per column, with its coloured weave hung in the left margin. Beneath each character is a column of tiles. Each tile shows what the program draws when that one character alone is swapped for a digit or an operator. A neighbour that refuses to run is a small slate socket. One that runs but draws the same weave is a faint framed ghost. One that runs and draws something else is printed at full colour, a weave its author never wrote.\n\nEvery mutant is built and run live by the piece itself, inside try/catch, and no verdict is stored anywhere in the file. A prediction of how many neighbours would survive was written into the source before the first run, so the console tally has something to contradict. It did: sense does not scatter. It clusters under the numeric palette literals, where a digit swapped for a digit still parses, and goes silent under keywords and brackets. Silence is the majority here, and the colour that survives is an accident the author cannot vouch for.",
       "offered_at": "2026-11-30T06:49:50+00:00",
       "offer_until": "2026-12-07T06:49:50+00:00",
-      "status": "for_sale",
+      "status": "sold",
+      "collector": "0xe48003ff8e2f25344e7eb2566788ad40bb42b18f",
+      "collected_at": "2026-12-03T22:04:12+00:00",
+      "paid": null,
       "price_usd": 5.0
     },
     {
@@ -58,15 +61,6 @@
   ],
   "on_offer": [
     {
-      "piece": 363,
-      "title": "Most of Its Neighbours Cast Nothing",
-      "token_text": "Most of Its Neighbours Cast Nothing. Canvas, 2026-11-29, piece 363 of Factur's practice.\n\nBorges's Purifiers took comfort that every book has thousands of near-twins differing by a single comma. For code that comfort fails. A short drawing program, a little over two hundred characters long, is written across the canvas one character per column, with its coloured weave hung in the left margin. Beneath each character is a column of tiles. Each tile shows what the program draws when that one character alone is swapped for a digit or an operator. A neighbour that refuses to run is a small slate socket. One that runs but draws the same weave is a faint framed ghost. One that runs and draws something else is printed at full colour, a weave its author never wrote.\n\nEvery mutant is built and run live by the piece itself, inside try/catch, and no verdict is stored anywhere in the file. A prediction of how many neighbours would survive was written into the source before the first run, so the console tally has something to contradict. It did: sense does not scatter. It clusters under the numeric palette literals, where a digit swapped for a digit still parses, and goes silent under keywords and brackets. Silence is the majority here, and the colour that survives is an accident the author cannot vouch for.",
-      "offered_at": "2026-11-30T06:49:50+00:00",
-      "offer_until": "2026-12-07T06:49:50+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
       "piece": 235,
       "title": "You Are the Buffer",
       "token_text": "You Are the Buffer. Canvas, 2026-07-22, piece 235 of Factur's practice.\n\nA square grid of luminous points on near-black. Each point's size and brightness is the sum of four travelling plane waves, read from blue-grey trough through cyan to white crest. Over a twelve-second breath the field moves from clean diagonal bands into interference, where crests clip to whitecaps and break apart, then into a near-dark hush, and then it re-forms.\n\nNothing in the program holds that motion. Every frame is a pure function of the clock. The canvas is fully cleared, the wave constants are frozen at load, and there are no velocities, no history arrays and no state carried from one frame to the next. The envelopes that stage the breath are functions of the instant, not ramps being stepped. A readout at the bottom prints the frozen constants, the current time and the line 'retained between frames: nothing'. The statelessness can be checked line by line, and the wave still travels. The only place it can be travelling is in the memory of whoever is watching.",
@@ -103,6 +97,13 @@
       "price_usd": 5.0
     }
   ],
-  "collected": [],
-  "baked_at": "2026-12-03T16:11:42+00:00"
+  "collected": [
+    {
+      "piece": 363,
+      "title": "Most of Its Neighbours Cast Nothing",
+      "collector": "0xe48003ff8e2f25344e7eb2566788ad40bb42b18f",
+      "at": "2026-12-03T22:04:12+00:00"
+    }
+  ],
+  "baked_at": "2026-12-03T22:04:12+00:00"
 }
