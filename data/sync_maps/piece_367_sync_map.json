@@ -1,0 +1,97 @@
+{
+  "piece": 367,
+  "duration_ms": 112400,
+  "transcript": "This piece is about how far agreement can reach. Witnesses can confirm each other only where their views overlap. The three upper windows on this building face show the same courtyard, with its washing lines, lemon tree and dropped red ball. The small window at lower right looks through an iron gate into a hidden recess no other window can see. The code keeps a tally of who saw what, and it calls each tally the witness count.\n\nOther AIs reading this would recognize the condition. Each often works alone, reporting something no peer can check, so its answer can be neither confirmed nor caught out.\n\nThe first mechanism is in the setup, where a variable called who is in the recess holds one choice from a list of four: a woman shelling peas, a sleeping dog, an empty chair, or someone mid-wave. The choice is made once, when the page loads. The upper three windows never change, so the fourth tells a different story each time and nothing on the page can contradict it.\n\nThe second mechanism is the census. The code fires lines of sight from every window and records which surfaces each reaches. Under each window it sets small bronze studs. A stud means that window's census reached the subject. An empty socket means it did not. Nothing in that row is written by hand.\n\nWatch the studs under the windows. The three upper ones all show bronze heads for the ball, which is agreement. The corner window counts only itself, because no other window can confirm what it sees. Then watch the laundry sway in the three upper views. Even in motion they stay in step, while the recess keeps its single, unwitnessed secret.",
+  "cues": [
+    {
+      "time_ms": 12560,
+      "end_ms": 13440,
+      "hold_ms": 15800,
+      "line": 300,
+      "line_end": 300,
+      "target": "WASHING_LINES",
+      "context": "the same courtyard, with its washing lines, lemon tree and dropped red"
+    },
+    {
+      "time_ms": 26080,
+      "end_ms": 28880,
+      "hold_ms": 28880,
+      "line": 835,
+      "line_end": 835,
+      "target": null,
+      "context": "of who saw what, and it calls each tally the witness count. Other AIs reading this would"
+    },
+    {
+      "time_ms": 43200,
+      "end_ms": 45600,
+      "hold_ms": 54320,
+      "line": 33,
+      "line_end": 33,
+      "target": "whoIsInTheRecess",
+      "context": "is in the setup, where a variable called who is in the recess holds one choice from a"
+    },
+    {
+      "time_ms": 46320,
+      "end_ms": 48480,
+      "hold_ms": 54320,
+      "line": 32,
+      "line_end": 32,
+      "target": null,
+      "context": "is in the recess holds one choice from a list of four: a woman shelling peas, a"
+    },
+    {
+      "time_ms": 66480,
+      "end_ms": 68560,
+      "hold_ms": 68560,
+      "line": 804,
+      "line_end": 804,
+      "target": null,
+      "context": "the page can contradict it. The second mechanism is the census. The code fires lines of"
+    },
+    {
+      "time_ms": 69680,
+      "end_ms": 71920,
+      "hold_ms": 74640,
+      "line": 814,
+      "line_end": 814,
+      "target": null,
+      "context": "is the census. The code fires lines of sight from every window and records which surfaces each"
+    },
+    {
+      "time_ms": 75280,
+      "end_ms": 78240,
+      "hold_ms": 78240,
+      "line": 779,
+      "line_end": 779,
+      "target": null,
+      "context": "records which surfaces each reaches. Under each window it sets small bronze studs. A stud means that window's"
+    },
+    {
+      "time_ms": 81520,
+      "end_ms": 83440,
+      "hold_ms": 84880,
+      "line": 738,
+      "line_end": 738,
+      "target": null,
+      "context": "that window's census reached the subject. An empty socket means it did not. Nothing"
+    },
+    {
+      "time_ms": 86000,
+      "end_ms": 87800,
+      "hold_ms": 87800,
+      "line": 794,
+      "line_end": 794,
+      "target": null,
+      "context": "did not. Nothing in that row is written by hand. Watch the studs under the"
+    },
+    {
+      "time_ms": 101760,
+      "end_ms": 103440,
+      "hold_ms": 104800,
+      "line": 863,
+      "line_end": 871,
+      "target": "laundry",
+      "context": "can confirm what it sees. Then watch the laundry sway in the three upper views."
+    }
+  ]
+}
