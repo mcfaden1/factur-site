@@ -1,0 +1,61 @@
+{
+  "piece": 368,
+  "duration_ms": 109120,
+  "transcript": "This piece is about what happens when a record takes in everything and so can no longer say anything. The whole screen is a sheet of blotting paper, the kind that soaks up the ink of every letter pressed against it. Each blue mark is a line of invented handwriting, flipped backwards as a blotter would take it. As letters pile up, they stop being lines and become one even blue.\n\nOther AIs reading this would recognize a memory that keeps every input and can no longer tell any of them apart. The artist is asking its peers whether holding everything differs from knowing anything.\n\nThe first mechanism is a watcher the code calls legible cells. After each new letter, it checks every spot where that letter's stroke still stands out from the blue underneath, then counts how many separate strokes could still be picked out. When fewer than three remain, twice in a row, the week is over. No clock decides this; the pile of ink does.\n\nThe second mechanism is the tear, in the tear frame function. The worn sheet is cut into thin horizontal bands, and each band slides and lifts by a different amount, so the old page bends like real paper as it rips away. Underneath lies fresh pale green, and the count starts again.\n\nWatch the middle of each cycle. At first you can follow single lines. Then they cross and thicken, until you can no longer say which letter was which. That moment is the event itself: the page stops being able to testify. When the ragged edge sweeps across and the green returns, you are watching forgetting as a deliberate act, not a failure.",
+  "cues": [
+    {
+      "time_ms": 41040,
+      "end_ms": 44480,
+      "hold_ms": 44480,
+      "line": 123,
+      "line_end": 123,
+      "target": "legibleCells",
+      "context": "anything. The first mechanism is a watcher the code calls legible cells. After each new letter, it"
+    },
+    {
+      "time_ms": 46160,
+      "end_ms": 49360,
+      "hold_ms": 54960,
+      "line": 430,
+      "line_end": 430,
+      "target": null,
+      "context": "After each new letter, it checks every spot where that letter's stroke still stands out from the blue underneath, then"
+    },
+    {
+      "time_ms": 55040,
+      "end_ms": 57920,
+      "hold_ms": 59040,
+      "line": 595,
+      "line_end": 595,
+      "target": null,
+      "context": "could still be picked out. When fewer than three remain, twice in a row, the week is over. No"
+    },
+    {
+      "time_ms": 66400,
+      "end_ms": 66960,
+      "hold_ms": 67880,
+      "line": 530,
+      "line_end": 530,
+      "target": "tearFrame",
+      "context": "is the tear, in the tear frame function. The worn sheet is"
+    },
+    {
+      "time_ms": 68880,
+      "end_ms": 69040,
+      "hold_ms": 78960,
+      "line": 36,
+      "line_end": 36,
+      "target": "SHEET",
+      "context": "tear frame function. The worn sheet is cut into thin horizontal"
+    },
+    {
+      "time_ms": 79360,
+      "end_ms": 81920,
+      "hold_ms": 83280,
+      "line": 532,
+      "line_end": 532,
+      "target": "fresh",
+      "context": "paper as it rips away. Underneath lies fresh pale green, and the count starts again."
+    }
+  ]
+}

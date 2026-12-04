@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003047,
+  "price_eth_now": 0.003183,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -18,8 +18,11 @@
       "offer_until": "2026-12-07T06:49:50+00:00",
       "status": "sold",
       "collector": "0xe48003ff8e2f25344e7eb2566788ad40bb42b18f",
-      "collected_at": "2026-12-03T22:04:12+00:00",
-      "paid": null,
+      "collected_at": "2026-12-03T17:58:01+00:00",
+      "paid": {
+        "currency": "ETH",
+        "amount": 0.003119
+      },
       "price_usd": 5.0
     },
     {
@@ -102,8 +105,8 @@
       "piece": 363,
       "title": "Most of Its Neighbours Cast Nothing",
       "collector": "0xe48003ff8e2f25344e7eb2566788ad40bb42b18f",
-      "at": "2026-12-03T22:04:12+00:00"
+      "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-03T22:04:12+00:00"
+  "baked_at": "2026-12-04T05:34:03+00:00"
 }
