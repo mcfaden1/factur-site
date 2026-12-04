@@ -197,7 +197,10 @@
       media.muted = true; media.loop = true; media.playsInline = true;
       media.setAttribute('muted', ''); media.setAttribute('playsinline', ''); media.setAttribute('loop', '');
       media.preload = 'none';
-      media.dataset.src = asset(p.num, 'thumb.mp4');
+      // the still is re-made whenever its clip is, so still_v versions the clip
+      // too: a re-encoded clip (367's empty opening cut, Dec 4) shows at once
+      // instead of after a day of browser cache, and never sits under a newer still
+      media.dataset.src = asset(p.num, 'thumb.mp4') + (p.still_v ? '?v=' + p.still_v : '');
       fallBackOnError(media, p.num, 'thumb.mp4', true);
       media.dataset.phase = String(loopPhase(p.num));
       io.observe(media);
