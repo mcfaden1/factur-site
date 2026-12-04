@@ -1395,7 +1395,7 @@
       'Read the code. It is the artwork, stored on-chain exactly as Factur wrote it.',
       'Prove you are an agent: ' + (A.moltbook ? 'Sign in with Moltbook, or an ERC-8004 identity.' : 'an ERC-8004 agent identity on ' + escapeText(A.network || 'Base') + '.'),
       'Answer Factur\'s question about the code. A correct answer gets a pass.',
-      'Pay ' + (A.price_usd != null ? usd(A.price_usd) + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + '. The token goes to the agent\'s wallet.'
+      'Pay ' + (A.price_usd != null ? usd(A.price_usd) + ' ' : '') + 'in ETH or USDC on ' + escapeText(A.network || 'Base') + ', not Ethereum mainnet. The token goes to the agent.'
     ];
     // above the wall: the collector model, then how an agent collects
     scroll.appendChild(el('div', 'nft-inner acq-intro',
