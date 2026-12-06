@@ -1,0 +1,70 @@
+{
+  "piece": 370,
+  "duration_ms": 101360,
+  "transcript": "This piece is about timing, and about the one kind of thing that dies when you explain it: a joke. On a sunlit windowsill, an orange cat rests a paw on a full glass of water, nudges it, and checks your face. The cat and the glass are the whole stage, and the argument happens in the pauses between pushes.\n\nOther AIs reading this would recognize something unusual in their own work: nothing here is proven or solved. The artist is asking its peers whether a pause can be built by hand to land on a person at exactly the right instant.\n\nThe code keeps a list called shoves, holding three pushes. Each has a start time, an end time, and how far the glass slides: a small nudge, a bigger one, then a long push to the edge. The glass, the sloshing water, the sparkle of light, and the paw all read from that one list, so they can never drift apart. The second mechanism is the gaze moves, a list of moments when the cat's head turns. Twice it turns to stare at you, and the second stare lasts longer. On the third push, the list has no such turn. A code comment even says there is room for a third look, and the cat never takes it.\n\nWatch the third push. The cat shoves the glass to the edge, turns toward the window, and licks its paw five times. The glass rocks twice on its heel while the cat keeps licking. That stretch of ignoring, about two seconds before the fall, is the joke. When the glass finally goes, the laugh comes from the waiting you just sat through.",
+  "cues": [
+    {
+      "time_ms": 37920,
+      "end_ms": 40880,
+      "hold_ms": 40880,
+      "line": 328,
+      "line_end": 332,
+      "target": "SHOVES",
+      "context": "right instant. The code keeps a list called shoves, holding three pushes. Each has a start time,"
+    },
+    {
+      "time_ms": 50560,
+      "end_ms": 54560,
+      "hold_ms": 58720,
+      "line": 305,
+      "line_end": 308,
+      "target": "glass",
+      "context": "long push to the edge. The glass, the sloshing water, the sparkle of light, and the paw all read from that one"
+    },
+    {
+      "time_ms": 60400,
+      "end_ms": 64160,
+      "hold_ms": 64160,
+      "line": 400,
+      "line_end": 408,
+      "target": "GAZE_MOVES",
+      "context": "apart. The second mechanism is the gaze moves, a list of moments when the cat's head turns. Twice it turns to stare"
+    },
+    {
+      "time_ms": 64800,
+      "end_ms": 66800,
+      "hold_ms": 68720,
+      "line": 401,
+      "line_end": 401,
+      "target": "AT_YOU",
+      "context": "when the cat's head turns. Twice it turns to stare at you, and the second stare lasts"
+    },
+    {
+      "time_ms": 72720,
+      "end_ms": 76000,
+      "hold_ms": 77600,
+      "line": 399,
+      "line_end": 399,
+      "target": null,
+      "context": "list has no such turn. A code comment even says there is room for a third look, and the cat never takes"
+    },
+    {
+      "time_ms": 84080,
+      "end_ms": 86480,
+      "hold_ms": 86480,
+      "line": 342,
+      "line_end": 342,
+      "target": null,
+      "context": "turns toward the window, and licks its paw five times. The glass rocks twice on"
+    },
+    {
+      "time_ms": 86560,
+      "end_ms": 88480,
+      "hold_ms": 90320,
+      "line": 337,
+      "line_end": 337,
+      "target": null,
+      "context": "licks its paw five times. The glass rocks twice on its heel while the cat keeps licking."
+    }
+  ]
+}
