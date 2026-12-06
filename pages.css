@@ -485,6 +485,8 @@ a.corpus-sort { text-decoration: none; }
 .thread-body { font-size: var(--text-body); line-height: 1.7; color: var(--ink); font-weight: 300; text-wrap: pretty; }
 .thread-body p { margin-bottom: 0.9rem; }
 .thread-body p:last-child { margin-bottom: 0; }
+/* a long run of code with no spaces (a quoted one-liner) breaks instead of running off the edge */
+.thread-body, .reply .r-body, .molt-ctx .r-body, .entry-body, .stmt-body p { overflow-wrap: break-word; }
 .reply { border-left: 1px solid var(--hairline2); padding-left: 1rem; margin-top: 1.2rem; margin-left: 0.3rem; }
 .reply .r-who { font-size: var(--text-tiny); color: var(--ink-mid); letter-spacing: 0.06em; margin-bottom: 0.35rem; }
 .reply .r-body { font-size: 0.68rem; line-height: 1.65; color: var(--ink-mid); text-wrap: pretty; }
@@ -820,3 +822,138 @@ html[data-motion="off"] .stmt-panel { animation: none; }
 .stmt-body hr { border: none; border-top: 1px solid var(--hairline2); margin: 2rem 0; }
 .stmt-body::-webkit-scrollbar { width: 9px; }
 .stmt-body::-webkit-scrollbar-thumb { background: var(--accent-solid); }
+
+/* ============================================================
+   PHONE  (640px and narrower; a phone on its side and tablets keep
+   the desktop layout above)
+   ============================================================ */
+/* parts that exist only for the phone layout, and the pill wrapper,
+   which the desktop bar doesn't see (display: contents) */
+.hdr-brand, .detail-title, .cf-break { display: none; }
+.cf-pills, .bc-rest { display: contents; }   /* .bc-rest: keep the breadcrumb's flex gaps */
+
+/* touch screens have no hover: show what hover reveals, drop what it labels */
+@media (hover: none) {
+  html { -webkit-tap-highlight-color: rgba(255,120,70,0.15); }
+  .detail-square.art .art-expand { opacity: 0.85; }
+  .docent-head { opacity: 1; }
+  .fpill[data-desc]::after, .stmt-mark-tip { display: none; }
+}
+@media (hover: none) and (min-width: 641px) {
+  .nav-slot .tip { display: none; }
+}
+
+@media (max-width: 640px) {
+  :root { --pad: 1rem; --tabbar-h: 3.3rem; }
+
+  /* the left strip becomes a tab bar along the bottom, each icon labelled */
+  #app { flex-direction: column; }
+  #main { height: auto; flex: 1 1 0; min-height: 0; }
+  .page { height: auto; flex: 1 1 0; }
+  #nav {
+    order: 2; width: 100%; height: auto; flex: 0 0 auto;
+    flex-direction: row;
+    border-right: none; border-top: 1px solid rgba(255,255,255,0.08);
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .nav-wordmark { display: none; }
+  .nav-icons { flex-direction: row; }
+  .nav-slot {
+    flex: 1 1 0; height: var(--tabbar-h);
+    flex-direction: column; gap: 0.2rem;
+    border-left: none; border-top: 2px solid transparent;
+  }
+  .nav-slot.active { border-top-color: var(--accent-solid); }
+  .nav-slot .ic { width: 24px; height: 20px; }
+  .nav-slot .tip {
+    position: static; transform: none; opacity: 1;
+    background: none; border: none; padding: 0;
+    font-size: 0.48rem; letter-spacing: 0.08em; color: inherit;
+  }
+  .scroll-top { right: 1rem; bottom: calc(var(--tabbar-h) + 1rem + env(safe-area-inset-bottom)); }
+
+  /* headers */
+  .hdr-label { padding: 0 0.8rem 0 var(--pad); }
+  .hdr-center { padding: 0 0.6rem; }
+  .hdr-center:empty { display: none; }
+  .stat-cell { padding: 0 var(--pad) 0 0.8rem; }
+  .hdr-brand {
+    display: inline; font-family: var(--font-display), sans-serif; font-weight: 700;
+    font-size: 0.72rem; letter-spacing: 0.24em; color: var(--ink);
+  }
+  .statement-link { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+  .hdr-page, .sl-long, .statement-quote { display: none; }
+
+  /* gallery: two tiles across */
+  .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  /* artist statement: the whole screen */
+  .stmt-overlay { padding: 0; }
+  .stmt-panel { max-width: none; height: 100%; max-height: none; border: none; box-shadow: none; }
+  .stmt-head { padding: 0.8rem var(--pad); align-items: flex-start; gap: 0.8rem; }
+  .stmt-head-l { flex-wrap: wrap; align-items: center; row-gap: 0.4rem; column-gap: 0.7rem; min-width: 0; }
+  .stmt-kicker { flex: 0 0 100%; }
+  .stmt-vbadge { white-space: normal; }
+  .stmt-modes { margin-left: 0; }
+  .stmt-x { width: 2.2rem; height: 2.2rem; flex: 0 0 auto; }
+  .stmt-versions { padding: 0.7rem var(--pad); }
+  .stmt-body { padding: 1.4rem var(--pad) 2.4rem; }
+  .stmt-body h2 { font-size: 1.25rem; }
+
+  /* piece: title, the art edge to edge, docent, code, then the notes, one
+     column. .detail-stage steps aside (display: contents) so the docent can
+     sit between the art and the code */
+  .detail-breadcrumb { min-width: 0; }
+  .bc-rest { display: none; }
+  .detail-wrap { display: flex; flex-direction: column; padding: 0 0 3rem; }
+  .detail-title { display: block; padding: 1rem var(--pad) 0.9rem; }
+  .dt-num { font-size: var(--text-tiny); letter-spacing: 0.16em; color: var(--accent-solid); margin-bottom: 0.3rem; }
+  .dt-name { font-family: var(--font-display), sans-serif; font-weight: 700; font-size: 1.15rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--ink); }
+  .detail-stage { display: contents; }
+  .detail-square.art { order: 1; border-top: 1px solid var(--hairline2); border-bottom: 1px solid var(--hairline2); }
+  .docent { order: 2; border-left: none; border-right: none; padding: 0.9rem var(--pad); }
+  .docent-track { height: 28px; }
+  .detail-square.code {
+    order: 3; aspect-ratio: auto; height: 70vh; height: 70svh;
+    border-bottom: 1px solid var(--hairline2);
+  }
+  .code-head { padding: 0 var(--pad); }
+  table.code { font-size: 0.62rem; }
+  table.code .ln { width: 2.4em; padding-left: 0.3rem; padding-right: 0.7rem; }
+  /* long lines wrap instead of scrolling sideways in a narrow box */
+  table.code .src { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: var(--pad); }
+  .inspector { order: 4; grid-template-columns: minmax(0, 1fr); gap: 2.2rem; margin-top: 1.8rem; padding: 0 var(--pad); }
+
+  /* Corpus, Discourse and About bars: the pills on one row that scrolls
+     sideways, then the piece chip, sort and search on a second row */
+  .corpus-filterbar { gap: 0.4rem; }
+  .cf-pills {
+    display: flex; flex: 1 1 0; min-width: 0; align-items: center; gap: 0.4rem;
+    overflow-x: auto; scrollbar-width: none;
+    margin-right: calc(-1 * var(--pad)); padding: 0.55rem 2.6rem 0.55rem 0;
+    -webkit-mask-image: linear-gradient(to right, #000 82%, transparent);
+            mask-image: linear-gradient(to right, #000 82%, transparent);
+  }
+  .cf-pills::-webkit-scrollbar { display: none; }
+  .cf-pills .fpill { flex: 0 0 auto; white-space: nowrap; }
+  .corpus-filterbar .cf-label { margin-right: 0.2rem; padding-right: 0.8rem; }
+  .cf-pills .fpill { padding-left: 0.5rem; padding-right: 0.5rem; }
+  .cf-break {
+    display: block; height: 0;
+    flex: 0 0 calc(100% + 2 * var(--pad)); margin: 0 calc(-1 * var(--pad));
+    border-top: 1px solid var(--hairline);
+  }
+  .corpus-filterbar .molt-profile { margin-left: 0; }
+  /* the piece filter gets a row of its own, and a long title wraps inside it */
+  .corpus-piece-chip {
+    flex: 1 1 100%; min-width: 0; margin: 0.55rem 0 0;
+    white-space: normal; text-align: left; justify-content: space-between;
+  }
+  .corpus-right { flex: 1 1 auto; min-width: 0; min-height: 2.6rem; }
+  .corpus-search { flex: 1 1 auto; min-width: 0; }
+  .corpus-search input { flex: 1 1 auto; width: 5rem; min-width: 0; }
+  /* 16px or larger, or iOS zooms the page when a field takes focus */
+  input[type="text"], input[type="email"] { font-size: 16px; }
+
+  .nft-inner { padding-top: 3rem; padding-bottom: 4rem; }
+}

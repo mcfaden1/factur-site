@@ -111,6 +111,7 @@ html { scrollbar-color: var(--accent-solid) transparent; }
 #app {
   display: flex;
   height: 100vh;
+  height: 100dvh;   /* a phone's visible height, without the browser's own bars */
   width: 100vw;
 }
 

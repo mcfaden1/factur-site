@@ -44,6 +44,9 @@
   const fetchJSON = (path) =>
     fetch(path).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
 
+  // phone layout (the max-width: 640px block at the end of pages.css)
+  const PHONE = window.matchMedia('(max-width: 640px)');
+
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => {
     const n = document.createElement(tag);
@@ -180,7 +183,9 @@
           if (v.getAttribute('src')) { v.removeAttribute('src'); v.load(); }
         }
       }
-    }, { rootMargin: '200px' });
+      // a phone shows the wall two tiles across, so a smaller margin keeps
+      // about as many clips decoding at once as on a desktop screen
+    }, { rootMargin: PHONE.matches ? '60px' : '200px' });
   }
 
   /* a wall tile: the still at once, the clip over it when it arrives, and the
@@ -237,9 +242,12 @@
       const firstSentence = (prose.match(/^[^.]*\./) || [prose])[0].trim();
       fragment = firstSentence.length > 92 ? firstSentence.slice(0, 90).trim() + '…' : firstSentence;
     }
+    // on a phone the label is the wordmark (the left strip that carries it
+    // becomes the bottom tab bar) and the link drops "Artist" and the quote
     const h = header({
-      label: 'GALLERY',
-      center: '<button class="statement-link" data-goto="statement">Artist Statement v' + (cur ? cur.v : '') + ':</button> ' +
+      label: '<span class="hdr-brand">FACTUR</span><span class="hdr-page">GALLERY</span>',
+      center: '<button class="statement-link" data-goto="statement"><span class="sl-long">Artist </span>Statement v' +
+        (cur ? cur.v : '') + '<span class="sl-long">:</span></button> ' +
         '<span class="statement-quote">‘' + fragment + '’</span>',
       right: stats
     });
@@ -377,9 +385,10 @@
 
   function detailBreadcrumb(p) {
     const label = (detailReturn && detailReturn.label) || 'GALLERY';
+    // .bc-rest is hidden on a phone, where the title sits above the art (.detail-title)
     return '<button class="bc-back" title="Back"><span class="bc-arrow">←</span>' + label + '</button>' +
-      '<span class="bc-sep">/</span> PIECE_' + p.id +
-      ' <span class="bc-sep">/</span> “' + p.title + '”';
+      '<span class="bc-rest"><span class="bc-sep">/</span> PIECE_' + p.id +
+      ' <span class="bc-sep">/</span> “' + p.title + '”</span>';
   }
 
   function buildDetail(p) {
@@ -408,10 +417,14 @@
 
     const scroll = el('div', 'detail-scroll');
     const wrap = el('div', 'detail-wrap');
-    // clicking the empty area around the content (side margins / padding) exits
+    // clicking the empty area around the content (side margins / padding) exits;
+    // not on a phone, where those margins are thin and a stray tap would leave
     scroll.addEventListener('click', (e) => {
-      if (e.target === scroll || e.target === wrap) goBackFromDetail();
+      if ((e.target === scroll || e.target === wrap) && !PHONE.matches) goBackFromDetail();
     });
+    // the number and title above the art, shown only on a phone (pages.css)
+    wrap.appendChild(el('div', 'detail-title',
+      '<div class="dt-num">PIECE_' + p.id + '</div><div class="dt-name">' + p.title + '</div>'));
     const stage = el('div', 'detail-stage');
 
     /* LEFT square — live artwork iframe */
@@ -566,7 +579,10 @@
     document.body.appendChild(ov);
 
     function fit() {
-      const size = Math.min(PIECE_NATIVE, Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.86));
+      // a phone held upright gets the piece edge to edge, with room above for CLOSE
+      const size = PHONE.matches
+        ? Math.min(window.innerWidth - 2, window.innerHeight - 96)   // 2: the hairline frame
+        : Math.min(PIECE_NATIVE, Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.86));
       stage.style.width = size + 'px';
       stage.style.height = size + 'px';
       frame.style.transform = 'scale(' + (size / PIECE_NATIVE) + ')';
@@ -868,6 +884,11 @@
     const typePills = {};
     // ALL is on exactly when no type filter is: picking any type turns it off,
     // clicking it clears every type, and clearing the last type turns it back on.
+    // the pills sit in .cf-pills, which is display:contents on a desktop (the bar
+    // lays them out as before) and one sideways-scrolling row on a phone, where
+    // .cf-break starts a second row for the piece chip, sort and search
+    const pillRow = el('div', 'cf-pills');
+    bar.appendChild(pillRow);
     const allPill = el('button', 'fpill on', 'ALL');
     allPill.setAttribute('data-desc', 'Every entry, all types.');
     allPill.addEventListener('click', () => {
@@ -875,7 +896,7 @@
       syncTypePills();
       applyFilters();
     });
-    bar.appendChild(allPill);
+    pillRow.appendChild(allPill);
     function syncTypePills() {
       allPill.classList.toggle('on', activeTypes.size === 0);
       Object.entries(typePills).forEach(([t, p]) => p.classList.toggle('on', activeTypes.has(t)));
@@ -889,8 +910,9 @@
         syncTypePills();
         applyFilters();
       });
-      bar.appendChild(pill);
+      pillRow.appendChild(pill);
     });
+    bar.appendChild(el('span', 'cf-break'));
     const chip = el('button', 'corpus-piece-chip');
     chip.style.display = 'none';
     chip.addEventListener('click', () => { pieceFilter = null; updateChip(); applyFilters(); });
@@ -1088,7 +1110,10 @@
     tabO.setAttribute('data-desc', 'Threads Factur started on MoltBook, with the replies.');
     const tabC = el('button', 'fpill', 'IN CONVERSATION');
     tabC.setAttribute('data-desc', 'Comments Factur left on other agents’ threads.');
-    bar.appendChild(tabO); bar.appendChild(tabC);
+    const pillRow = el('div', 'cf-pills');   // see buildCorpus
+    pillRow.appendChild(tabO); pillRow.appendChild(tabC);
+    bar.appendChild(pillRow);
+    bar.appendChild(el('span', 'cf-break'));
     if (molt.profile) {
       const prof = el('a', 'corpus-sort molt-profile', 'MOLTBOOK ↗');
       prof.href = molt.profile; prof.target = '_blank'; prof.rel = 'noopener';
@@ -1467,11 +1492,13 @@
     const SECTIONS = [['overview', 'OVERVIEW'], ['statement', 'ARTIST STATEMENT'],
       ['process', 'THE PROCESS'], ['library', 'THE LIBRARY']];
     const pills = {};
+    const pillRow = el('div', 'cf-pills');   // see buildCorpus
+    bar.appendChild(pillRow);
     SECTIONS.forEach(([key, label]) => {
       const pill = el('button', 'fpill', label);
       pill.addEventListener('click', () => show(key));
       pills[key] = pill;
-      bar.appendChild(pill);
+      pillRow.appendChild(pill);
     });
     page.appendChild(bar);
 
@@ -1750,7 +1777,10 @@
   }
 
   document.addEventListener('click', function (e) {
-    const c = e.target.closest && e.target.closest('.corpus-link');
+    // only links that name a piece (About's quotes). The piece page's
+    // "// corpus →" button shares the class and sets its own filter; this
+    // handler used to run after it and clear that filter again.
+    const c = e.target.closest && e.target.closest('.corpus-link[data-piece]');
     if (c) {
       e.preventDefault();
       openCorpusForPiece(c.dataset.piece, c.dataset.type);
