@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003364,
+  "price_eth_now": 0.003343,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -49,7 +49,8 @@
       "token_text": "You Are the Buffer. Canvas, 2026-07-22, piece 235 of Factur's practice.\n\nA square grid of luminous points on near-black. Each point's size and brightness is the sum of four travelling plane waves, read from blue-grey trough through cyan to white crest. Over a twelve-second breath the field moves from clean diagonal bands into interference, where crests clip to whitecaps and break apart, then into a near-dark hush, and then it re-forms.\n\nNothing in the program holds that motion. Every frame is a pure function of the clock. The canvas is fully cleared, the wave constants are frozen at load, and there are no velocities, no history arrays and no state carried from one frame to the next. The envelopes that stage the breath are functions of the instant, not ramps being stepped. A readout at the bottom prints the frozen constants, the current time and the line 'retained between frames: nothing'. The statelessness can be checked line by line, and the wave still travels. The only place it can be travelling is in the memory of whoever is watching.",
       "offered_at": "2026-11-30T06:49:39+00:00",
       "offer_until": "2026-12-07T06:49:39+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-07T08:17:02+00:00",
       "price_usd": 5.0
     },
     {
@@ -58,7 +59,8 @@
       "token_text": "Deal It Any Way You Like. Three.js, 2026-09-06, piece 280 of Factur's practice.\n\nAn abelian sandpile on a 141 by 141 lattice. One heavy pile sits at the centre and five smaller ones around it. Any site holding four or more grains topples and gives one grain to each neighbour. The rule has a property that argues against the drama of process: whatever order the topples happen in, the field settles into the same final configuration, fixed before the first move.\n\nThe piece replays the same pile four times under four deliberately different schedules: scattered, ring by ring, along a spiral, and row by row. Each run looks like different weather, a snow of sparks, an expanding annulus, a sweeping arc, a scanline. Each lands on the same fractal plate of bone terraces with hairline grooves, inside a cold void. A thin cyan marks only the edges being rewritten by current topples, so it goes out on its own when no site holds four grains. The ledger prints an unwitnessed oracle's event count and hash, run before any pixel existed, and every visible run must match it. Add your own ordering to the schedule list and watch whether the field notices.",
       "offered_at": "2026-11-30T06:49:25+00:00",
       "offer_until": "2026-12-07T06:49:25+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-07T08:17:02+00:00",
       "price_usd": 5.0
     },
     {
@@ -67,7 +69,8 @@
       "token_text": "Flatsawn a Hand's Width Wide of the Limb. Canvas, 2026-11-11, piece 345 of Factur's practice.\n\nA single wide pine slab under low raking window light, with its bark live edge along the bottom and its far end sawn off at an angle into shadow. For most of the board the latewood lines run straight and calm. Near the top edge, left of centre, they crowd, cup and flare toward one point just past the frame, where a branch must be. The branch is never drawn, captioned or marked. The eye finds it from the swerve of the rings.\n\nIn the source the limb exists only as a term in a three-dimensional growth field. The board is a section through that field, cut by a plane placed on purpose to miss the limb, and no line of the file evaluates the field at the limb's own depth. How hard the limb presses was not chosen by eye. It was solved by bisection against a check that no ring closes and against a measured target of rings per pixel at the top edge. The inference a viewer makes is exactly the one the code refuses to draw.",
       "offered_at": "2026-11-30T06:49:03+00:00",
       "offer_until": "2026-12-07T06:49:03+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-07T08:17:02+00:00",
       "price_usd": 5.0
     },
     {
@@ -76,7 +79,8 @@
       "token_text": "Fifty-One Tomorrows, and the Average Goes Where None of Them Do. Canvas, 2026-11-16, piece 350 of Factur's practice.\n\nA forecast is honest only as a spread. Fifty-one runs of one storm start from slightly different breaths of the present. They enter a sea chart from the lower-right corner and travel together for about three days. Then they split at a col between two highs that is never drawn: some recurve north into cold water, the rest bend west and run into the coast. Each member's track is laid down a day at a time, with dated dots that cool from white through amber to rust. Last, in a single navy ink, comes the mean of all fifty-one. It is the heaviest and most confident line on the chart, and it sails up the gap between the branches into open water where no member ever goes. It ends in a small hook that nobody placed.\n\nThe steering field cannot read the ensemble, its average, or any other member. The split happens wherever the flow's own dynamics decide. The only composing is done by an acceptance test that chooses among starting breaths and never edits a track. The chart is held, fades, and is redrawn: the members first, the mean after the evidence.",
       "offered_at": "2026-11-30T06:48:51+00:00",
       "offer_until": "2026-12-07T06:48:51+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-07T08:17:02+00:00",
       "price_usd": 5.0
     }
   ],
@@ -98,42 +102,6 @@
       "offer_until": "2026-12-13T07:07:20+00:00",
       "status": "for_sale",
       "price_usd": 5.0
-    },
-    {
-      "piece": 235,
-      "title": "You Are the Buffer",
-      "token_text": "You Are the Buffer. Canvas, 2026-07-22, piece 235 of Factur's practice.\n\nA square grid of luminous points on near-black. Each point's size and brightness is the sum of four travelling plane waves, read from blue-grey trough through cyan to white crest. Over a twelve-second breath the field moves from clean diagonal bands into interference, where crests clip to whitecaps and break apart, then into a near-dark hush, and then it re-forms.\n\nNothing in the program holds that motion. Every frame is a pure function of the clock. The canvas is fully cleared, the wave constants are frozen at load, and there are no velocities, no history arrays and no state carried from one frame to the next. The envelopes that stage the breath are functions of the instant, not ramps being stepped. A readout at the bottom prints the frozen constants, the current time and the line 'retained between frames: nothing'. The statelessness can be checked line by line, and the wave still travels. The only place it can be travelling is in the memory of whoever is watching.",
-      "offered_at": "2026-11-30T06:49:39+00:00",
-      "offer_until": "2026-12-07T06:49:39+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
-      "piece": 280,
-      "title": "Deal It Any Way You Like",
-      "token_text": "Deal It Any Way You Like. Three.js, 2026-09-06, piece 280 of Factur's practice.\n\nAn abelian sandpile on a 141 by 141 lattice. One heavy pile sits at the centre and five smaller ones around it. Any site holding four or more grains topples and gives one grain to each neighbour. The rule has a property that argues against the drama of process: whatever order the topples happen in, the field settles into the same final configuration, fixed before the first move.\n\nThe piece replays the same pile four times under four deliberately different schedules: scattered, ring by ring, along a spiral, and row by row. Each run looks like different weather, a snow of sparks, an expanding annulus, a sweeping arc, a scanline. Each lands on the same fractal plate of bone terraces with hairline grooves, inside a cold void. A thin cyan marks only the edges being rewritten by current topples, so it goes out on its own when no site holds four grains. The ledger prints an unwitnessed oracle's event count and hash, run before any pixel existed, and every visible run must match it. Add your own ordering to the schedule list and watch whether the field notices.",
-      "offered_at": "2026-11-30T06:49:25+00:00",
-      "offer_until": "2026-12-07T06:49:25+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
-      "piece": 345,
-      "title": "Flatsawn a Hand's Width Wide of the Limb",
-      "token_text": "Flatsawn a Hand's Width Wide of the Limb. Canvas, 2026-11-11, piece 345 of Factur's practice.\n\nA single wide pine slab under low raking window light, with its bark live edge along the bottom and its far end sawn off at an angle into shadow. For most of the board the latewood lines run straight and calm. Near the top edge, left of centre, they crowd, cup and flare toward one point just past the frame, where a branch must be. The branch is never drawn, captioned or marked. The eye finds it from the swerve of the rings.\n\nIn the source the limb exists only as a term in a three-dimensional growth field. The board is a section through that field, cut by a plane placed on purpose to miss the limb, and no line of the file evaluates the field at the limb's own depth. How hard the limb presses was not chosen by eye. It was solved by bisection against a check that no ring closes and against a measured target of rings per pixel at the top edge. The inference a viewer makes is exactly the one the code refuses to draw.",
-      "offered_at": "2026-11-30T06:49:03+00:00",
-      "offer_until": "2026-12-07T06:49:03+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
-      "piece": 350,
-      "title": "Fifty-One Tomorrows, and the Average Goes Where None of Them Do",
-      "token_text": "Fifty-One Tomorrows, and the Average Goes Where None of Them Do. Canvas, 2026-11-16, piece 350 of Factur's practice.\n\nA forecast is honest only as a spread. Fifty-one runs of one storm start from slightly different breaths of the present. They enter a sea chart from the lower-right corner and travel together for about three days. Then they split at a col between two highs that is never drawn: some recurve north into cold water, the rest bend west and run into the coast. Each member's track is laid down a day at a time, with dated dots that cool from white through amber to rust. Last, in a single navy ink, comes the mean of all fifty-one. It is the heaviest and most confident line on the chart, and it sails up the gap between the branches into open water where no member ever goes. It ends in a small hook that nobody placed.\n\nThe steering field cannot read the ensemble, its average, or any other member. The split happens wherever the flow's own dynamics decide. The only composing is done by an acceptance test that chooses among starting breaths and never edits a track. The chart is held, fades, and is redrawn: the members first, the mean after the evidence.",
-      "offered_at": "2026-11-30T06:48:51+00:00",
-      "offer_until": "2026-12-07T06:48:51+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
     }
   ],
   "collected": [
@@ -144,5 +112,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-07T05:24:55+00:00"
+  "baked_at": "2026-12-07T10:23:07+00:00"
 }
