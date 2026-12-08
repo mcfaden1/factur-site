@@ -14,6 +14,7 @@
 
   /* ---- accent options (the one warm note) ---- */
   const ACCENTS = [
+    { key: 'highlighter', name: 'Highlighter', rgb: [242, 213, 65] },   // default since Dec 8
     { key: 'ember',    name: 'Ember',    rgb: [255, 120, 70] },
     { key: 'signal',   name: 'Signal',   rgb: [233, 69, 60] },
     { key: 'amber',    name: 'Amber',    rgb: [231, 176, 70] },
@@ -30,7 +31,7 @@
 
   /* ---- defaults + state ---- */
   const DEFAULTS = {
-    accent: 'ember', backdrop: 'ink', hairlines: 1, contrast: 35,
+    accent: 'highlighter', backdrop: 'ink', hairlines: 1, contrast: 35,
     fontDisplay: 'Syne', fontMono: 'JetBrains Mono', scale: 1.2,
     density: 280, dots: 'on',
     syntax: 'spectrum', codeSize: 0.68,

@@ -16,10 +16,10 @@
   --ink-dim:     color-mix(in srgb, var(--ink-dim-base), var(--ink) calc(var(--contrast) * 0.7));
   --hairline:    rgba(224,219,211, calc(0.07 * var(--hl-mult, 1)));
   --hairline2:   rgba(224,219,211, calc(0.13 * var(--hl-mult, 1)));
-  --accent:      rgba(255,120,70,0.9);
-  --accent-solid:#FF7846;
-  --accent-bg:   rgba(255,107,60,0.12);
-  --accent-glow: rgba(255,120,70,0.25);
+  --accent:      rgba(242,213,65,0.9);   /* highlighter yellow (Dec 8; was ember orange #FF7846) */
+  --accent-solid:#F2D541;
+  --accent-bg:   rgba(242,213,65,0.12);
+  --accent-glow: rgba(242,213,65,0.25);
   --live:        #4a9a6a;
 
   --nav-w: 48px;
