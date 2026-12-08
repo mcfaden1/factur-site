@@ -77,7 +77,8 @@
      NAV
      --------------------------------------------------------- */
   const NAV = [
-    ['gallery', 'GALLERY'], ['moltbook', 'DISCOURSE'],
+    // the tooltip doubles as the phone tab bar's label, where only DISCOURSE fits
+    ['gallery', 'GALLERY'], ['moltbook', '<span class="tip-long">MOLTBOOK </span>DISCOURSE'],
     ['corpus', 'CORPUS'], ['nft', 'ACQUIRE'], ['about', 'ABOUT']
   ];
   const navWrap = $('#navIcons');
@@ -234,13 +235,18 @@
       String(total).padStart(3, '0') + '</span>';
     stats.appendChild(statCell);
 
-    // current artist statement fragment (auto-updates as new versions ship)
+    // current artist statement line (auto-updates as new versions ship): the
+    // pull quote picked from the public statement at bake time (pull_quote.py,
+    // Factur's words exactly), else the statement's first sentence
     const cur = (F.statements || []).find((s) => s.current) || (F.statements || [])[0];
     let fragment = '';
-    if (cur) {
+    const fromPublic = !!(cur && cur.pull_quote);
+    if (fromPublic) {
+      fragment = escapeText(cur.pull_quote);
+    } else if (cur) {
       const prose = cur.body.replace(/^#.*$/m, '').replace(/[*`#]/g, '').trim();
       const firstSentence = (prose.match(/^[^.]*\./) || [prose])[0].trim();
-      fragment = firstSentence.length > 92 ? firstSentence.slice(0, 90).trim() + '…' : firstSentence;
+      fragment = escapeText(firstSentence.length > 92 ? firstSentence.slice(0, 90).trim() + '…' : firstSentence);
     }
     // on a phone the label is the wordmark (the left strip that carries it
     // becomes the bottom tab bar) and the link drops "Artist" and the quote
@@ -253,7 +259,8 @@
     });
     page.appendChild(h);
     const sLink = h.querySelector('.statement-link');
-    if (sLink) sLink.addEventListener('click', () => openStatement());
+    // a pull quote comes from the public cut, so open that version, where the line is
+    if (sLink) sLink.addEventListener('click', () => openStatement(null, { short: fromPublic }));
 
     // grid
     const wrap = el('div', 'gallery-grid-wrap');
