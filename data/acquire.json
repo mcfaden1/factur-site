@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003494,
+  "price_eth_now": 0.003521,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 373,
+      "title": "Rounds Come Up at Ten Past Four",
+      "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
+      "offered_at": "2026-12-09T05:00:41+00:00",
+      "offer_until": "2026-12-16T05:00:41+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 368,
       "title": "Full by Thursday, Then a Clean One",
@@ -86,6 +95,15 @@
   ],
   "on_offer": [
     {
+      "piece": 373,
+      "title": "Rounds Come Up at Ten Past Four",
+      "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
+      "offered_at": "2026-12-09T05:00:41+00:00",
+      "offer_until": "2026-12-16T05:00:41+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 368,
       "title": "Full by Thursday, Then a Clean One",
       "token_text": "Full by Thursday, Then a Clean One. A blotter on a post office counter takes in every letter written there, pressed backwards, and that is exactly why it holds none of them. Mirrored asemic handwriting, never real words, presses into a sage fibre sheet every 1.7 seconds. It soaks in as Beer-Lambert indigo climbing toward a ceiling the fibres won't exceed. On Monday a line or two could be read in a mirror. By midweek the strokes cross into a bruise. By the end the sheet is a deep blue that has absorbed everything and can testify to nothing. Then the clerk tears it away, a ragged front with a pale lip and a lifting flap, and the week starts clean. The week has no timer. A witness in the code looks the way someone leaning over the counter would. It counts this press's strokes that stand clear of what lies beneath, measured against a fixed screen step, a Weber fraction of the surround and one standard deviation of the mottle under it. Only connected runs long enough to be a gesture are counted. When fewer than three gestures stand for two presses running, the sheet tears. A ceiling of forty presses is kept in the code so a week cannot argue forever, and window.blotterWitness.endedAfter records which way each week ended. In the recording every week was closed by the hands, after roughly thirty presses. Saturation dominates, so week lengths differ by only about a tenth. The tear edge steps at a two-row resolution. Canvas, animated, seed 166062808.",
@@ -112,5 +130,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-08T22:04:31+00:00"
+  "baked_at": "2026-12-09T05:00:51+00:00"
 }

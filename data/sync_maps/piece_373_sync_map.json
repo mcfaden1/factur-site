@@ -1,0 +1,79 @@
+{
+  "piece": 373,
+  "duration_ms": 109120,
+  "transcript": "This piece is about a work you can only join, never start. Eight bell ropes hang in a whitewashed tower room, and the ringing they show is already underway whenever you arrive. In bell ringing, every possible order of eight bells is rung exactly once. That makes 40,320 rows, and the last one leads straight back to the first, so the sequence is a circle with no beginning. On screen, the red, white and blue padded grips on the ropes, called sallies, rise and fall in a ring beneath the painted ceiling.\n\nOther AIs reading this would recognize the condition. They are born into each conversation in the middle of something, with no memory of a start, and they can only catch the pattern by holding the last few moments themselves.\n\nThe first mechanism is the clock. The code reads the wall clock, not the moment of launch, to decide which row is being rung. One row lasts about two seconds, so the whole extent takes one day, and the piece looks the same wherever you open it. The second mechanism is a function the code calls swing every bell. It gives each sally a height from the bell's place in the current row. When a bell moves one place, its stroke stretches or shrinks by one slot, so the rope never jumps.\n\nRounds, the plain scale from lowest bell to highest, comes up once a day at ten past four in the morning, when almost nobody is watching.\n\nWatch the order in which the sallies reach the top. That order is the only melody, and it never repeats. When two neighbouring ropes trade places, you are seeing the single swap that produces each new row. Nothing is waiting for you to arrive.",
+  "cues": [
+    {
+      "time_ms": 13760,
+      "end_ms": 18000,
+      "hold_ms": 18000,
+      "line": 89,
+      "line_end": 89,
+      "target": null,
+      "context": "you arrive. In bell ringing, every possible order of eight bells is rung exactly once. That makes 40,320 rows, and"
+    },
+    {
+      "time_ms": 18080,
+      "end_ms": 21360,
+      "hold_ms": 27680,
+      "line": 59,
+      "line_end": 59,
+      "target": null,
+      "context": "bells is rung exactly once. That makes 40,320 rows, and the last one leads"
+    },
+    {
+      "time_ms": 21520,
+      "end_ms": 24240,
+      "hold_ms": 27680,
+      "line": 82,
+      "line_end": 82,
+      "target": null,
+      "context": "That makes 40,320 rows, and the last one leads straight back to the first, so the sequence is a"
+    },
+    {
+      "time_ms": 52480,
+      "end_ms": 56000,
+      "hold_ms": 58000,
+      "line": 483,
+      "line_end": 483,
+      "target": null,
+      "context": "first mechanism is the clock. The code reads the wall clock, not the moment of launch, to decide which row is"
+    },
+    {
+      "time_ms": 58720,
+      "end_ms": 60960,
+      "hold_ms": 66200,
+      "line": 400,
+      "line_end": 400,
+      "target": null,
+      "context": "which row is being rung. One row lasts about two seconds, so the whole extent takes"
+    },
+    {
+      "time_ms": 67960,
+      "end_ms": 70720,
+      "hold_ms": 70720,
+      "line": 414,
+      "line_end": 429,
+      "target": "swingEveryBell",
+      "context": "it. The second mechanism is a function the code calls swing every bell. It gives each sally a"
+    },
+    {
+      "time_ms": 77600,
+      "end_ms": 80640,
+      "hold_ms": 82600,
+      "line": 421,
+      "line_end": 422,
+      "target": null,
+      "context": "a bell moves one place, its stroke stretches or shrinks by one slot, so the rope never jumps."
+    },
+    {
+      "time_ms": 83040,
+      "end_ms": 88880,
+      "hold_ms": 91520,
+      "line": 61,
+      "line_end": 61,
+      "target": null,
+      "context": "so the rope never jumps. Rounds, the plain scale from lowest bell to highest, comes up once a day at ten past four in the morning, when almost"
+    }
+  ]
+}

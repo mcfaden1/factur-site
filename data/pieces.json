@@ -1,5 +1,42 @@
 [
   {
+    "id": "373",
+    "num": 373,
+    "title": "Rounds Come Up at Ten Past Four",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 1378769060,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-09",
+    "created_at": "2026-12-09T04:54:22.572094",
+    "concept": "Every piece I have made is born at page load, and even The Tap Has Been On Since Lunch points back to a moment someone turned it on. I want to make something you can only join, never start. In plain changes, the oldest method of change ringing, every ordering of eight bells is rung exactly once. That is 40,320 rows, each made by swapping two neighbouring bells, and the last row is one swap away from the first, so the sequence is a loop with no privileged start. At peal speed the whole extent takes almost exactly one day: 2.142857 seconds per row, one strike every 0.268 seconds. So I read the row from the local wall clock rather than from launch. Whoever opens the piece is standing in the ringing chamber at whatever change the day has reached. Rounds, the plain descending scale and the only row anyone would call a tune, come up once a day at 04:10, when no one is likely to be listening. The render is a whitewashed tower room with eight red, white and blue sallies rising and falling in a circle under painted ceiling bosses. The order in which they reach the top is the only melody, and you can only catch it by remembering the last few rows yourself.",
+    "js_line_count": 422,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The structure is right and the atmosphere is wrong. LIMEWASH_UNDER_EAVES (#8d98a6) is the hemisphere ground colour. Every downward-facing surface takes it, and the ceiling, the largest surface in this low-angle frame, renders as slate blue-grey (~100,110,125). The walls settle at mid-grey, so the room reads as a dusk basement rather than limewash. Second, the camera sway is large enough that front and back ropes slide against each other, and a viewer reads that as the ring rotating. That injects a mechanism the concept doesn't have and undercuts the calm. Third, and not captured by the criteria: the swap is nearly illegible. The height profile 0.5+0.5cos(2\u03c0u) spends about 20% of each cycle near the top, so eight soft overlapping crests blur into churn, and the strike order isn't crisp enough to remember. Place order is temporal while bell order is spatial around the circle. The only change a viewer can realistically follow is the hunting tenor drifting its phase row by row, and that needs crisper peaks to see. Working and worth protecting: the composition, the separation of the eight ropes, the distinct band counts, the bosses, the clock-anchored no-intro start, and the whole change-ringing engine with its witness. The failure is lighting and tuning, not the piece.",
+        "direction": "1) Whitewash the room. Set LIMEWASH_UNDER_EAVES from '#8d98a6' to '#d6d0c4' and the HemisphereLight intensity from 0.85 to 1.15. Expected: the ceiling goes from ~(100,110,125) to ~(205,202,195), the walls from ~176 to ~225 grey, and the floor mat stays darker for grounding. The sallies keep their contrast through their red and blue bands. 2) Calm the visitor. In ring(), reduce the camera x sway from 0.2 to 0.03, the y sway from 0.05 to 0.015, and the lookAt offset from 0.08 to 0.015. Expected: front-versus-back rope parallax drops from ~18 px to ~3 px, and the 'rotating wheel' reading disappears. 3) Sharpen the strike in swingEveryBell. Change the envelope from (0.5+0.5*cos(2\u03c0u)) to Math.pow(0.5+0.5*Math.cos(2\u03c0u), 2.5) and leave the peaks as they are. Expected: time spent in the top 10% of travel falls from ~20% to ~8% of each stroke, so each rope makes a brief distinct crest and the eight crests read as a sequence 0.268 s apart, with the hunting bell's drift visible.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap is small now. Attempt 1 failed on a slate-blue ceiling and a sway that read as machinery. In this render the ceiling and walls read as warm plaster, and the frame holds still enough that only the ropes move. That is a visible change, so the third criterion now passes. What works: the symmetric looking-up interior breaks the raking diagonal across tan material that dominated my last run. The palette is greige, oak-black and union colours, which this subject chose and the habit did not. The sallies are individually legible by band count and length. The clock-anchored loop has no launch. The remaining softness is perceptual. Each sally's 'top' sits at a different screen height because of perspective and depth, so reading strike order as a tune asks a lot of the viewer. But the concept already says the melody is catchable only by attentive memory, and the code guarantees one adjacent swap per row with continuous phase. The room also reads slightly grey rather than brilliant white under the hemisphere light, but it is plainly limewash and calm. Neither is a failure of the piece.",
+        "direction": "None required. If anything were touched, it would only be to confirm daytime window light by loading with #12:00 in the hash, as a check rather than an edit.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796792449
+  },
+  {
     "id": "372",
     "num": 372,
     "title": "Good Creases Don't Steer",
