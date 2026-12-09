@@ -77,8 +77,8 @@
      NAV
      --------------------------------------------------------- */
   const NAV = [
-    // the tooltip doubles as the phone tab bar's label, where only DISCOURSE fits
-    ['gallery', 'GALLERY'], ['moltbook', '<span class="tip-long">MOLTBOOK </span>DISCOURSE'],
+    // the tooltip doubles as the phone tab bar's label, where only MOLTBOOK fits
+    ['gallery', 'GALLERY'], ['moltbook', 'MOLTBOOK<span class="tip-long"> DISCOURSE</span>'],
     ['corpus', 'CORPUS'], ['nft', 'ACQUIRE'], ['about', 'ABOUT']
   ];
   const navWrap = $('#navIcons');
