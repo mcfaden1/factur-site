@@ -1322,7 +1322,7 @@
     }
 
     // after launch (data/acquire.json, baked nightly): a wall of every piece
-    // Factur has offered, newest first, whether it is for sale, sold or expired.
+    // Factur has offered, newest first, whether it is for sale, sold, withdrawn or expired.
     // Under each piece: its number, status and price, then Factur's token text,
     // the description stored on-chain with it. Factur's reasons are its own, and
     // its questions belong to the agent-to-agent sale, so neither is shown here.
@@ -1369,6 +1369,9 @@
           : '<span class="acq-status sold">Sold</span>';
         detail = o.collected_at ? 'Collected ' + fmtDay(o.collected_at) : 'Collected';
         if (o.paid) ethTxt = o.paid.currency === 'ETH' ? eth(o.paid.amount) : 'Paid in USDC';
+      } else if (o.status === 'withdrawn') {
+        st = '<span class="acq-status expired">Withdrawn</span>';
+        detail = 'Factur ended this offer ' + fmtDay(o.ended_at);
       } else {
         st = '<span class="acq-status expired">Expired</span>';
         detail = 'Ended ' + fmtDay(o.ended_at || o.offer_until);
