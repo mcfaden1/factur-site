@@ -435,7 +435,7 @@
     const stage = el('div', 'detail-stage');
 
     /* LEFT square — live artwork iframe */
-    const sqArt = el('div', 'detail-square art');
+    const sqArt = el('div', 'detail-square art' + (p.touch_drag ? ' takes-drag' : ''));
     const frame = el('iframe');
     frame.setAttribute('src', asset(p.num, 'piece.html'));
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
@@ -573,7 +573,7 @@
   function openLightbox(p) {
     const ov = el('div', 'lightbox');
     const close = el('button', 'lightbox-close', 'CLOSE');
-    const stage = el('div', 'lightbox-stage');
+    const stage = el('div', 'lightbox-stage' + (p.touch_drag ? ' takes-drag' : ''));
     const frame = el('iframe');
     frame.setAttribute('src', asset(p.num, 'piece.html'));
     frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');

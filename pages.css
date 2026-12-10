@@ -111,6 +111,10 @@
 /* pieces render at a fixed 1080x1080; render the iframe at native size and
    scale it to fit the square (factor set in JS — fitArtFrame) */
 .detail-square.art iframe { position: absolute; top: 0; left: 0; width: 1080px; height: 1080px; border: 0; display: block; transform-origin: top left; }
+/* a piece that follows a dragged finger (touch_drag in pieces.json): the page
+   must not take the drag. The piece's own touch-action wasn't enough in an
+   iPhone home-screen web app (355). Scroll the page from outside the art. */
+.takes-drag, .takes-drag iframe { touch-action: none; overscroll-behavior: contain; }
 .sq-label {
   position: absolute; top: 0.85rem; left: 0.95rem; z-index: 4;
   font-size: var(--text-label); letter-spacing: 0.15em; text-transform: uppercase; color: var(--ink-mid);
