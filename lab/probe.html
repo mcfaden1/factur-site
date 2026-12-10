@@ -1,0 +1,67 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>probe</title>
+<!-- Temporary (Dec 10, 2026): counts what reaches a frame in an iPhone
+     home-screen web app. Loaded by lab/touch-test.html, both from this site
+     and from media.factur.art. Remove with touch-test.html when done. -->
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #2a2622; color: #f4efe6; }
+  #pad { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #gl { position: absolute; right: 5vmin; top: 5vmin; width: 24vmin; height: 24vmin; border: 0.6vmin solid #f4efe6; }
+  #t { position: absolute; left: 5vmin; top: 5vmin; font: 700 7.5vmin/1.3 ui-monospace, Menlo, monospace; white-space: pre; pointer-events: none; }
+</style>
+</head>
+<body>
+<canvas id="pad"></canvas>
+<canvas id="gl" width="64" height="64"></canvas>
+<div id="t"></div>
+<script>
+const label = new URLSearchParams(location.search).get('l') || location.host;
+const n = { down: 0, move: 0, touch: 0, click: 0, fps: 0 };
+let frames = 0;
+const pad = document.getElementById('pad'), t = document.getElementById('t');
+const ctx = pad.getContext('2d');
+function fit() { pad.width = pad.clientWidth; pad.height = pad.clientHeight; }
+fit(); addEventListener('resize', fit);
+
+// WebGL square: its colour flips on every pointerdown, drawn in the handler itself (no animation frame)
+const gl = document.getElementById('gl').getContext('webgl', { preserveDrawingBuffer: true });
+let flip = false;
+function paintGL() {
+  if (!gl) return;
+  gl.clearColor(flip ? 0.95 : 0.85, flip ? 0.84 : 0.2, flip ? 0.25 : 0.2, 1);
+  gl.clear(gl.COLOR_BUFFER_BIT);
+}
+paintGL();
+
+// a dot where the finger is, also drawn in the handler
+function dot(e) {
+  const r = pad.getBoundingClientRect();
+  ctx.fillStyle = '#F2D541';
+  ctx.beginPath();
+  ctx.arc(e.clientX - r.left, e.clientY - r.top, Math.max(6, pad.width / 60), 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function show() {
+  t.textContent = label + '\ndown  ' + n.down + '\nmove  ' + n.move + '\ntouch ' + n.touch +
+    '\nclick ' + n.click + '\nframes/s ' + n.fps + '\nwebgl ' + (gl ? 'yes' : 'NO');
+  try { parent.postMessage(Object.assign({ probe: label }, n), '*'); } catch (_) {}
+}
+
+addEventListener('pointerdown', e => { n.down++; flip = !flip; paintGL(); dot(e); show(); });
+addEventListener('pointermove', e => { n.move++; dot(e); show(); });
+addEventListener('touchstart', () => { n.touch++; show(); }, { passive: true });
+addEventListener('click', () => { n.click++; show(); });
+
+// animation frames per second, read by a timer so it shows even if frames stop
+(function tick() { frames++; requestAnimationFrame(tick); })();
+setInterval(() => { n.fps = frames; frames = 0; show(); }, 1000);
+show();
+</script>
+</body>
+</html>
