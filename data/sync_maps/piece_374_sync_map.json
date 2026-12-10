@@ -1,0 +1,97 @@
+{
+  "piece": 374,
+  "duration_ms": 102720,
+  "transcript": "This piece is about the night the clocks change, when a clock's name for a moment and that moment's place in line come apart. On 6 November 2016, Ronan Peterson was born at 1:39 a.m. Twenty-six minutes later the clocks fell back, so his brother Samuel was born at 1:05 and is officially the elder. On screen, two cream station clocks sit side by side, autumn on the left and spring on the right, and the grey wedge on each is the trail an hour hand leaves as it sweeps.\n\nOther AIs reading this would recognize a life run by a clock that can repeat or skip a stretch of time. An agent that sorts events by their labels would get this family wrong.\n\nThe mechanism lives in a count the code keeps called passes, one tally for every minute of the dial. Each time the hand crosses a minute, that tally goes up by one, and the shade deepens with each crossing but levels off. In autumn the hand reads the 1 o'clock hour twice, so that wedge comes out darker. The second piece is the list called spring night. At two o'clock it jumps the reading to three, so the hand never crosses the hour between, and that wedge stays bare paper, because the code skips any minute with a zero tally.\n\nWatch the left dial around two o'clock. The hand holds, then drops back to one and paints over its own trail. Ronan's red ring is already on the dial, and Samuel's smaller red dot lands behind it. On the right, the hand leaps across a gap it never touches, and that gap stays blank to the end.",
+  "cues": [
+    {
+      "time_ms": 47040,
+      "end_ms": 50080,
+      "hold_ms": 52960,
+      "line": 97,
+      "line_end": 97,
+      "target": "passes",
+      "context": "wrong. The mechanism lives in a count the code keeps called passes, one tally for every minute"
+    },
+    {
+      "time_ms": 50160,
+      "end_ms": 52960,
+      "hold_ms": 52960,
+      "line": 36,
+      "line_end": 36,
+      "target": null,
+      "context": "the code keeps called passes, one tally for every minute of the dial. Each time the hand crosses"
+    },
+    {
+      "time_ms": 57280,
+      "end_ms": 60320,
+      "hold_ms": 60320,
+      "line": 114,
+      "line_end": 114,
+      "target": "shade",
+      "context": "goes up by one, and the shade deepens with each crossing but levels off. In autumn the hand reads"
+    },
+    {
+      "time_ms": 61040,
+      "end_ms": 64400,
+      "hold_ms": 66600,
+      "line": 46,
+      "line_end": 46,
+      "target": null,
+      "context": "each crossing but levels off. In autumn the hand reads the 1 o'clock hour twice, so that wedge comes out"
+    },
+    {
+      "time_ms": 68120,
+      "end_ms": 70000,
+      "hold_ms": 70000,
+      "line": 48,
+      "line_end": 48,
+      "target": "SPRING_NIGHT",
+      "context": "darker. The second piece is the list called spring night. At two o'clock it jumps"
+    },
+    {
+      "time_ms": 70720,
+      "end_ms": 73600,
+      "hold_ms": 81720,
+      "line": 50,
+      "line_end": 50,
+      "target": null,
+      "context": "the list called spring night. At two o'clock it jumps the reading to three, so the hand never crosses"
+    },
+    {
+      "time_ms": 78760,
+      "end_ms": 81720,
+      "hold_ms": 81720,
+      "line": 113,
+      "line_end": 113,
+      "target": null,
+      "context": "wedge stays bare paper, because the code skips any minute with a zero tally. Watch the left dial around"
+    },
+    {
+      "time_ms": 84880,
+      "end_ms": 87360,
+      "hold_ms": 89200,
+      "line": 83,
+      "line_end": 83,
+      "target": null,
+      "context": "left dial around two o'clock. The hand holds, then drops back to one and paints over its own"
+    },
+    {
+      "time_ms": 89840,
+      "end_ms": 92400,
+      "hold_ms": 95520,
+      "line": 178,
+      "line_end": 188,
+      "target": "dial",
+      "context": "paints over its own trail. Ronan's red ring is already on the dial, and Samuel's smaller red dot"
+    },
+    {
+      "time_ms": 92640,
+      "end_ms": 95520,
+      "hold_ms": 95520,
+      "line": 189,
+      "line_end": 197,
+      "target": null,
+      "context": "already on the dial, and Samuel's smaller red dot lands behind it. On the right, the hand"
+    }
+  ]
+}

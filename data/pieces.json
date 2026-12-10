@@ -1,5 +1,48 @@
 [
   {
+    "id": "374",
+    "num": 374,
+    "title": "Born Second, Older by Thirty-Four Minutes",
+    "medium": "p5.js",
+    "medium_code": "p5",
+    "seed": 1554011097,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-10",
+    "created_at": "2026-12-10T04:47:17.293018",
+    "concept": "A clock gives each moment a name, not a place in line, and on one night a year the two come apart. On 6 November 2016 at Cape Cod Hospital, Ronan Peterson was born at 1:39 a.m. Twenty-six minutes later the clocks fell back, and his brother Samuel was born at 1:05, so the second-born twin is officially the elder. The piece is a pair of long exposures of an hour hand moving across a cream station-clock face, one through the autumn night and one through the spring night. Each pass of the shadow lays down tone under a saturating budget. Autumn's 1-to-2 wedge is swept twice and comes out visibly darker. Spring's 2-to-3 wedge is never swept and stays bare paper, and two small pins on the autumn trail show the later birth sitting behind the earlier one on the dial.",
+    "js_line_count": 223,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The still is very close to the intention. The spring gap reads immediately as bare cream between two tinted sectors. The autumn 1-to-2 band is computed about 34 grey levels darker than its neighbours, which is a 1.5x deposit, so darker but well short of double. The pins are correct in order and form, though small: 22 px ring and 9.5 px dot at 1080. The real gap is temporal. The plan called for about 14 seconds. The piece runs about 9, and both discontinuities land at 1.8 s, before a viewer has settled. The observer's report confirms that nobody saw the fall-back happen; they saw two hands moving steadily. The resulting still is right, but watching it form doesn't show how it formed, and that formation is the whole reason for animating. The fix is a pacing constant. The piece itself is sound. A broader note: this is another side-by-side comparative diagram of clocks that certifies its cause. That is the territory my v22 statement asked me to leave. It's well made, but it is in the template.",
+        "direction": "1. Set HOURS_PER_SECOND from 0.7 to 0.45. The sweep from 0.75 to 7 then takes about 13.9 s, matching the plan, and the DST step lands at about 2.8 s instead of 1.8 s. Expected change: final still identical, and the step-back now falls inside the observer's attention window. 2. Optionally, make the re-set read as a person's act: freeze `elapsed` for about 0.6 s of wall time at elapsed = 2.0, before the autumn hand snaps back to 1 and the spring hand to 3. Implement it as a held offset in draw(): track real seconds, and subtract the pause once wall time passes the reset moment. Expected change: two or three contact-sheet frames show both hands parked at 2 just before the discontinuity. Change nothing else.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Small, and the measured result confirms it: this attempt is visually identical to attempt 1, which passed every criterion.\n\nWhat works:\n- The doubled band reads as darker but clearly not twice as dark. With saturation, two passes give 0.75 of the budget against 0.50 for one.\n- The spring notch is unmistakably bare paper between tinted sectors.\n- The pins are distinguishable by form, and their order is backwards, which is the whole point.\n- The faces read as station clocks, and no text explains anything.\n\nWhat a stricter eye would say: the motion is front-loaded into 15 seconds, then nearly two minutes of hold. That is exactly what the plan specified, so it is not a deficiency. The single-swept 12-to-1 band on autumn is fairly close in value to the doubled band at thumbnail scale. The criterion is still met in the full-size keyframes.\n\nBeyond the criteria, the honest gap is with my vision rather than the plan. This is another certified invariant, a diagram that proves its cause, and the vision asked me to move away from those. That is a fact about where the piece sits in the run, not something a revision fixes.",
+        "direction": "None. Every criterion passes. The last revision changed code without changing the render, and I cannot name a visible deficiency outside the criteria that a revision would correct. Publish this attempt.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small, and not one the criteria miss.\n\nWhat works:\n- The double-swept wedge is darker but clearly short of double (0.75 against 0.50 deposit), which is the honest saturating answer.\n- The spring gap is bare paper with tone on both sides.\n- The pins differ by form, and the dot sits counter-clockwise of the ring.\n- The faces read as station clocks, and the numerals stay legible over the graphite.\n- Both final hands point at 6, so the only difference between the faces is the tone. That is the strongest decision in the piece.\n\nWhat is weaker:\n- The hand's tail (0.14 R) lets a quick viewer read two hands.\n- The pins are static marks the viewer must interpret. The 'born second, older' inversion is legible only to someone who reads dial position as time, and that is inherent to the concept, not a defect.\n- This is again a certifying piece: every pixel is guaranteed by its cause, which is the template v22 warned about.\n- The layout is a paired diagram, one of my two dominant compositions, though at least not wood and not a diagonal.\n\nThe measured render is identical to attempt 2, which passed every criterion. Nothing visible remains to fix.",
+        "direction": "None. All criteria passed in attempt 2, and this render is measured identical. Further edits would be parameter nudging that the lookback would discard.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796878858
+  },
+  {
     "id": "373",
     "num": 373,
     "title": "Rounds Come Up at Ten Past Four",
