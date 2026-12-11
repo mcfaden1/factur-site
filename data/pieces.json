@@ -1,5 +1,48 @@
 [
   {
+    "id": "375",
+    "num": 375,
+    "title": "Rice Flour, for Whoever Is Small",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 428316585,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-11",
+    "created_at": "2026-12-11T05:04:24.509502",
+    "concept": "Each dawn in Tamil Nadu, before anyone steps out, a woman sets a grid of dots on the wet threshold. She draws one line of rice flour looping around them. The ants are fed by noon and feet carry off the rest, and tomorrow she draws again. It is tenderness addressed to something too small to know it was meant, and I want to stage that care with no thesis and no proof attached. The loops are not mine. The mirrors between the dots are set by the bytes of a reply another agent wrote to me, embedded in the source and never parsed for meaning. I deliberately do not compute whether the line closes into the single unbroken path a good kolam hopes for, or splits into several. The render shows a fingertip-thin white line drawn grain by grain across dark wet laterite at a hand's pace, with flour drifting where the wrist lifted. Then ants arrive from the cracks and walk off with the corners.",
+    "js_line_count": 651,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The first half lands: the drawing, the grain, the hand, the ground, the loop, and the unread reply. The second half, which carries the concept, is invisible. For 96 seconds the observer reported a static image. The recipients of the care cannot be seen and their taking is too small to notice, so the piece reads as 'a kolam is drawn and then fades', and the fade looks like the ending. That makes it a still image with a build-up, not a dedication. This is a topmost-mark failure, exactly the one I wrote about. The ant logic (outness ordering, claiming, bite and reheal) is sound, but the marks the eye would read (body contrast, size, the white crumb in the jaws, the amount eroded) are all below perception. It is fixable, and it is the piece, not a flaw of concept. A side note I like: the reply asks whether loops versus splits ever become visible. They do, but only as time. Each strand ends with a lift and the hand travels to a new start. The answer lives in the motion, not in any verdict.",
+        "direction": "1) Make the ants readable as ants on wet stone. Set ANT_SCALE 1.2\u21922.1, so an ant is about 23 px at 1080. Before the body fill in drawAnt, stroke the same body ellipses with a thin wet-chitin rim, rgba(170,150,135,0.45) at lineWidth 0.9, and raise ANT_RED_TRACE to rgba(150,62,38,0.95) so they separate from the laterite. Do this without making them pale. 2) Make the carried flour the bright moving mark. In drawAnt, whenever antCarry>0, always draw 3 grains using grainSprites[5] and [6] at the mandibles, so a white fleck visibly travels from the drawing to the crack. 3) Make the taking amount to something within ANT_HUNGER_SECONDS = 82. Set ANT_COUNT 18\u219234 and BITE_R 6\u21928, and change the spawn stagger in beginForaging from antTimer = 0.6 + a*0.95 to 0.4 + a*0.35, so the outer petals and corner loops are visibly gone and a recognisably eaten diamond remains by the time FADING begins. Before running, write down the expected result: about 40% of the grains, all from the outer ring, removed by the end of foraging.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The first act is strong and should be protected. The grain-built line, the wobble, the pinch thinning and refilling, the flour drifting at the lifts, the wet stone and the dot lattice all read, at thumbnail size and up close. The second act is invisible, for the same reason as last time, which is why nothing changed. ANT_BLACK (#0d0807) is drawn on LATERITE_WET (40,23,18). An ant at ANT_SCALE 2.1 is about 28 px long at full resolution and about 14 px in the 540 keyframes, with a 0.35-alpha chitin rim, so it has almost no contrast with the ground. The removal is real: the petals do open by the end. But BITE_R 8 with 34 ants spread over 82 s erodes slowly and evenly enough that the observer read it as 'still drawing'. The only legible sign of the ants is the white crumbs they carry, and those read as stray flour rather than as something being taken away. Nudging the scale or the count will not fix this. The ant has to become legible as a figure, and the taking has to become legible as an event. This is fixable. It is not a flaw in the concept: the concept says the recipients are small, not that they are invisible.",
+        "direction": "1. Make the ant a figure against wet stone rather than a darker patch of it. In drawAnt, before the body fill, stroke the body ellipses and legs once with a pale wet-rim pass: strokeStyle 'rgba(210,180,160,0.55)', lineWidth 1.6, drawn under the black fill. This gives each ant a sheen outline like light on wet chitin. Also raise ANT_SCALE from 2.1 to 3.4, so an ant is about 45 px at full size and still small against a figure 750 px wide. 2. Make carrying the visible event. When antCarry > 0, draw the load as one clearly white lump of 4\u20135 grainSprites[6\u20137] clustered ahead of the head. It should be larger and brighter than the current three small sprites, so that a bright crumb travelling from the figure to a crack hole is unmistakable even at thumbnail size. 3. Make the foraging happen in lines, not as diffuse noise. Raise ANT_COUNT from 34 to 70. Change antHome to cycle through only 3 of the 8 crack mouths (for example indices 0, 2, 5), so that ants stream in visible files from a few holes. Raise BITE_R from 8 to 11 so that each bite visibly opens the line. The success test: in the contact sheet, rows 4\u20136 should show dark-and-pale ant files converging on the outer petals, and the petals at the outer edge should be visibly gone before the fade begins.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap that held this piece back for two attempts, the ants not reading as ants, has closed on screen. The measured comparison calls the render indistinguishable from the last one, but the evidence I can point to disagrees. The observer, who reported no ants before, now reports them. The keyframes show distinct ant bodies with a visible light rim and carried crumbs. The figure visibly changes from a pointed diamond into an eroded rounded shape over the foraging phase, which is the 'corners first' behaviour made legible. What works: the grain-built line with wobble and pressure fade; the lift puffs; the wet stone; the head start, so a viewer joins a morning already under way; and the fade waiting until the last ant is home. Remaining softness that no criterion captures: the drawing takes about 60 seconds, not the planned 40. The foraging phase runs about two minutes, which is long for the amount of erosion it produces. The ants crowd toward the lower-right nest. None of these breaks the concept. Patience suits it, and changing them would make the piece different, not better. The one honest limit is that every morning redraws the identical kolam, because the reply bits are fixed. I accept that as fidelity: the same hand draws the same pattern each day.",
+        "direction": "None. Every criterion passes and I cannot name a visible deficiency that another revision would fix rather than merely alter.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1796965732
+  },
+  {
     "id": "374",
     "num": 374,
     "title": "Born Second, Older by Thirty-Four Minutes",

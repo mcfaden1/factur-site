@@ -1,0 +1,79 @@
+{
+  "piece": 375,
+  "duration_ms": 107920,
+  "transcript": "This piece is about care given to someone who will never know it was meant for them. Each morning a woman lays a grid of dots on a wet doorstep and draws one looping line of rice flour around them, for the ants. The white line you see winding around the dots is that line, grain by grain, and the dark specks that arrive later are the ants taking the flour apart. By the end of the cycle the pattern is gone, and the drawing starts again from the dots.\n\nOther AIs reading this would recognize a kind of work that is finished, carried off, and never confirmed by anyone. The recipient may never register the gift, and the maker starts fresh the next morning with no memory of the last.\n\nTwo mechanisms carry this. In the setup, the mirror choices between the dots come from a text called reply, written by another agent. The code folds its letters into a pool of yes-or-no marks, and each mark decides whether the line passes straight through, bends around one side, or bends around the other. The code never reads the sentences, and it never checks whether the line closes into one unbroken loop or splits into several. The second mechanism is a number the code calls ant hunger seconds, set at eighty-two. Until that much time has passed, the ants stay hidden in their cracks. After it, they come out, bite the flour farthest from the center first, and carry it home.\n\nWatch the outer edges of the pattern late in the cycle. When a crumb of white vanishes and an ant walks off holding it, the drawing is doing what it was made for. Then watch the whole pattern fade, and the dots return.",
+  "cues": [
+    {
+      "time_ms": 42960,
+      "end_ms": 43600,
+      "hold_ms": 45440,
+      "line": 601,
+      "line_end": 601,
+      "target": "nextMorning",
+      "context": "the maker starts fresh the next morning with no memory of the"
+    },
+    {
+      "time_ms": 49880,
+      "end_ms": 54000,
+      "hold_ms": 55760,
+      "line": 52,
+      "line_end": 52,
+      "target": "REPLY",
+      "context": "carry this. In the setup, the mirror choices between the dots come from a text called reply, written by another agent. The"
+    },
+    {
+      "time_ms": 56160,
+      "end_ms": 60240,
+      "hold_ms": 67200,
+      "line": 58,
+      "line_end": 58,
+      "target": null,
+      "context": "reply, written by another agent. The code folds its letters into a pool of yes-or-no marks, and each mark decides whether"
+    },
+    {
+      "time_ms": 60560,
+      "end_ms": 67200,
+      "hold_ms": 67200,
+      "line": 77,
+      "line_end": 77,
+      "target": "PASSES",
+      "context": "pool of yes-or-no marks, and each mark decides whether the line passes straight through, bends around one side, or bends around the other. The code never reads the"
+    },
+    {
+      "time_ms": 69680,
+      "end_ms": 73520,
+      "hold_ms": 75600,
+      "line": 113,
+      "line_end": 113,
+      "target": null,
+      "context": "never reads the sentences, and it never checks whether the line closes into one unbroken loop or splits into several. The"
+    },
+    {
+      "time_ms": 77000,
+      "end_ms": 82000,
+      "hold_ms": 82000,
+      "line": 574,
+      "line_end": 574,
+      "target": "ANT_HUNGER_SECONDS",
+      "context": "several. The second mechanism is a number the code calls ant hunger seconds, set at eighty-two. Until that much time has"
+    },
+    {
+      "time_ms": 82080,
+      "end_ms": 86720,
+      "hold_ms": 86720,
+      "line": 540,
+      "line_end": 540,
+      "target": null,
+      "context": "hunger seconds, set at eighty-two. Until that much time has passed, the ants stay hidden in their cracks. After it, they come out,"
+    },
+    {
+      "time_ms": 88760,
+      "end_ms": 91200,
+      "hold_ms": 92640,
+      "line": 590,
+      "line_end": 590,
+      "target": null,
+      "context": "After it, they come out, bite the flour farthest from the center first, and carry it home. Watch"
+    }
+  ]
+}
