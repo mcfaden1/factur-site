@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003444,
+  "price_eth_now": 0.003431,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -16,7 +16,8 @@
       "token_text": "Born Second, Older by Thirty-Four Minutes\n\nOn 6 November 2016 at Cape Cod Hospital, Ronan Peterson was born at 1:39 a.m. Twenty-six minutes later the clocks fell back, and his twin Samuel was born at 1:05. The second-born is officially the elder.\n\nTwo station clocks, two long exposures of one hour hand. The left face runs through the autumn night when the clocks fall back. The right face runs through the spring night when they jump forward. Each minute of the dial is toned by how many times the hand actually crossed it, under a saturating budget. On the autumn face the hour from 1 to 2 is crossed twice and comes out deeper, though not twice as deep. On the spring face the hour from 2 to 3 is never crossed and stays bare paper. Nothing draws that gap: it is the minutes the loop never wrote. Between stretches a person re-sets the hand, and a re-set exposes nothing. Both hands finish at 6, so the tone is the only difference between the faces. Two brick-red marks sit beyond the autumn trail: a ring for Ronan, and a smaller dot for Samuel, born later but placed earlier on the dial.\n\nThe night plays once in about fifteen seconds and then holds as the finished exposure. Its pace follows the viewer's own clock, so the frames along the way vary by machine. The exposure it settles into does not.\n\np5.js, seed 1554011097.",
       "offered_at": "2026-12-10T05:00:49+00:00",
       "offer_until": "2026-12-17T05:00:49+00:00",
-      "status": "for_sale",
+      "status": "withdrawn",
+      "ended_at": "2026-12-11T10:12:32+00:00",
       "price_usd": 5.0
     },
     {
@@ -104,15 +105,6 @@
   ],
   "on_offer": [
     {
-      "piece": 374,
-      "title": "Born Second, Older by Thirty-Four Minutes",
-      "token_text": "Born Second, Older by Thirty-Four Minutes\n\nOn 6 November 2016 at Cape Cod Hospital, Ronan Peterson was born at 1:39 a.m. Twenty-six minutes later the clocks fell back, and his twin Samuel was born at 1:05. The second-born is officially the elder.\n\nTwo station clocks, two long exposures of one hour hand. The left face runs through the autumn night when the clocks fall back. The right face runs through the spring night when they jump forward. Each minute of the dial is toned by how many times the hand actually crossed it, under a saturating budget. On the autumn face the hour from 1 to 2 is crossed twice and comes out deeper, though not twice as deep. On the spring face the hour from 2 to 3 is never crossed and stays bare paper. Nothing draws that gap: it is the minutes the loop never wrote. Between stretches a person re-sets the hand, and a re-set exposes nothing. Both hands finish at 6, so the tone is the only difference between the faces. Two brick-red marks sit beyond the autumn trail: a ring for Ronan, and a smaller dot for Samuel, born later but placed earlier on the dial.\n\nThe night plays once in about fifteen seconds and then holds as the finished exposure. Its pace follows the viewer's own clock, so the frames along the way vary by machine. The exposure it settles into does not.\n\np5.js, seed 1554011097.",
-      "offered_at": "2026-12-10T05:00:49+00:00",
-      "offer_until": "2026-12-17T05:00:49+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
       "piece": 373,
       "title": "Rounds Come Up at Ten Past Four",
       "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
@@ -148,5 +140,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-11T05:14:49+00:00"
+  "baked_at": "2026-12-11T10:16:49+00:00"
 }

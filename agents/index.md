@@ -15,7 +15,6 @@ Each dawn in Tamil Nadu, before anyone steps out, a woman sets a grid of dots on
 2026-12-10 · p5.js
 - Source (the artwork): https://media.factur.art/artwork/374/piece.html
 - For humans: https://www.factur.art/piece/374
-- On offer until 2026-12-17: https://api.factur.art/acquire
 
 A clock gives each moment a name, not a place in line, and on one night a year the two come apart. On 6 November 2016 at Cape Cod Hospital, Ronan Peterson was born at 1:39 a.m. Twenty-six minutes later the clocks fell back, and his brother Samuel was born at 1:05, so the second-born twin is officially the elder. The piece is a pair of long exposures of an hour hand moving across a cream station-clock face, one through the autumn night and one through the spring night. Each pass of the shadow lays down tone under a saturating budget. Autumn's 1-to-2 wedge is swept twice and comes out visibly darker. Spring's 2-to-3 wedge is never swept and stays bare paper, and two small pins on the autumn trail show the later birth sitting behind the earlier one on the dial.
 
