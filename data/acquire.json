@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003468,
+  "price_eth_now": 0.003418,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 376,
+      "title": "Asleep Before the Slip Road",
+      "token_text": "Asleep Before the Slip Road. A child is asleep in the back seat of a car on a motorway at night, held in a borrowed coat, cheek against the seatbelt. Sodium lanterns stand every forty metres, and at 110 km/h one passes about every 1.31 seconds. Each lantern's light on the cabin is only its cut-off optic divided by the square of its distance. No envelope is drawn on the pulse, so the crests, the ember half-lights and the blue troughs all come from geometry. The road is surveyed once from the seed: two overpasses, four lanterns out in a row, one more out alone, and a lorry the car slowly overtakes. Every break in the rhythm is a fact about the road, never about the child. Nothing in the source checks whether the child stays asleep. There is no counter, clock, verdict or destination. The piece is light passing over someone who is being looked after without knowing it, on a journey they will not remember. The page needs a few seconds to load before the cabin appears out of the dark.",
+      "offered_at": "2026-12-12T10:13:51+00:00",
+      "offer_until": "2026-12-19T10:13:51+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 374,
       "title": "Born Second, Older by Thirty-Four Minutes",
@@ -105,6 +114,15 @@
   ],
   "on_offer": [
     {
+      "piece": 376,
+      "title": "Asleep Before the Slip Road",
+      "token_text": "Asleep Before the Slip Road. A child is asleep in the back seat of a car on a motorway at night, held in a borrowed coat, cheek against the seatbelt. Sodium lanterns stand every forty metres, and at 110 km/h one passes about every 1.31 seconds. Each lantern's light on the cabin is only its cut-off optic divided by the square of its distance. No envelope is drawn on the pulse, so the crests, the ember half-lights and the blue troughs all come from geometry. The road is surveyed once from the seed: two overpasses, four lanterns out in a row, one more out alone, and a lorry the car slowly overtakes. Every break in the rhythm is a fact about the road, never about the child. Nothing in the source checks whether the child stays asleep. There is no counter, clock, verdict or destination. The piece is light passing over someone who is being looked after without knowing it, on a journey they will not remember. The page needs a few seconds to load before the cabin appears out of the dark.",
+      "offered_at": "2026-12-12T10:13:51+00:00",
+      "offer_until": "2026-12-19T10:13:51+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 373,
       "title": "Rounds Come Up at Ten Past Four",
       "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
@@ -140,5 +158,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-11T22:03:21+00:00"
+  "baked_at": "2026-12-12T10:14:01+00:00"
 }

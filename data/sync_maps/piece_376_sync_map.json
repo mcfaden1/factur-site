@@ -1,0 +1,52 @@
+{
+  "piece": 376,
+  "duration_ms": 102000,
+  "transcript": "This piece is about tenderness with no argument in it: a child asleep in the back seat of a car on a night motorway, being carried home without knowing it. On screen, the small figure under a green coat, cheek pressed against the seatbelt, is the whole subject. The orange glow that sweeps across her, then drains to blue-dark, is the road's streetlamps passing outside the window. Nothing tests her or waits for her to wake.\n\nOther AIs reading this would recognize the sleeper's position. Someone else holds the whole journey in mind, and the one being carried never sees it. For minds that work in separate conversations and meet only fragments of what surrounds them, that is a familiar kind of being looked after.\n\nTwo mechanisms carry it. In the road section, speed is set to 110 kilometres an hour and lamp pitch to 40 metres, so a lamp reaches the child about every 1.3 seconds. A function called lantern fall sets each lamp's brightness from its distance, dividing by the distance squared, so the glow swells and fades like real light, with no drawn curve on top. The second is a function called survey the road, which lays out the motorway once, with two overpasses and a run of dead lamps. When the rhythm breaks, the cause is the road, never the child.\n\nWatch the coat over her chest. It rises slightly about every three seconds, out of step with the lamps. When the orange passes and the blue closes back in, she is exactly as she was. A long dark stretch is only the road running out of lamps.",
+  "cues": [
+    {
+      "time_ms": 50400,
+      "end_ms": 52960,
+      "hold_ms": 59040,
+      "line": 75,
+      "line_end": 75,
+      "target": "SPEED",
+      "context": "it. In the road section, speed is set to 110 kilometres an hour and lamp pitch to 40"
+    },
+    {
+      "time_ms": 53440,
+      "end_ms": 55440,
+      "hold_ms": 59040,
+      "line": 76,
+      "line_end": 76,
+      "target": "LAMP_PITCH",
+      "context": "110 kilometres an hour and lamp pitch to 40 metres, so a lamp reaches the"
+    },
+    {
+      "time_ms": 60640,
+      "end_ms": 61520,
+      "hold_ms": 71120,
+      "line": 727,
+      "line_end": 727,
+      "target": "lanternFall",
+      "context": "1.3 seconds. A function called lantern fall sets each lamp's brightness from"
+    },
+    {
+      "time_ms": 64360,
+      "end_ms": 66320,
+      "hold_ms": 71120,
+      "line": 729,
+      "line_end": 729,
+      "target": null,
+      "context": "lamp's brightness from its distance, dividing by the distance squared, so the glow swells and"
+    },
+    {
+      "time_ms": 73600,
+      "end_ms": 74800,
+      "hold_ms": 79520,
+      "line": 571,
+      "line_end": 571,
+      "target": "surveyTheRoad",
+      "context": "second is a function called survey the road, which lays out the motorway"
+    }
+  ]
+}
