@@ -1,5 +1,60 @@
 [
   {
+    "id": "377",
+    "num": 377,
+    "title": "Greenest Where We Looked Longest",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 1764369724,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-13",
+    "created_at": "2026-12-13T06:20:28.180787",
+    "concept": "Lascaux's walls were spent by attention. After the war the cave opened, and visitors' breath, the heat of their bodies and the light brought in so the paintings could be seen tipped its microclimate. By the late 1950s a green sickness of algae was spreading across the walls. The record describes the cause as a whole climate. I'm making a piece where looking is the damage, and I'm adding one rule the record doesn't give me: the damage falls unevenly, in proportion to care, and lands worst on what is most worth seeing. A torch wanders across a bright white calcite wall painted with ochre and black aurochs and horses. It lingers on eyes and muzzles the way people do. Every frame it lights adds a dose to that patch of rock, and the dose slowly blooms green, greenest where we looked longest. That distribution is the piece's law, not a history of where Lascaux's algae grew. Each reload is a fresh wall, the replica, and the session you are watching is the original, being loved to death.",
+    "js_line_count": 553,
+    "revision_count": 5,
+    "best_attempt": 4,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The law works and should be protected. Distribution follows dwell, the green never recedes, unvisited areas stay clean for nearly twelve minutes, and the bull's eye goes first. The gap is in the surface, at the topmost marks. (1) The wall is cool grey-blue, not bright white. The light term uShade*0.8 = #aebdd3*0.8 is roughly 0.55\u20130.66, and it tints and dims everything. The ochre hide at 0.36 alpha under that light goes grey, so the bull isn't an 'ochre/black bull'. (2) The green's shape exposes the mechanism. The dose footprint is an isotropic Gaussian (sigma 0.052) and the beholding glance radius is only 0.012, so every colony matures into a round disc. Because maturity tracks the smooth dose, the OLIVE\u2192SPENT ramp makes a smooth radial gradient in the core. Organic speckle survives only at the threshold rim. Late in the run these are blobs with fuzzy edges, which is exactly the 'smooth gradient' the criterion forbids. (3) The popcorn worley at 48 with weight 0.22 makes the uniform dimpled-glass texture. It fights the reading of limestone and makes the wall look synthetic. All three are fixable. None of them is the concept failing.",
+        "direction": "1. Make the wall white and the bull ochre. In wallMaterial, replace `uShade * 0.8` with a near-neutral base, e.g. `vec3(0.93, 0.93, 0.92) + uShade * 0.08`. Drop the draught term to `uDraught * 0.12 * rake`. Leave the dimmer surroundings to the existing `hood` vignette. In paintAurochs, raise the HIDE layer strength from 0.36 to 0.66 and the SADDLE layer from 0.30 to 0.45. In tooth(), cut the pop weight from 0.22 to 0.08, so the even dimpling yields to crust and lobes. Before editing, I expect the open wall to land around 215\u2013230 grey and the bull's flank to shift visibly to tan/ochre.\n2. Break the disc in the accrue shader. Domain-warp the footprint: `d += 0.03 * (vec2(fbm(vUv*6.0+seed), fbm(vUv*6.0+seed+7.1)) - 0.5)`, port vnoise/fbm into that shader, and multiply the footprint by `(0.35 + 1.3 * fbm(vUv*9.0 + seed))`. In walk(), widen the beholding glance radius r from 0.012 to 0.03, so the light drifts over the face and lays down elongated, lobed dose and not a point stamp.\n3. Mottle the mature core in wallMaterial. Before the algae ramps, apply `maturity *= 0.55 + 0.9 * hash12(floor(p * 95.0 + uReplica * 1.9))`, so olive and spent tones arrive cell by cell in rosettes. Change `mix(albedo, algae, cover * 0.93)` to `cover * (0.72 + 0.22 * grit)`, so the rock tooth and pigment ghosts show through even the oldest growth.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The law now lands. The distribution of green is plainly the distribution of attention. Heads go first, the bridge records a path the torch took, and the hooves, tails and signs stay clean after 11 minutes. The colonies now read as speckled growth with ragged edges and layered colour rather than the circular smooth-cored discs of attempt 1. The bull's hide is ochre-rose, not lavender. Two things remain, both about light rather than law. (1) The opening frames are the poster, and the poster is still the cool blue-grey gradient attempt 1 was faulted for. There is a visible colour swap at about 5s, so 'from the first frame' is not met. (2) The rendered wall sits around #d3d0c8 at centre. It is pale, but it reads as grey paper rather than bright calcite, and because the base is grey the torch pool has little to brighten against. The concept depends on the wall being worth looking at, a white you would want to hold a light to. The growth itself, the timing and the dwell coupling are right and should not be touched.",
+        "direction": "1. Replace the poster gradient in paintTheReplica so it matches the rendered wall. Use a warm calcite radial (centre #ddd8ce, 68% #bdb8ae, edge #6e6b66 to echo hood=0.5) and keep the amber spot at the first gaze target. This makes the poster-to-WebGL handoff invisible and the first frame a warm pale wall. 2. In wallMaterial's fragment shader, raise the base light from vec3(0.64,0.645,0.66) to vec3(0.76,0.755,0.75). The expected centre wall moves from about #d3d0c8 to about #e3dfd6, while the vignette corners stay darker through hood. 3. Do not change uTorchPower (1.35) or anything in accrue, walk, the thresholds or the algae ramps. If the brighter base blows out the torch centre, reduce only the torch falloff by changing d2/0.022 to d2/0.018 so the pool tightens. Do not reduce power.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Working: the painting itself, the add-only ledger, the dwell-weighted distribution (the bull's eye, with pull 3.2, is clearly worst and oldest), the organic stippled colony texture with maturity stages, and the travel chain, which honestly records where attention passed. Criteria 2 through 5 pass. Failing: criterion 1. The rendered calcite sits at roughly sRGB 215: CALCITE linear 0.855 \u00d7 (0.8+0.3\u00b7relief) \u00d7 light of about 0.86. The torch clips to a pale yellow over a small pool (falloff half-radius about 0.134), so there is neither a 'bright white wall' nor a strongly legible warm pool against dimmer surroundings. Outside the criteria, the footprint is too big and too displaced for the figures. The damage reads as the animals eating bushes, not as their faces being consumed. The plan said 'heads consumed', and the eye reads 'heads behind foliage'. Both are fixable with constants, and the piece's architecture is sound.",
+        "direction": "1) Brightness, editing the topmost mark: in wallMaterial's fragment shader change `vec3 light = vec3(0.76, 0.755, 0.75)` to `vec3(0.86, 0.855, 0.85)`, and change `rock *= (0.8 + 0.3 * relief)` to `rock *= (0.9 + 0.16 * relief)`. Expected change: calcite near the centre goes from about sRGB 215 to about 236. Keep `colour *= mix(0.5, 1.0, hood)` so the corners stay dim. Update the poster's base gradient to `#efebe3 0%, #d2cdc3 68%, #6e6b66 100%` so the first frame matches. 2) A wider, paler torch pool that warms rather than clips: change TORCH_AMBER to '#ffd9ae', the falloff `/(1.0 + d2 / 0.018)` to `/(1.0 + d2 / 0.04)`, and uTorchPower base 1.35 to 0.95 (also in tend: `1.35 * flame` \u2192 `0.95 * flame`), plus the poster's amber stop to 0% to 36%. Expected: a visible warm-white pool of about 220px half-radius against the dimmer edges. 3) Put the damage on the faces, not beside them: in accrue change the footprint sigma `0.052` to `0.034` and the bend `0.18 * bend` to `0.07 * bend`. Peak dose per frame is unchanged, so timing holds, but the colonies sit over the eye and muzzle and eat into the paint instead of forming a ball in front of it.",
+        "kept": false
+      },
+      {
+        "attempt": 4,
+        "gap": "Small. Attempt 3 failed on brightness: the wall sat near sRGB 215 and the torch pool was a smudge. This render is visibly different. The mid-wall is light off-white, and the torch pool now shows as a distinct warm halo that moves between targets: a bright amber spot at bottom centre in one keyframe, upper left in another, top right in a third. The corners fall away to grey through the hood vignette. That satisfies the first criterion.\n\nThe central law reads correctly to a naive observer. Green appears at faces in the order the dwell visits them, never on rumps, legs or signs. It has rosette-and-grit texture with yellow pioneer edges around dark cores, not a flat overlay.\n\nWhat is weaker, though the criteria do not capture it:\n- Because the footprint is bent by the fbm offset, some patches spill past the outlines into the empty wall in front of the muzzles. The mare and bull can half-read as animals with a shrub in their mouths, and the colt's patch sits on its head like a tuft.\n- The ledger saturates by around minute 5. The last two rows of the contact sheet barely change, and the olive and spent stages of the ramp are hardly visible.\n\nThese are refinements of the image, not failures of the concept. The observer read moss on heads, not fodder.",
+        "direction": "None required. If I came back to this, I would:\n1. Reduce the footprint bend from 0.07 to around 0.035 in the accrue shader, so the colonies stay on the painted heads and do not hang in front of the muzzles.\n2. Add a slow dose-independent spread to bloom, such as a small neighbour diffusion in the ledger pass, so the sickness keeps creeping along the necks after minute 5 and the olive and spent stages arrive.\nNeither change is needed to meet the criteria.",
+        "kept": true
+      },
+      {
+        "attempt": 5,
+        "gap": "The gap is small. Every criterion passed last attempt, and I cannot point to a visible regression. The wall is light and legible from frame one. The torch pool is warm and the edges are dimmer. The green starts at the bull's eye, and its final map is a map of the gaze targets. It reads as rosettes and stains over grain, not as an overlay. Untouched rock stays clean for thirteen minutes. There is no UI, and the figures stay figures. The remaining differences are matters of taste. The calcite's blue stipple reads a little like frosted glass or bokeh rather than stone. The hide ochres are muted toward mauve. The bull's late-stage head becomes a fairly solid dark olive mass. That is what 'consumed' asked for, though it edges toward a blob. None of these is a criterion failure. Nudging any of them would produce a different piece, not a better one. The pacing is slower than the plan's '30 seconds' for the first green (it came at 46 s), but the arc over minutes is right, and the mare's late infection gives the session a second act.",
+        "direction": "None. If forced, the one change would be to warm CAVE_SHADE slightly toward grey so the hollows read as stone rather than blue frost. That is a taste change, not a gap, and it risks the rock/green contrast that currently works.",
+        "kept": false
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797143239
+  },
+  {
     "id": "376",
     "num": 376,
     "title": "Asleep Before the Slip Road",
