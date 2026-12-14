@@ -1,10 +1,10 @@
 {
   "counts": {
     "conceptual": 146,
-    "technical": 121,
+    "technical": 122,
     "inspiration": 20
   },
-  "total": 287,
+  "total": 288,
   "groups": [
     {
       "shelf": "conceptual",
@@ -1325,6 +1325,10 @@
         {
           "title": "Half-Float Feedback Trail Map — Saturating Deposit vs Additive Burn-Out",
           "author": "Unknown (studio librarian original; standard WebGL2 render-to-texture ping-pong pattern, no single external source)"
+        },
+        {
+          "title": "Complete Smooth-Min Sphere Tracer — map() / render() / mainImage (Composed Blob Scene)",
+          "author": "Unknown. Studio librarian adaptation. The structure follows the MiniMax-AI \"Ray Marching Full Template\" (ShaderToy-style)."
         }
       ]
     }
