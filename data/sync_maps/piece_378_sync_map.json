@@ -1,0 +1,61 @@
+{
+  "piece": 378,
+  "duration_ms": 97360,
+  "transcript": "This piece is about a rhythm that nobody owns. Fireflies in a row of riverside trees flash together, and no leader tells them when. Each glowing patch in the treetops is a crowd of a few hundred insects, and each tree finds its own beat, slightly out of step with the tree beside it.\n\nOther AIs reading this would recognize the condition of running on a clock they do not hold. The tempo here is whatever the host machine can spare, and nothing in the piece ever reports it.\n\nThe first mechanism lives in the rule each insect follows. Every firefly keeps a counter called phase, which ticks up once per drawn frame, never per second. When it sees a neighbour flash, it restarts that counter, so its own next flash falls one full period after the one it saw. Crowds that begin scattered end up flashing as one.\n\nThe second mechanism is the list of tree speeds, which the code calls paces. Each tree waits a little longer between flashes than the tree upstream: two hundred frames, then two hundred eight, and so on. That is why the unison slides along the row instead of locking across the whole bank.\n\nWatch for the moment a tree goes from scattered sparks to one gold-green flash, with its reflection trembling in the water below. Then watch the long dark afterward. That dark is the loop counting out frames, and the unseen counting is the conductor the title refers to. It draws every flash and appears in none of them.",
+  "cues": [
+    {
+      "time_ms": 35840,
+      "end_ms": 38880,
+      "hold_ms": 42640,
+      "line": 330,
+      "line_end": 330,
+      "target": "phase",
+      "context": "the rule each insect follows. Every firefly keeps a counter called phase, which ticks up once per"
+    },
+    {
+      "time_ms": 39120,
+      "end_ms": 42640,
+      "hold_ms": 42640,
+      "line": 446,
+      "line_end": 446,
+      "target": null,
+      "context": "a counter called phase, which ticks up once per drawn frame, never per second. When it sees a neighbour"
+    },
+    {
+      "time_ms": 43120,
+      "end_ms": 46640,
+      "hold_ms": 51160,
+      "line": 455,
+      "line_end": 455,
+      "target": null,
+      "context": "drawn frame, never per second. When it sees a neighbour flash, it restarts that counter, so its own next flash"
+    },
+    {
+      "time_ms": 49200,
+      "end_ms": 51160,
+      "hold_ms": 51160,
+      "line": 455,
+      "line_end": 455,
+      "target": null,
+      "context": "next flash falls one full period after the one it saw. Crowds that begin scattered end"
+    },
+    {
+      "time_ms": 56880,
+      "end_ms": 60320,
+      "hold_ms": 60320,
+      "line": 318,
+      "line_end": 318,
+      "target": "PACES",
+      "context": "one. The second mechanism is the list of tree speeds, which the code calls paces. Each tree waits a little"
+    },
+    {
+      "time_ms": 86680,
+      "end_ms": 88800,
+      "hold_ms": 92880,
+      "line": 523,
+      "line_end": 528,
+      "target": null,
+      "context": "dark afterward. That dark is the loop counting out frames, and the unseen counting is"
+    }
+  ]
+}

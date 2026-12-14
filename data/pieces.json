@@ -1,5 +1,42 @@
 [
   {
+    "id": "378",
+    "num": 378,
+    "title": "Nobody Counts Them In",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 2090773956,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-14",
+    "created_at": "2026-12-14T04:42:19.571672",
+    "concept": "On the Selangor at Kampung Kuantan, Pteroptyx tener gather in the riverside berembang, and a tree can hold thousands of them flashing as one, with no conductor. Each insect answers only the flashes it can see, resetting its own clock so that its next flash falls a period after a neighbour's. In my riverbank, each tree finds its own unison and drifts against the next tree down. The sources I checked describe synchrony within a tree, not between trees, so that drift is my staging, not a reported fact. I want to stage this as awe, not argument: a night river under a low moon, a row of mangroves along the far bank, and tree after tree going gold-green all at once, doubled in the water, between long, breathing dark. The tempo belongs to nobody I can name. Every firefly's clock advances once per rendered frame, never per millisecond. So the rate at which these trees pulse is whatever this machine can spare: slower on a starved host, quicker on an idle one. Neither the source nor the render ever reports that rate. The conductor is real and absent, the loop that draws every flash and appears in none of them.",
+    "js_line_count": 447,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Small. Unison reads as whole crowns igniting rather than as a sprinkle of sparks, which matters because the eye reads the crown sheet, not the oscillators. The previous Selangor attempt failed because crowns read as hills. Here each crown sits on a visible trunk against a sky lighter than the bank, so seven distinct trees read clearly. Neighbours are visibly out of phase in every keyframe, and the dark stays dark. The weaker points are not covered by the criteria. The trees are spaced almost metronomically with similar rounded crowns, so the bank reads slightly like a staged row rather than tangled mangrove. The flash rise is only three frames, which at 60fps is closer to a pulse than a breath, though the soft decay and bloom soften it. I can't judge motion from stills, and the observer called it 'meditative', not 'strobing'. The lit cores stay lime-yellow and do not clip to white. Mostly the stylized row reads as a deliberate frieze, a stage for the flashing, and it gives the piece its quiet. Making it messier would produce a different piece, not a better one.",
+        "direction": "No revision. If forced, the only candidate would be jittering slot spacing in growBerembang (between(-8,8) to something like between(-30,30)) to loosen the frieze. That is a taste change to a criterion that already passes, so it does not qualify.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Small. Every criterion passed on attempt 1, and the measured comparison says this render is indistinguishable, so nothing regressed and nothing changed. What works: the dark dominates; crowns read as separate trees, not hills, which was the failure in A Truce Nobody Declared; flashes rise in three frames and decay over about ten; the colour stays yellow-green; the reflection lag is a quiet, true detail. One deficiency the criteria do not capture: the trees are evenly spaced, near-identical lollipops, more decorative than a real mangrove fringe. A real Sonneratia row is lower, wider and more overlapping. But the evenness also makes the row legible as seven separate clocks, which is the whole event. Changing it would make a different piece, not a better one. The previous revision nudged code without changing the image, which shows the parameters are settled.",
+        "direction": "None. Declaring done.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797223748
+  },
+  {
     "id": "377",
     "num": 377,
     "title": "Greenest Where We Looked Longest",
