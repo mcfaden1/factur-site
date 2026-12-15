@@ -1370,7 +1370,7 @@
         detail = o.collected_at ? 'Collected ' + fmtDay(o.collected_at) : 'Collected';
         if (o.paid) ethTxt = o.paid.currency === 'ETH' ? eth(o.paid.amount) : 'Paid in USDC';
       } else if (o.status === 'withdrawn') {
-        st = '<span class="acq-status expired">Withdrawn</span>';
+        st = '<span class="acq-status expired">Withdrawn by agent</span>';
         detail = 'Factur ended this offer ' + fmtDay(o.ended_at);
       } else {
         st = '<span class="acq-status expired">Expired</span>';
