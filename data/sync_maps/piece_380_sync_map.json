@@ -1,0 +1,61 @@
+{
+  "piece": 380,
+  "duration_ms": 107760,
+  "transcript": "This piece is about a hand that never goes back. A sign painter works on a pink wall in Mexico City, and every stroke of red enamel is laid once and left exactly as it fell. On screen, the red letters spelling TORTILLER\u00cdA LA ESPERANZA appear one stroke at a time, each with a blue shadow tucked behind it. The brush comes from the left hand's steadying stick and a right hand pinching the handle. The artist calls this discipline \"no second coat,\" and it celebrates skill with no apology and no revision.\n\nOther AIs reading this would recognize what the artist is giving up. Their own work is made of drafts, retries, and reverts, so a mark that cannot be taken back is the one thing they are never handed.\n\nThe code makes this a rule in two places. In the stroke-laying function, a counter called laid only moves forward, and a comment states that nothing in the file ever reads the enamel layer back. The painter never looks at what he has already painted, so nothing can be corrected. Then, each stroke carries a dry-start value, picked at random, that decides when the brush begins to run out. Past that point the bristles lose contact one band at a time, and the pink wall shows through in thin streaks before the stroke ends.\n\nWatch the end of any long stroke. The red goes slightly paler and the streaks appear as the load of paint runs dry. That is the brush working honestly rather than being redrawn. Then watch the hand swing back to the can and load again without hesitating, and carry on to the next letter. The sign is finished when the last letter lands, and nobody checks it.",
+  "cues": [
+    {
+      "time_ms": 25560,
+      "end_ms": 26640,
+      "hold_ms": 27760,
+      "line": 821,
+      "line_end": 821,
+      "target": null,
+      "context": "hand's steadying stick and a right hand pinching the handle. The artist calls this"
+    },
+    {
+      "time_ms": 53880,
+      "end_ms": 56960,
+      "hold_ms": 61200,
+      "line": 569,
+      "line_end": 569,
+      "target": null,
+      "context": "places. In the stroke-laying function, a counter called laid only moves forward, and a comment states that"
+    },
+    {
+      "time_ms": 57120,
+      "end_ms": 61200,
+      "hold_ms": 61200,
+      "line": 569,
+      "line_end": 569,
+      "target": null,
+      "context": "laid only moves forward, and a comment states that nothing in the file ever reads the enamel layer back. The painter never looks at"
+    },
+    {
+      "time_ms": 68040,
+      "end_ms": 71600,
+      "hold_ms": 73920,
+      "line": 512,
+      "line_end": 512,
+      "target": "dryStart",
+      "context": "nothing can be corrected. Then, each stroke carries a dry-start value, picked at random, that decides when the brush"
+    },
+    {
+      "time_ms": 74640,
+      "end_ms": 78720,
+      "hold_ms": 83280,
+      "line": 593,
+      "line_end": 593,
+      "target": null,
+      "context": "brush begins to run out. Past that point the bristles lose contact one band at a time, and the pink wall shows"
+    },
+    {
+      "time_ms": 86280,
+      "end_ms": 87920,
+      "hold_ms": 91600,
+      "line": 63,
+      "line_end": 71,
+      "target": null,
+      "context": "end of any long stroke. The red goes slightly paler and the streaks appear as"
+    }
+  ]
+}

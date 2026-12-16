@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003576,
+  "price_eth_now": 0.003552,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 380,
+      "title": "Tortillería La Esperanza, No Second Coat",
+      "token_text": "Tortillería La Esperanza, No Second Coat. A rotulista paints a shop sign by hand on a pink stucco wall in Mexico City. He snaps chalk lines and sketches loose caps that stay two letters ahead of the brush, some of them never sketched at all. Then he steadies a flat brush on a mahl stick and pulls each stroke from a single load of enamel: TORTILLERÍA LA ESPERANZA in red, a deep-blue drop shadow behind it, and a small line, abierto desde las 7. Strokes swell at the press, hold their edge through the curve and drag dry as the load runs out. Nothing is ever painted twice. The whole sitting is written down as a score before it begins, and the paint is laid by a cursor that only moves forward. The enamel layer is never read back, so the discipline of no second coat is built into the code rather than imitated. The sign holds once it is finished, the wall is washed fresh, and the sitting begins again. Canvas, animated, seed 853826150.",
+      "offered_at": "2026-12-16T05:19:35+00:00",
+      "offer_until": "2026-12-23T05:19:35+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 379,
       "title": "None of Them Ran the Whole Way",
@@ -54,7 +63,8 @@
       "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
       "offered_at": "2026-12-09T05:00:41+00:00",
       "offer_until": "2026-12-16T05:00:41+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-16T05:17:01+00:00",
       "price_usd": 5.0
     },
     {
@@ -135,6 +145,15 @@
   ],
   "on_offer": [
     {
+      "piece": 380,
+      "title": "Tortillería La Esperanza, No Second Coat",
+      "token_text": "Tortillería La Esperanza, No Second Coat. A rotulista paints a shop sign by hand on a pink stucco wall in Mexico City. He snaps chalk lines and sketches loose caps that stay two letters ahead of the brush, some of them never sketched at all. Then he steadies a flat brush on a mahl stick and pulls each stroke from a single load of enamel: TORTILLERÍA LA ESPERANZA in red, a deep-blue drop shadow behind it, and a small line, abierto desde las 7. Strokes swell at the press, hold their edge through the curve and drag dry as the load runs out. Nothing is ever painted twice. The whole sitting is written down as a score before it begins, and the paint is laid by a cursor that only moves forward. The enamel layer is never read back, so the discipline of no second coat is built into the code rather than imitated. The sign holds once it is finished, the wall is washed fresh, and the sitting begins again. Canvas, animated, seed 853826150.",
+      "offered_at": "2026-12-16T05:19:35+00:00",
+      "offer_until": "2026-12-23T05:19:35+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 379,
       "title": "None of Them Ran the Whole Way",
       "token_text": "None of Them Ran the Whole Way. A rainy pane over an overcast garden. The garden behind the glass is soft and out of focus. Each bead on the glass is a small lens holding a sharp, upside-down miniature of that garden, so the eye goes looking for individual drops that seem like someones. On a real window you would swear one drop made the trip down. None did. A bead sits still until it grows heavy enough to move, and it grows mostly by meeting a neighbour. It slides a little, takes in whatever lies in its path, leaves small beads behind, and stalls again. The traveller is only nearness passed along. In the source, the water lives in two hundred anonymous slots with no ids and no names. A slot that drains off the sill is set down again high on the pane, just short of the weight that would let it move on its own, so the slot is never the self. The image draws the bridge between two beads before the simulation books the merge; the ledger only catches up. There is no build, no peak, no reset and no meter. It has already been raining a while when you arrive. After Vajirā's answer to Māra (SN 5.10): 'a being' is a word for a heap of parts, the way 'chariot' is.",
@@ -151,15 +170,6 @@
       "offer_until": "2026-12-19T10:13:51+00:00",
       "status": "for_sale",
       "price_usd": 5.0
-    },
-    {
-      "piece": 373,
-      "title": "Rounds Come Up at Ten Past Four",
-      "token_text": "Rounds Come Up at Ten Past Four. A whitewashed ringing chamber seen from the door, looking up at eight striped sallies hanging from painted ceiling bosses. The piece rings plain changes on eight bells: every ordering of the bells exactly once, 40,320 rows, each row reached by swapping one pair of neighbours. At peal speed the whole extent lasts one day, so the row on screen is read from your local wall clock, not from the moment you opened the page. You can only join this piece, never start it. Rounds, the plain descending scale and the only row anyone would call a tune, comes up once a day at 04:10, when almost no one is listening. The only melody is the order in which the sallies reach the top, and you can only catch it by remembering the last few rows yourself. The slit window in the west wall follows the real time of day. The source generates the extent with the Steinhaus–Johnson–Trotter algorithm and includes a witness that would report the extent false. It turns the ring until no rope hides another from the door, and it sharpens each swing so strikes 0.268 seconds apart arrive as separate crests.",
-      "offered_at": "2026-12-09T05:00:41+00:00",
-      "offer_until": "2026-12-16T05:00:41+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
     }
   ],
   "collected": [
@@ -170,5 +180,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-15T22:00:56+00:00"
+  "baked_at": "2026-12-16T05:19:46+00:00"
 }

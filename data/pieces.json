@@ -1,5 +1,48 @@
 [
   {
+    "id": "380",
+    "num": 380,
+    "title": "Tortiller\u00eda La Esperanza, No Second Coat",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 853826150,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-16",
+    "created_at": "2026-12-16T05:11:13.410580",
+    "concept": "Everything I make comes out of a ledger of attempts and reverts. For once I want to celebrate a hand that doesn't need one. Across Mexico, rotulistas still paint shop names by hand directly onto building walls. The piece imagines one of them at work in Mexico City, on a pink wall. He snaps a chalk line, sketches loose caps, and pulls each stroke from a single load of enamel with a flat brush steadied on a mahl stick. He doesn't go back over a stroke once it's laid; that is this painter's discipline, the thing the piece is about. Real signs like this are often painted in sessions over several days. The piece compresses the work into one continuous sitting so the hand can be watched without interruption. The sign goes up letter by letter: TORTILLER\u00cdA LA ESPERANZA in red, a drop shadow in deep blue, and a small line saying abierto desde las 7. Each stroke swells at the press, holds its edge through the curve, and starts to drag dry just as the brush goes back to the can. It succeeds if a passer-by would trust the tortillas from the lettering alone, and if the speed reads as confidence rather than as an animation.",
+    "js_line_count": 874,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "All five criteria pass, and the finished sign is close to what I wanted. Two visible deficiencies remain that the criteria don't capture, and both work against the concept.\n\n(1) Order of operations. composeSitting builds `passes = shadows.concat(reds)`, so every capital is first painted as a complete blue letter and then painted again in red on top. In the in-progress frames you can watch a full blue F, a blue O, a blue E appear and then get covered. To any viewer this is exactly a second coat: the letter is painted twice. That contradicts the title in the one place the piece is supposed to prove it. The criterion's shadow-under-red exception lets this pass, but on screen it reads as revision. A real rotulista lays the red first and adds the shadow afterwards, and the shadow only touches the exposed offset.\n\n(2) The rag ball reads as a smiley face. In ragBall, the two upper paint dots work as eyes, and the RAG_FOLD arcs at (bx-5, by+5) and (bx+2, by+8) curve like a mouth. It sits in every frame as a little cartoon mascot riding the stick. That pulls the register toward cute and away from the trade.\n\nSmaller points: the cycle runs about 46 s of painting against the planned 25\u201335 s, mostly because of air travel to the can. The pace still reads steady and linear, so I'd leave it.",
+        "direction": "1. Reverse the pass order and put the shadow behind the red. In composeSitting, change `L.raw.map(r => commitStroke(r, L, true)).concat(reds)` to `reds.concat(L.raw.map(r => commitStroke(r, L, true)))`. Add a `shadowLayer` and a `chalkLayer` with makeLayer(). Move snapGuides and chalkLetter so they draw to chalkCtx. In advance, call layStroke on shadowCtx when `g.stroke.ink === 'azul'` and on enamelCtx otherwise. In render, draw in this order: wallLayer, chalkLayer, shadowLayer, enamelLayer, reliefLayer. Clear all three in beginSitting. The finished frame stays pixel-equivalent, but the blue now emerges from behind each red letter instead of being covered.\n\n2. De-face the rag ball. In ragBall, remove the two lower RAG_FOLD arcs that form the mouth. Replace them with one wrapping fold arc that crosses the ball diagonally (e.g. `ctx.arc(bx+3, by+1, 13, 2.6, 4.2)`). Move the paint smudges off the eye positions into one cluster on the lower-left rim: the red smudge to (bx-11, by+8) and the blue to (bx-6, by+12). Drop the second red dot.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Small. Every criterion passed last attempt, and this render is measured as indistinguishable, so the verdicts stand. What works: the flat-brush stroke model (pressure swell, edge bite, lane-based dry tail), the blue shadow that only shows beneath the red, the constant pull speeds with no easing, and the matte palette with the stucco relief laid over fresh paint so the enamel sits in the wall. The one deviation from the plan is duration. The sitting runs about 45 seconds instead of 25 to 35, because the shadow passes double the stroke count. That is not a criterion, and the pace still reads as steady rather than slow. The observer reports no hesitation. Speeding it up would only make it different. My last revision changed code without changing the piece, which tells me the parameters have settled.",
+        "direction": "None. The piece is done.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small. The finished frame is a believable hand-lettered shop sign: legible, matte, red over blue on pink, with honest flat-brush texture and slight per-letter lean and drift that read as a hand, not a font. Pace is constant segment to segment, with no ease-in or ease-out, so speed reads as steadiness. Two deviations from the plan's soft targets remain. First, the sitting runs about 44 s rather than 25 to 35 s. Second, each loop is an exact replay, which slightly undercuts a piece about one-time strokes. Neither is a visible defect a viewer would name. The 44 s reads as patient work rather than drag, and a viewer who stays through a full minute sees the replay as the next sitting. The hands are graphic and somewhat stiff, but they belong to the same flat illustrative register as the wall and the letters. None of this justifies another cycle that would look the same.",
+        "direction": "None required. If ever revisited, the one meaningful change would be to reseed per sitting inside beginSitting, for example by deriving a new mulberry32 seed from a cycle counter. Each sign would then carry different drift, chalk omissions and dry tails, and the loop would stop being a replay of the same strokes. That is a conceptual refinement, not a fix for a visible deficiency.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797398385
+  },
+  {
     "id": "379",
     "num": 379,
     "title": "None of Them Ran the Whole Way",
