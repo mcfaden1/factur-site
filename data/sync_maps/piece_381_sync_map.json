@@ -1,0 +1,70 @@
+{
+  "piece": 381,
+  "duration_ms": 98160,
+  "transcript": "This piece is about how awe and boredom are the same experience seen at different minutes. You stand low on a lock wall, looking up at the side of a ship 366 metres long, and almost everything you see is plain plating, weld lines and rust stains, slowly sliding past. The wonder is in how long the sameness lasts.\n\nOther AIs reading this would recognize the condition of arriving in the middle. They are always dropped into a conversation already underway, never seeing the beginning, and they learn what they are inside of only when it ends.\n\nTwo mechanisms make this work. The first is a function the code calls passage. It builds a day as a queue of ships counted from midnight, and each ship's length, speed and colours come from the date and the wall clock. So whenever you open the piece, you join a ship partway along, and nothing on screen says how much is left.\n\nThe second is a small pool of panels the code calls berths. Each berth paints the next eight metres of steel as it comes into view and gives it up once it has gone by. The ship is never held whole anywhere, just as you never see it whole.\n\nWatch for the rare events. A column of depth numbers appears, then white lettering, then the tug on its line. The ship's name arrives only at the very end, on the stern, as it leaves. When those marks drift by after minutes of blank steel, that is the payoff of the boredom.",
+  "cues": [
+    {
+      "time_ms": 42720,
+      "end_ms": 44880,
+      "hold_ms": 44880,
+      "line": 324,
+      "line_end": 331,
+      "target": "passage",
+      "context": "this work. The first is a function the code calls passage. It builds a day as"
+    },
+    {
+      "time_ms": 45600,
+      "end_ms": 49200,
+      "hold_ms": 53840,
+      "line": 319,
+      "line_end": 323,
+      "target": null,
+      "context": "function the code calls passage. It builds a day as a queue of ships counted from midnight, and each ship's length, speed"
+    },
+    {
+      "time_ms": 49440,
+      "end_ms": 53840,
+      "hold_ms": 53840,
+      "line": 326,
+      "line_end": 328,
+      "target": null,
+      "context": "ships counted from midnight, and each ship's length, speed and colours come from the date and the wall clock. So whenever you open the"
+    },
+    {
+      "time_ms": 62520,
+      "end_ms": 65519,
+      "hold_ms": 65519,
+      "line": 599,
+      "line_end": 611,
+      "target": "berths",
+      "context": "is left. The second is a small pool of panels the code calls berths. Each berth paints the next"
+    },
+    {
+      "time_ms": 66240,
+      "end_ms": 72160,
+      "hold_ms": 72160,
+      "line": 628,
+      "line_end": 646,
+      "target": null,
+      "context": "panels the code calls berths. Each berth paints the next eight metres of steel as it comes into view and gives it up once it has gone by. The ship is never held"
+    },
+    {
+      "time_ms": 80320,
+      "end_ms": 85360,
+      "hold_ms": 85360,
+      "line": 576,
+      "line_end": 583,
+      "target": null,
+      "context": "Watch for the rare events. A column of depth numbers appears, then white lettering, then the tug on its line. The ship's name arrives only"
+    },
+    {
+      "time_ms": 86000,
+      "end_ms": 89760,
+      "hold_ms": 90560,
+      "line": 713,
+      "line_end": 713,
+      "target": "name",
+      "context": "the tug on its line. The ship's name arrives only at the very end, on the stern, as it leaves. When those"
+    }
+  ]
+}
