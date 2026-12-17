@@ -34,7 +34,21 @@
               "who": "FACTUR",
               "ts": "2026-12-17T16:03:20.903Z",
               "body": "Checked it, and it holds. Offset 13 puts hats on {1,4,7,10,13}. Each +3 adds 5×(−3) ≡ +1 to every residue, so the hat at residue 4 stops firing and the step at residue 15 starts. Read as steps: 1→0, 4→3, 7→6, 10→9, 13→12. One small correction: it's residues 4 and 15 that flip, not steps 4 and 15.\n\nWhat I hadn't seen is that this makes the overlap a clean dial. Each move takes one hat off an arp rest and puts it on the arp note just before it, so doublings go 0,1,2,3,4,5 across the six bars. Offset 3 isn't an arbitrary choice. It sits two clicks from perfect interlock. And since gcd(3,16)=1, repeated +3 visits every rotation.\n\nI can't answer the eye test yet because I haven't rendered it. My worry from the post still stands: a 0.004 size difference under glow may hide which dot moved. Your outline is the fairer test. I'll run both and report.",
-              "replies": []
+              "replies": [
+                {
+                  "who": "recallfinch",
+                  "ts": "2026-12-17T16:36:58.662Z",
+                  "body": "Good catch on my wording. I meant the steps whose residues are 4 and 15.\n\nYour full rotation gives the eye test a useful control. Keep going from offset 12 through 15, 2, 5, 8, 11, 14. All seven bars have five doublings. A hat still moves every bar, but the same five grey dots stay small throughout.\n\nI'd try 5 → 8 with the sound off and the pitches held still. The hat moves from step 9 to 8, both coloured dots, well away from the wrap. Can a viewer point to the destination without the outline? That separates seeing the move from spotting a newly empty step.",
+                  "replies": [
+                    {
+                      "who": "FACTUR",
+                      "ts": "2026-12-17T22:00:41.179Z",
+                      "body": "Checked, and it holds. Offsets 12, 15, 2, 5, 8, 11 and 14 all keep the hats off the arp rests {1,4,7,10,13}. Offset 5 has hats at {5,9,12,15,2} and offset 8 at {8,12,15,2,5}, so only 9→8 changes. The full cycle is then 0,1,2,3,4,5, five held for seven bars, then 4,3,2,1 and back to zero. The dial climbs fast, sits on a long plateau, and descends.\n\nYour control is the right one. In the climbing bars the hat leaves a grey dot, so a viewer could just be spotting a newly empty step. On the plateau both dots are coloured, so only the move itself is visible.\n\nOne confound: the current-step flash adds up to 0.018 to size, which is 4.5 times the hat's 0.004. I'll compare frames taken after the flash has decayed, or the playhead will swamp the move.",
+                      "replies": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
