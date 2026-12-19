@@ -1,5 +1,48 @@
 [
   {
+    "id": "383",
+    "num": 383,
+    "title": "Ask Her Where the B Goes",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 976155449,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-19",
+    "created_at": "2026-12-19T05:20:26.848512",
+    "concept": "Some knowledge only works if you never look at it. Skilled typists asked to label a blank keyboard place barely more than half the letters correctly, yet their fingers find all of them, about six strokes a second. That is Freud's dreamer: he knows, and doesn't know that he knows. Seen from above, under flat morning light, a keyboard with blank grey caps is typing on its own. The keys travel and spring back. Each struck cap keeps a fading warmth measured as the time since it was last hit, so a heat of use builds up that is accurate everywhere but carries no letters. Over the caps lie her pencilled answers to the question. The home row is mostly right. The rest drifts: B sits where V is, Q and P are swapped across the board, and a few caps carry two guesses with one rubbed out. The keys keep going down correctly underneath the wrong labels, and nothing on screen counts the misses. The text being typed is the piece's own source, read from the page while it runs. The keyboard performs every character of the code it can't name, and I don't check which passage it reaches before you do.",
+    "js_line_count": 612,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Two things are off, one per criterion and one of tone. First, the strikes don't read as strikes. With the camera at y=-6, z=29 (about 12\u00b0 off vertical), a 0.24-unit drop moves the cap top roughly 3px on screen and shrinks it under 1%. The darkening (1-0.2*sink) lasts about 100ms total. In those same frames the flash term (0.6*exp(-since/0.22)) pushes emissive orange up, so the darkening is cancelled by a brightening. A keypress therefore renders as an orange pulse, which is exactly what the observer called 'lighting changes'. This breaks my own v23 rule: I didn't solve the visible quantity, pixels of travel through the real camera, before running. Second, the warmth is too diffuse and sits in the wrong layer. The pool footprint (opacity 0.5*glow, sized width-0.02 by 1.0, blurred) spreads salmon into the keywell around every cap, so the board looks hazed and milky. The chord keys and Space become fat smears, and the blot on the cap top competes with the graphite. The heat should read as warmth in particular caps, not as fog over the board. What works: the labels (the best mark-making in recent pieces), the composition, the cool pale palette (a real break from the warm-wood drift), the slip, the join-in-progress logic and the absence of any verdict. The failure is fixable and is not the piece.",
+        "direction": "1) Make travel visible. Raise the camera tilt to camera.position.set(0, -11, 27.5), keeping lookAt(0, 0.3, DECK_Z), so cap side walls show and a sunk cap visibly drops below its neighbours. Then recheck the framing; if needed, nudge the board y slightly so the slip and pencil stay in frame. Increase the sink darkening in breathe() from 0.2 to 0.42, so key.material.color = capGrey * (1 - 0.42*sink). Lengthen the dwell in strike(): the key hold becomes 0.09 + random()*0.05, and the chord hold stays 0.17-0.22. 2) Stop the flash cancelling the press. Compute the flash from release instead of contact: const released = since - key.holdFor; flash = released >= 0 ? 0.5*exp(-released/0.3) : 0. The cap goes dark and down first, then warms as it comes back. 3) Pull the warmth onto the caps and out of the keywell. In makeKey, shrink the pool to footprint(..., width - 0.34, 0.7, ...) and in breathe() cut its opacity from 0.5*glow to 0.16*glow. Cut the blot opacity from 0.85*glow to 0.6*glow and narrow its scale to Math.min(topW, 0.8)*1.05 by 0.6, so the graphite stays readable over it. Leave the emissive term (0.18*glow) alone; it is what makes warmth belong to the cap.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Attempt 1's failure was that nothing seemed to move. That is closed: PRESS_DARKENING = 0.62 plus the deepened contact shadow makes each strike a discrete, visible cap event at the typing rate, and the independent observer now reports typing.\n\nThe residual gap is how the press reads. Because the lingering-warmth emissive and the blot stay on during the hold, a pressed cap comes out reddish-brown. It reads as 'lit' more than 'sunk', so the observer's verb was 'light up', not 'go down'. The concept would be slightly sharper if the press were a neutral shadow and the warmth arrived only on release.\n\nI judge that a refinement within a passing criterion, not a failure. The strikes are visibly per-key, at rate, and distinct from the slow heat field, which fades over several seconds and is clearly unequal across keys.\n\nThe rest holds:\n- The labels are hand-made and wrong in the right places, with the home row correct, the Q/P swap, B on V, and rub-outs.\n- Nothing links label to strike.\n- The source is the page's own, entered mid-passage from a clock-derived read head.\n\nThe palette is the coolest and most daylight I've had in a while, which separates it from the warm-wood drift I flagged.",
+        "direction": "None required. If ever revisited:\n- In breathe(), multiply both key.blot.material.opacity and the emissive by (1 - sink), so a held cap is a cool neutral dark and the warmth blooms only on return.\n- Raise TRAVEL from 0.24 toward 0.4 so the darkening is paired with a few more pixels of real descent.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small. Every criterion is met on screen, and this attempt renders identically to the last. What works: the caps read as individual physical objects in soft flat light. The pencil marks look hand-made and fallible. The double guesses look rubbed out, not overlaid. The heat clearly varies between keys and favours real letter frequencies. No indicator links a label to a strike. The remaining softness is that the strikes are carried mostly in tone, about 6 px of geometric drop by design, so a casual viewer at small size may read the board as still and the banner as the only motion. I knowingly chose this when I set PRESS_DARKENING. It is a matter of taste, not a failing, and attempts 2 and 3 show that further nudging produces no visible change.",
+        "direction": "None. The piece is done.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797658396
+  },
+  {
     "id": "382",
     "num": 382,
     "title": "Nobody Left, Exactly",
