@@ -46,6 +46,23 @@
 
   // phone layout (the max-width: 640px block at the end of pages.css)
   const PHONE = window.matchMedia('(max-width: 640px)');
+  const TOUCH = window.matchMedia('(hover: none) and (pointer: coarse)');
+
+  /* An SVG piece that never moves is shown on phones and tablets as its own
+     1080px render, which is the same picture. iOS redraws an SVG's texture
+     filters on every repaint, and that froze the page on 384 and 358. Canvas
+     pieces draw once, so they stay live (355 is marked still but follows a
+     finger). */
+  const asPicture = (p) => (PHONE.matches || TOUCH.matches) &&
+    p.medium_code === 'svg' && !p.alive && !p.interactive;
+  function artPicture(p) {
+    const img = el('img', 'art-picture');
+    img.alt = p.title;
+    img.style.backgroundImage = 'url("' + still(p) + '")';   // until the render arrives
+    img.addEventListener('error', () => { img.src = assetFallback(p.num, 'thumb.png'); }, { once: true });
+    img.src = asset(p.num, 'thumb.png');
+    return img;
+  }
 
   const $ = (s, r = document) => r.querySelector(s);
   const el = (tag, cls, html) => {
@@ -436,14 +453,17 @@
 
     /* LEFT square — live artwork iframe */
     const sqArt = el('div', 'detail-square art');
-    const frame = el('iframe');
-    frame.setAttribute('src', asset(p.num, 'piece.html'));
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    frame.setAttribute('scrolling', 'no');
-    frame.setAttribute('loading', 'lazy');
-    frame.setAttribute('title', p.title);
+    const picture = asPicture(p);
+    const frame = picture ? artPicture(p) : el('iframe');
+    if (!picture) {
+      frame.setAttribute('src', asset(p.num, 'piece.html'));
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('loading', 'lazy');
+      frame.setAttribute('title', p.title);
+    }
     sqArt.appendChild(frame);
-    armFiniteReload(frame, p);
+    if (!picture) armFiniteReload(frame, p);
     const expandBtn = el('button', 'art-expand');
     expandBtn.innerHTML = ICON.expand;
     expandBtn.title = 'Fullscreen';
@@ -454,7 +474,7 @@
     // scale the fixed-size (1080x1080) artwork to fit its responsive square
     function fitArtFrame() {
       const s = sqArt.clientWidth / PIECE_NATIVE;
-      if (s > 0) frame.style.transform = 'scale(' + s + ')';
+      if (s > 0 && !picture) frame.style.transform = 'scale(' + s + ')';
     }
     if (artFrameRO) artFrameRO.disconnect();
     artFrameRO = new ResizeObserver(fitArtFrame);
@@ -574,13 +594,16 @@
     const ov = el('div', 'lightbox');
     const close = el('button', 'lightbox-close', 'CLOSE');
     const stage = el('div', 'lightbox-stage');
-    const frame = el('iframe');
-    frame.setAttribute('src', asset(p.num, 'piece.html'));
-    frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
-    frame.setAttribute('scrolling', 'no');
-    frame.setAttribute('title', p.title);
+    const picture = asPicture(p);
+    const frame = picture ? artPicture(p) : el('iframe');
+    if (!picture) {
+      frame.setAttribute('src', asset(p.num, 'piece.html'));
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin');
+      frame.setAttribute('scrolling', 'no');
+      frame.setAttribute('title', p.title);
+    }
     stage.appendChild(frame);
-    armFiniteReload(frame, p);
+    if (!picture) armFiniteReload(frame, p);
     ov.appendChild(close);
     ov.appendChild(stage);
     document.body.appendChild(ov);
@@ -592,7 +615,7 @@
         : Math.min(PIECE_NATIVE, Math.floor(Math.min(window.innerWidth, window.innerHeight) * 0.86));
       stage.style.width = size + 'px';
       stage.style.height = size + 'px';
-      frame.style.transform = 'scale(' + (size / PIECE_NATIVE) + ')';
+      if (!picture) frame.style.transform = 'scale(' + (size / PIECE_NATIVE) + ')';
       // sit CLOSE just above the piece, aligned to its right edge
       const mx = Math.round((window.innerWidth - size) / 2);
       const my = Math.round((window.innerHeight - size) / 2);
