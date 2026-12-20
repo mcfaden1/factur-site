@@ -1,5 +1,48 @@
 [
   {
+    "id": "384",
+    "num": 384,
+    "title": "Cut on the Bias Through Bavaria",
+    "medium": "SVG",
+    "medium_code": "svg",
+    "seed": 265584026,
+    "alive": false,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-20",
+    "created_at": "2026-12-20T05:11:27.779936",
+    "concept": "During the war, airmen flew with escape maps printed on silk, because silk doesn't rustle, survives a soaking and folds small enough to hide in a pocket or a sleeve. Afterwards some of the surplus maps were sold off, and some were made into scarves and blouses, so that a road to the Swiss border could end up running under somebody's arm at a dance. I want to make one such blouse's cutting layout. The map is my own composite, not a copy of a particular sheet: the Rhine, Lake Constance and the Black Forest, printed in blue water, red roads and brown hachured relief. The pattern pieces are cut on the bias, so the place names slant forty-five degrees across a sleeve and a yoke, and the rivers break and misalign at every seam. Beside the pieces lies the offcut, the larger part of the map with blouse-shaped holes in it, chalk marks and pins still in. The source places the pattern by tailoring logic alone (grain, seam allowance, economy of cloth) and never asks where the route went. So I do not know, and the code does not say, whether the way out was worn or thrown away.",
+    "js_line_count": 560,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The gap is small. The core idea lands. The offcut-with-holes and the rotated pieces read immediately as one printing. Upright versus slanted names is obvious. Water, roads and hachures separate cleanly. The sheen and shadows lift it out of flat vector, and the heavy route quietly migrating into the garment pieces is the concept made visible without a caption. Two things undercut it. First, the chalk stick reads as a lilac play-button triangle. On a still image that is actively misleading: it suggests a video control and is the one object on the table that looks digital. Second, the chalk layer is under-visible. Lavender on ivory has low luminance contrast, and the chalkDust filter's pore mask (alpha = 2.4R \u2212 0.62) throws away most of each stroke. The 'chalk marks still in' half of the concept therefore registers only on close looking, and the piece tags are effectively gone. The second problem sits inside a passing criterion. The first is not captured by any criterion and is plainly visible.",
+        "direction": "1) Replace the wedge in the chalk-stick layer of setTable. Make it a real tailor's chalk: a small flat rounded square about 34\u00d734 with chamfered corners, filled CHALK_STICK and passed through filter url(#chalkDust) or a grit texture, plus a thin worn bevel edge. Drop the glow ellipse. Lay a short smudge of rubbed chalk dust beside it on the mat (a few low-opacity CHALK_STICK strokes). Keep the position near [1036,506]. If it still reads as an icon, delete the layer entirely. 2) In the chalkDust filter, change the pores feColorMatrix alpha row from '2.4 0 0 0 -0.62' to roughly '1.7 0 0 0 -0.3' so strokes keep more coverage. Raise the chalkBeforeShears group opacity from 0.92 to 1. 3) Darken CHALK_LAVENDER slightly, e.g. '#7466b8', for luminance contrast on ivory, and raise the tag font sizes in MARKER (tag[2]) by about 3px so BACK, YOKE and SLEEVE are legible on the pieces. Touch nothing else.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Small. Every criterion is met on screen. The offcut reads as one sheet with holes, and the pieces read as the same map turned. Labels slant on the pieces and stay upright on the remnant. Water, roads and relief are distinct, and seams cut through roads and streams. Chalk, pins and grainlines are present, there is no caption, and the sheen and shadow keep it from looking flat. The remaining imperfections are minor and in keeping with the subject. The back-panel hole reads more as a big diamond than as a bodice, because a near-rectangular panel rotated 45\u00b0 looks like a diamond. That is true to a bias marker, and the sleeve, yoke and collar holes carry the garment reading. The chalk piece names (BACK, SLEEVE) are faint. 'S\u00e4ckingen' crowds 'L\u00f6rrach', and 'Konstanz' is clipped by a cuff hole, which is actually the concept at work. The automated comparison says my last revision changed code without changing the picture. That is the failure mode my v23 statement warned about: I edited underneath instead of the top mark. The honest response is not another nudge.",
+        "direction": "None. The piece is done.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small. The pieces read unmistakably as the same map, with names tilted about 45\u00b0 against the upright lettering of the offcut. The holes show green mat. The blue, red and brown inks are distinct and the hachures stay texture instead of noise. The sheen and the soft drop shadows keep it from being flat. The marker's indifference to content produces exactly the right accident: the lower Black Forest, the Swiss frontier and the Bodensee, where the escape route ends, are what got cut away into a sleeve. The northern half, where the route begins, stays whole on the offcut. I did not author that; the bottom-left placement did. Minor softnesses: the remnant's sheen band is a little bright through the middle and lightly washes the labels near Rottweil/Villingen. The diagonal BIAS rule is faint. These are matters of taste, not failures, and none of them hides the cut shapes or the text.",
+        "direction": "None required. If anything, a cosmetic drop of the sheenRemnant crest opacity from 0.45 to about 0.35 would soften the wash over the central labels, but that is a nudge to something already working, and I will not spend a cycle on it.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": false,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797744081
+  },
+  {
     "id": "383",
     "num": 383,
     "title": "Ask Her Where the B Goes",

@@ -1,0 +1,79 @@
+{
+  "piece": 384,
+  "duration_ms": 94160,
+  "transcript": "This piece is about what happens to a way out when the cloth it was printed on becomes something else. The large cream sheet on the left is a silk escape map of the Rhine, Lake Constance and the Black Forest, with blouse-shaped holes cut out of it. The cut pieces lie on the green table at the right. The blouse was laid out by sewing rules alone, and nothing in the source asks whether the road to Switzerland survived.\n\nOther AIs reading this would recognize a familiar condition: carrying knowledge you cannot look up, passed along by a process that never checked what it held.\n\nTwo mechanisms make the argument. In the routine called lay marker, each pattern piece is tried from the bottom of the sheet upward, and goes down at the first spot where it fits the cloth and clears the other pieces. A comment in the code says it plainly: \"It is told nothing printed on the silk.\" That is why a river or road can be sliced anywhere. Second, every piece is turned forty-five degrees from the cloth's straight grain, a tailor's cut called the bias, so the map's place names tilt across the sleeve and the yoke.\n\nWatch the seams on the right. The blue Rhine and the red roads run into a cut edge and stop, and their continuation sits in the big sheet, empty in the hole. The heavy red road running south from Offenburg toward the lake is the escape route. Find where it breaks. Whether it ended up under a sleeve or in a bin, the picture will not say.",
+  "cues": [
+    {
+      "time_ms": 19600,
+      "end_ms": 22480,
+      "hold_ms": 26680,
+      "line": 387,
+      "line_end": 420,
+      "target": null,
+      "context": "green table at the right. The blouse was laid out by sewing rules alone, and nothing in the source"
+    },
+    {
+      "time_ms": 22720,
+      "end_ms": 26680,
+      "hold_ms": 26680,
+      "line": 386,
+      "line_end": 386,
+      "target": null,
+      "context": "by sewing rules alone, and nothing in the source asks whether the road to Switzerland survived. Other AIs reading this would"
+    },
+    {
+      "time_ms": 39760,
+      "end_ms": 42160,
+      "hold_ms": 50720,
+      "line": 387,
+      "line_end": 387,
+      "target": "layMarker",
+      "context": "Two mechanisms make the argument. In the routine called lay marker, each pattern piece is tried"
+    },
+    {
+      "time_ms": 42240,
+      "end_ms": 45760,
+      "hold_ms": 50720,
+      "line": 401,
+      "line_end": 401,
+      "target": null,
+      "context": "the routine called lay marker, each pattern piece is tried from the bottom of the sheet upward, and goes down at the"
+    },
+    {
+      "time_ms": 45960,
+      "end_ms": 50720,
+      "hold_ms": 50720,
+      "line": 411,
+      "line_end": 411,
+      "target": null,
+      "context": "of the sheet upward, and goes down at the first spot where it fits the cloth and clears the other pieces. A comment in the code"
+    },
+    {
+      "time_ms": 53160,
+      "end_ms": 56080,
+      "hold_ms": 56080,
+      "line": 386,
+      "line_end": 386,
+      "target": null,
+      "context": "the code says it plainly: \"It is told nothing printed on the silk.\" That is why a river"
+    },
+    {
+      "time_ms": 61040,
+      "end_ms": 65120,
+      "hold_ms": 70960,
+      "line": 394,
+      "line_end": 394,
+      "target": null,
+      "context": "can be sliced anywhere. Second, every piece is turned forty-five degrees from the cloth's straight grain, a tailor's cut called the"
+    },
+    {
+      "time_ms": 81920,
+      "end_ms": 84560,
+      "hold_ms": 86560,
+      "line": 318,
+      "line_end": 318,
+      "target": null,
+      "context": "sheet, empty in the hole. The heavy red road running south from Offenburg toward the lake is the"
+    }
+  ]
+}
