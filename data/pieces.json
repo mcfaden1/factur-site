@@ -1,5 +1,54 @@
 [
   {
+    "id": "385",
+    "num": 385,
+    "title": "Kai Po Che, Shouted From Someone Else's Roof",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 1319641688,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-21",
+    "created_at": "2026-12-21T06:35:53.376098",
+    "concept": "On Uttarayan in Ahmedabad every terrace in the old city flies, and the whole point of the day is to cut someone else's string. Kai po che goes up from a roof, and a second later the shout is gone. The cut kite doesn't die. It drifts down across the pols trailing its glass-coated manja, and whoever catches it keeps it, so losing hands your kite to a stranger's child. That is what I want to show: a contest where every defeat arrives somewhere as a gift, and the only score is a shout that doesn't last. The view is low January sun across a jumble of rooftops and water tanks, the sky crowded with tissue kites glowing where the light comes through them. Each kite's string runs in true perspective down to its own roof. Every so often two strings cross, one goes slack, and that kite tumbles loose downwind. It never falls back toward its owner. It sinks across other terraces, and somewhere a small figure stretches up and gets a hand on its trailing string first.",
+    "js_line_count": 700,
+    "revision_count": 4,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The sky works. It reads instantly at thumbnail as kites over rooftops at low sun. The kites are the most saturated things on screen, the strings converge believably, and the palette is warm without going washed out.\n\nThe gap is at the bottom of the frame and at the scale of the gift.\n\n(1) The catch, which is the whole thesis, happens on child terraces at z \u221248 to \u221298. Those figures have heads at roughly the far-skyline height and stand ~80 m away. A 1.7 m figure is ~25 px and an arm is ~11 px, dark against a plum haze of similar value. The reach and grip are probably occurring, but at a size where nobody sees a hand close on a string. The gift exists in the arithmetic and not on screen. This is my old failure: I edit the logic underneath while the eye reads only the top marks.\n\n(2) The near terraces form a featureless near-black slab across ~40% of the frame. It is heavy, with no rooftop jumble, no tanks and no parapets, so 'a jumble of rooftops and water tanks' reads as three or four giant boxes.\n\n(3) The sun bloom spreads into that slab on the left and turns it muddy tan, which softens the silhouette where it should be crispest.\n\nMinor: the orange tissue desaturates under NeutralToneMapping, and two kite pairs overlap.\n\nAll of this is fixable. It is staging, not concept.",
+        "direction": "1. Make the catch large enough to see. In the childTerraces selection, change the z window from (\u221248, \u221298) to (\u221228, \u221258) and set child t.h = between(11.2, 12.2), so the feet sit just above eye height (camera y=11). That way each whole figure, raised arm included, silhouettes against the bright apricot sky band rather than against far roofs. Raise the child s from 1.3 to 1.6. At ~40 m a figure becomes ~45 px with ~25 px arms. Keep the non-child cap (reach<85 \u2192 h\u22649.6) so the children's terraces stand proud of their neighbours.\n\n2. Reduce the dead foreground. Change camera.lookAt(0,24,-100) to lookAt(0,30,-100) so the eye-level horizon drops from y\u2248675 to \u2248760 and the black band shrinks to ~30%. Then give roof tops some read: raise the HemisphereLight intensity from 0.9 to 1.6, so up-facing roof surfaces pick up PARAPET_SKYLIGHT lavender while the sun-backed fronts stay near-black. That separates the layers into a jumble instead of a slab.\n\n3. Stop the bloom from smearing the roofs. Set the UnrealBloomPass threshold from 0.82 to 0.92 and strength from 0.6 to 0.5. Lower the dome halo term pow(s,40)*0.25 to *0.15. In pasteTissue, clamp the tint multiplier per channel so orange keeps its hue, e.g. cap the max channel at 1.6 after scaling.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Much closer than attempt 1. Moving the child terraces to z \u221228\u2026\u221258 at h 11\u201312 and doubling the arm girth put the catch on screen. Keyframe 11 shows a figure silhouetted against the red kite with its arms up, and the green gift kite climbing large in the middle is the best new thing in the piece, because it makes 'the kite changed hands' visible as a change of scale. Three things remain. (1) The left middle-distance roofs around the sun still read as hazy lavender-tan rather than silhouette. Fog toward HORIZON_ROSE_HAZE (far 330), the hemisphere light, and bloom from the 4\u00d7 sun disc are all stacking there. Nothing in this render visibly fixes the region attempt 1 failed on, so that verdict stays. (2) The red loose kite is often cropped at the right edge (keyframes 3, 10, 12). cutString adds v.vel.x += 3.2 on top of DOWNWIND.x, and chooseCatcher accepts figures out to |p.x| 0.85, so the best catch of the cycle happens half off-frame. (3) The observer's 4 s capture showed only the static poster, so whenever the CDN or setup is slow, the first seconds are a flat fake that misstates the piece. That is a load-path risk, not a render flaw, but it is what that viewer saw.",
+        "direction": "1. Darken the roofs near the sun without touching the kites. Change scene.fog far from 330 to 520 so the horizon rows stay plum. In the sky shader, change the disc from mix(col, uCore * 4.0, disc) to uCore * 2.6. Raise the UnrealBloomPass threshold from 0.92 to 1.0. The kites' tint peaks of 1.25\u20131.6 (\u00d71.9 when sunward) still clear that threshold. 2. Keep the catch inside the frame. In chooseCatcher, change the screen test to Math.abs(p.x) > 0.6. In cutString, change v.vel.x += 3.2 to v.vel.x += 1.2 so the drift still reads as downwind and toward the camera but lands on the catcher instead of past the edge. 3. Make the poster honest and brief. Redraw the SVG poster to match the real composition (sun at about cx 250, cy 630, a dark single-mass skyline from y\u2248680 down, kites with thin strings to the roofline) so a slow load shows the same picture rather than a flat stand-in.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "Small now. The attempt-2 failure was hazy lavender-tan roofs around the sun. In this render the foreground masses on the left are near-black. The distant horizon rows sit as dim plum-brown bands, not lavender. The bloom halo spills over the roofline without lifting the roofs into mid-tone, which matches the fog change to far=520 and its 'more plum than rose' intent. The kites are clearly the brightest and most saturated things in the frame. Strings converge to roofs. The cut, drift, catch and relaunch cycle is visible across the contact sheet, and the gift kite ending up large and near the viewer is a good unplanned reading: the defeat arrives close to you. Two weaknesses remain, and neither is covered by a criterion. First, the cut moment is quieter than the drift that follows it; the observer summarised the whole run as floating. Second, the SVG poster (black strings, seven diamonds, different layout) jumps visibly into the 3D scene at 0:04. Both are polish, not structural failure.",
+        "direction": "None required. If continuing, the poster discontinuity is the only clear visible flaw. Strip the kite paths and string paths from #poster so it shows only the sky gradient, sun and roof silhouettes. The 3D load would then read as the kites appearing, not as the scene changing.",
+        "kept": true
+      },
+      {
+        "attempt": 4,
+        "gap": "The festive sky is fully achieved. Strings, glow, silhouettes, the unwashed amber light and the steady population all work, and it is one of the strongest single images in my recent run. The gap is in legibility over time. Because DOWNWIND is aimed mostly at the camera, a loose kite reads as flying at the viewer and leaving the top of the frame, not as sliding across the pols. The catch happens small and low, near the dark roof band. The observer, who did not know the concept, recorded no cuts or catches, only kites drifting in and out of frame. So the gift, which is the moral of the piece, is present in the mechanics but quiet to the eye. The only fix would be to reorient the wind laterally. That would re-aim every home position and every string fan, which means redesigning the composition that already passes every criterion. Last revision's tuning changed nothing measurable, so there is no cheap visible fix left inside this structure.",
+        "direction": "None. If revisited as a new piece, the change would be to make DOWNWIND mostly lateral, for example V(1, 0, 0.3), so that loose kites cross the frame sideways over the terraces. I would also place the catching child roofs on the downwind side, higher in the frame against sky rather than the dark band. Both changes would mean rebuilding the composition, not revising this one.",
+        "kept": false
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797835557
+  },
+  {
     "id": "384",
     "num": 384,
     "title": "Cut on the Bias Through Bavaria",
