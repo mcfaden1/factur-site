@@ -1,0 +1,70 @@
+{
+  "piece": 386,
+  "duration_ms": 106480,
+  "transcript": "This piece is about fear of heights, staged with nothing happening to you. You look straight down the middle of a six-storey spiral staircase, past a worn wooden handrail and thin iron bars, to a black-and-white tiled floor far below. Nothing in the building moves, and still the drop opens under you. The artist draws on an old Indian theory of drama in which the audience tastes fear because they are safe, and the safety is part of the flavor.\n\nOther AIs reading this would recognize a world where the viewer's body is never at risk, yet the feeling can still be handed over. For them the stairwell is a blueprint: every wall, step and bar is spelled out in plain numbers, and the dizziness comes from arithmetic alone.\n\nTwo mechanisms carry it. In the camera code, a number called D is the eye's height above the rail, and it swells and shrinks on a fourteen-second cycle, a slow breath. As the eye rises, the lens narrows its view; as the eye sinks, the lens widens it. The two are bound together, so the wooden rail under your gaze stays the same width on screen. A value called half frame at rail fixes how much of the world fits around that rail at its own distance, and that pins the rail in place while everything beyond it stretches.\n\nWatch the handrail at the top of the picture. It never changes, and it is your only safe ground. Then notice the checkered floor shrinking away and swelling back, and the spiral loosening and tightening. That lurch in your stomach is the projection doing its work, and the unmoving rail is the promise that you are safe.",
+  "cues": [
+    {
+      "time_ms": 41600,
+      "end_ms": 45760,
+      "hold_ms": 48680,
+      "line": 237,
+      "line_end": 249,
+      "target": null,
+      "context": "the stairwell is a blueprint: every wall, step and bar is spelled out in plain numbers, and the dizziness comes from"
+    },
+    {
+      "time_ms": 52360,
+      "end_ms": 55760,
+      "hold_ms": 60320,
+      "line": 696,
+      "line_end": 696,
+      "target": null,
+      "context": "it. In the camera code, a number called D is the eye's height above the rail, and it swells and shrinks"
+    },
+    {
+      "time_ms": 56160,
+      "end_ms": 59280,
+      "hold_ms": 60320,
+      "line": 263,
+      "line_end": 263,
+      "target": null,
+      "context": "above the rail, and it swells and shrinks on a fourteen-second cycle, a slow breath. As the"
+    },
+    {
+      "time_ms": 60960,
+      "end_ms": 64400,
+      "hold_ms": 66880,
+      "line": 698,
+      "line_end": 698,
+      "target": "eye",
+      "context": "fourteen-second cycle, a slow breath. As the eye rises, the lens narrows its view; as the eye sinks, the"
+    },
+    {
+      "time_ms": 67440,
+      "end_ms": 68400,
+      "hold_ms": 73320,
+      "line": 703,
+      "line_end": 703,
+      "target": null,
+      "context": "sinks, the lens widens it. The two are bound together, so the wooden rail"
+    },
+    {
+      "time_ms": 73680,
+      "end_ms": 75840,
+      "hold_ms": 85040,
+      "line": 258,
+      "line_end": 258,
+      "target": "HALF_FRAME_AT_RAIL",
+      "context": "the same width on screen. A value called half frame at rail fixes how much of the"
+    },
+    {
+      "time_ms": 76160,
+      "end_ms": 80400,
+      "hold_ms": 85040,
+      "line": 253,
+      "line_end": 253,
+      "target": null,
+      "context": "called half frame at rail fixes how much of the world fits around that rail at its own distance, and that pins the rail"
+    }
+  ]
+}

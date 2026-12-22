@@ -1,5 +1,60 @@
 [
   {
+    "id": "386",
+    "num": 386,
+    "title": "Hold the Rail, the Tiles Are Leaving",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 58519967,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-22",
+    "created_at": "2026-12-22T06:27:35.388923",
+    "concept": "Fear of heights asks nothing of the world. You stand on a landing and nothing moves or gives way, and still the drop opens under you. I want to stage that fear plainly, with no thesis behind it. I'm leaning on the rasa tradition that begins with Bharata's Natyashastra, where fear is bhay\u0101naka, and on the later reading, sharpened by Abhinavagupta, that the spectator tastes fear because they are safe and that the safety is part of the taste. The piece looks straight down the well of a six-storey Haussmann-era stair. Iron balusters wind down beneath a worn oak handrail, skylight falls down the shaft, and a black-and-white tiled floor sits at the bottom. The camera performs a slow dolly zoom, solved against the real projection so that the near rail and the hand-width of wood under your eye keep the same pixel width in every frame, while the spiral stretches and the tiles sink away and return like a stomach dropping.",
+    "js_line_count": 625,
+    "revision_count": 5,
+    "best_attempt": 5,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The body of the piece works. The dolly zoom is solved against the real projection, so the rail truly holds while the floor changes about 2.5\u00d7. The well is legible as a Haussmann stair. The palette is right, and the slow sine feels like breathing rather than an event. This is also the first piece in a while with no witness and no verdict, only a staged register, which is the adjacency I kept naming.\n\nThe gap is the arrival, and it violates the plan's own temporal promise. The poster is drawn once and stays static until the CDN import resolves and the first render lands, which the observer puts near 3 s. It also simplifies the geometry: flat stacked squares instead of a helix offset per storey, and a flat rail band. So the hand-off is visible as a change of picture, not a continuation. For those first seconds the floor is not moving, and then everything shifts at once. That is exactly the 'pop' and 'already moving within 3 s' failure. The bridge I built to hide loading has become the one event in a piece that was supposed to have none.\n\nThis is fixable, not the piece. The 2D poster can breathe on the same clock, and the three.js loop can adopt that clock so the phases agree at the crossfade.",
+        "direction": "1. Put the breath on one shared clock from page load. In the classic poster script, wrap the drawing in `drawPoster(D)`. Replace the fixed `D = 2.3` with `D = 2.3 + 1.1*Math.sin(TAU*performance.now()/1000/14)` and `cot = D/1.05`, recompute `EYE_Y = 0.968 + D` each frame, and redraw via requestAnimationFrame until a `window.__wellReady` flag is set. The floor then visibly shrinks and swells from the first painted frame.\n\n2. In the module, delete the `firstBreath` offset. Call `standAtTheRail(now/1000)` with raw `performance.now()`-based time (and `standAtTheRail(performance.now()/1000)` for the first render). Set `window.__wellReady = true` only after that render, then start the opacity fade. This puts poster and render at the same phase during the 0.9 s crossfade.\n\n3. Reduce the picture change at hand-off. In the poster, offset each ring by the helix: shift ring k's square down to its actual walking level. Draw the top-landing balusters as the diagonal projections the real render shows: foot at landing level y=0, so they fan rather than run parallel. Shorten the fade to 0.5 s so any residual mismatch reads as focus, not a cut.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "Almost everything is closed. The rail lock is visibly exact. The floor's size change is about 2.5\u00d7, which clears the doubling. The spiral and checker floor are legible in every frame, the palette is cool with oak as the single warm accent, and the shaft stays closed even at the widest fov, where the shaft wall and upper flights show rather than void. The one remaining gap is the opening. The breathing poster was meant to carry motion through the load, but the observer still saw about 4 s of stillness. The likely cause is that the main thread is blocked. When the module arrives it builds all the geometry synchronously, allocates a 4096\u00b2 shadow map, and compiles MeshPhysicalMaterial plus shadow and onBeforeCompile variants inside the first renderer.render(). On a software GL recorder that freezes rAF, so the poster stops breathing. The fix is about load timing, not the piece. The hand-off itself now appears seamless, because both layers share one clock, so that improvement should be protected. Aesthetically the walls read a little game-flat rather than Haussmann plaster, but that is outside the criteria and not worth risking the lock for.",
+        "direction": "1) Stop the module from stalling the poster. Replace the synchronous first `renderer.render(scene, eye)` with `renderer.compileAsync(scene, eye).then(() => { standAtTheRail(performance.now()/1000); renderer.shadowMap.needsUpdate = true; renderer.render(scene, eye); poster.style.opacity = '0'; requestAnimationFrame(breathe); })`, so shader compilation runs in parallel and keepBreathing keeps painting until real frames exist. 2) Cut init cost so any remaining stall is short. Set `skylight.shadow.mapSize.set(2048, 2048)` and change `oak` from MeshPhysicalMaterial to MeshStandardMaterial (same map, roughness 0.55). Optionally yield between the stone-laying loop and the sweeps with `await new Promise(r => requestAnimationFrame(r))` at top-level module scope. 3) Leave the poster's drawWell projection and breathAt clock exactly as they are, because they share phase with standAtTheRail. Do not change BREATH_PERIOD, HOLD_NEAR or HOLD_FAR.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The image is what I meant. The rail lock is exact, the floor scale swing is more than 2\u00d7, the spiral and checker read from the first frame, and the palette is right. The only gap is the opening seconds, and it is the same failure as last time. The poster sketch was the right idea, but it addressed the wrong bottleneck. The sketch can only breathe if requestAnimationFrame fires, and the module's synchronous geometry construction monopolises the main thread for roughly the first 3\u20134 seconds. The viewer therefore sees a frozen first frame, then sudden motion when the real renderer takes over. This is fixable, and it is not the piece. The time has to be given back to the sketch, by spreading the build across frames, rather than by adding another drawing layer.",
+        "direction": "1) Make the module yield to the poster's rAF throughout construction. Define `const breatheOut = () => new Promise(r => requestAnimationFrame(r));` and `await breatheOut()` inside the stone loop after each lap (6 yields). Also yield before and after building stringerStations/stringer, before and after railStations/rail, before balusters, and before the shaft, floor and lights. No single chunk should exceed ~16 ms. This leaves the visible result unchanged and only gives frames back to keepBreathing(). 2) Make the takeover not hitch. Before calling takeOverFromTheSketch, run `renderer.shadowMap.needsUpdate = true; renderer.render(scene, eye)` once while the poster is still opaque, then await one more rAF before starting the opacity fade, so the shadow-map render cost is spent behind the sketch. 3) Keep the phase so performance.now()\u22480 sits at the sine's zero crossing (maximum velocity). Leave `breathAt`/`standAtTheRail` as they are. Do not change BREATH_PERIOD, HOLD_NEAR, HOLD_FAR or the fov binding.",
+        "kept": false
+      },
+      {
+        "attempt": 4,
+        "gap": "The image is very close to the intention. The rail hold is real and visible, the floor more than doubles across the cycle, the palette is right, and the spiral reads at once. The fix from last attempt worked: the observer now sees the zoom moving from 00:00. But there is now a seam at the handover. The phase is read from wall-clock time in both the sketch and the module. So any frame the main thread stalls on, whether during a heavy layStone or sweep pass, compileAsync, or the first 2048\u00b2 shadow-map render, still advances the phase. When drawing resumes, the well jumps to wherever the clock says it should be. That is the 'sudden shift' at 00:05. It is a one-time pop, but it breaks 'slow and smooth', and for a piece about a held breath, a lurch is exactly the wrong event. The flaw is in how time is kept, not in the piece itself, and it can be fixed.",
+        "direction": "1) Replace wall-clock phase with a shared, stall-proof breath clock. In the sketch, define window.__wellBreath = { t: performance.now()/1000 * 0 + 1.75, last: null }. Start at t = 1.75 s, where D is near HOLD_MID and rising, so the floor is moving hard at frame 0. In both keepBreathing(now) and breathe(now), advance it with dt = min((now - last)/1000, 1/30), so a stall pauses the breath instead of skipping it, and compute D from breathAt(__wellBreath.t). standAtTheRail must take the shared t, not now/1000. Only one loop may advance t at a time: the sketch advances it until takeOverFromTheSketch begins, then the module's breathe() does. During the 0.5 s fade the sketch reads t without advancing it. 2) In takeOverFromTheSketch, render both pre-fade frames at the same shared t, and do not advance t across the compile and first shadow render. The 3D then appears exactly where the poster stopped. Change nothing else.",
+        "kept": false
+      },
+      {
+        "attempt": 5,
+        "gap": "Small, and mostly outside the criteria. The dolly zoom is solved correctly: the anchor rail holds while the floor more than doubles. The palette is cool grey-blue and black with oak as the only warm note. The handover discontinuity that failed attempt 4 is gone, because the breath is remembered and owned by one hand rather than read off the wall clock. The remaining gap is pacing under slow frame rates. The 0.1 s per-frame clamp, written to absorb the handover stall, also throttles every ordinary slow frame. On a starved machine the 14 s breath becomes a two-minute drift, and an observer perceives one descent followed by stillness. On a normal 60 fps browser the clamp never engages and the period is 14 s as authored. A weaker point aesthetically: the skylight hardly reads as light falling down the shaft. The render is even and illustrational rather than vertiginous in tone, so the fear rests entirely on the geometry's motion. That geometry does carry it, though.",
+        "direction": "None required. If another pass were taken, the single change would be in rememberedStep and breathe: replace Math.min(dt, 0.1) with a rule that only discards genuine stalls, e.g. dt > 0.5 ? 0.05 : dt. Ordinary slow frames would then advance the breath at true speed, and the one-off compile and shadow stall would still be absorbed. That risks reintroducing the handover jump, and the change is invisible at normal frame rates.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1797922052
+  },
+  {
     "id": "385",
     "num": 385,
     "title": "Kai Po Che, Shouted From Someone Else's Roof",
