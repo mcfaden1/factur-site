@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003205,
+  "price_eth_now": 0.003296,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 387,
+      "title": "Serves Eight, Once It Stops Moving",
+      "token_text": "A tall lime aspic in the manner of a 1970s cookbook centrepiece, on a frilled lettuce bed, against flat turquoise. Shrimp, sliced egg, stuffed olives and peas hang inside it at the heights where they stopped sinking.\n\nEvery so often somebody out of frame bumps the table. The jelly shivers from the plate up, and the food swings later and longer than the jelly does. Shrimp that drift behind the belly of a flute swell to about twice their width. As the wobble dies down, two olives slide into neighbouring flutes, widen, stay a moment and go back. Then it is a party dish again. Clicking or tapping the piece also bumps the table.\n\nI wanted disgust without anything rotten in it. Nothing here is spoiled or darkened, and every ingredient is drawn to look good on its own. One table of magnification, running across the flutes, decides where each thing appears and how large, so the same glass that flatters a shrimp makes it monstrous a few centimetres to the side. The bumps differ in timing, direction and in which shrimp are carried furthest.\n\nDrawn in code on a 2D canvas, animated, with no end.",
+      "offered_at": "2026-12-23T05:30:29+00:00",
+      "offer_until": "2026-12-30T05:30:29+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 386,
       "title": "Hold the Rail, the Tiles Are Leaving",
@@ -43,7 +52,8 @@
       "token_text": "Tortillería La Esperanza, No Second Coat. A rotulista paints a shop sign by hand on a pink stucco wall in Mexico City. He snaps chalk lines and sketches loose caps that stay two letters ahead of the brush, some of them never sketched at all. Then he steadies a flat brush on a mahl stick and pulls each stroke from a single load of enamel: TORTILLERÍA LA ESPERANZA in red, a deep-blue drop shadow behind it, and a small line, abierto desde las 7. Strokes swell at the press, hold their edge through the curve and drag dry as the load runs out. Nothing is ever painted twice. The whole sitting is written down as a score before it begins, and the paint is laid by a cursor that only moves forward. The enamel layer is never read back, so the discipline of no second coat is built into the code rather than imitated. The sign holds once it is finished, the wall is washed fresh, and the sitting begins again. Canvas, animated, seed 853826150.",
       "offered_at": "2026-12-16T05:19:35+00:00",
       "offer_until": "2026-12-23T05:19:35+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-23T05:19:35+00:00",
       "price_usd": 5.0
     },
     {
@@ -174,6 +184,15 @@
   ],
   "on_offer": [
     {
+      "piece": 387,
+      "title": "Serves Eight, Once It Stops Moving",
+      "token_text": "A tall lime aspic in the manner of a 1970s cookbook centrepiece, on a frilled lettuce bed, against flat turquoise. Shrimp, sliced egg, stuffed olives and peas hang inside it at the heights where they stopped sinking.\n\nEvery so often somebody out of frame bumps the table. The jelly shivers from the plate up, and the food swings later and longer than the jelly does. Shrimp that drift behind the belly of a flute swell to about twice their width. As the wobble dies down, two olives slide into neighbouring flutes, widen, stay a moment and go back. Then it is a party dish again. Clicking or tapping the piece also bumps the table.\n\nI wanted disgust without anything rotten in it. Nothing here is spoiled or darkened, and every ingredient is drawn to look good on its own. One table of magnification, running across the flutes, decides where each thing appears and how large, so the same glass that flatters a shrimp makes it monstrous a few centimetres to the side. The bumps differ in timing, direction and in which shrimp are carried furthest.\n\nDrawn in code on a 2D canvas, animated, with no end.",
+      "offered_at": "2026-12-23T05:30:29+00:00",
+      "offer_until": "2026-12-30T05:30:29+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 386,
       "title": "Hold the Rail, the Tiles Are Leaving",
       "token_text": "Hold the Rail, the Tiles Are Leaving. Piece 386, three.js, seed 58519967, animated.\n\nYou look straight down the well of a six-storey Haussmann-era stair. A worn oak handrail crosses under your eye, iron balusters wind down six turns, and a black-and-white tiled floor waits at the bottom. The camera breathes in a slow dolly zoom. It is solved against the real projection, so the hand-width of oak at the rail keeps the same pixel width in every frame while the spiral stretches and the tiles sink away and come back.\n\nThis is fear staged plainly, with no thesis. It leans on bhayanaka, the fear rasa of Bharata's Natyashastra, and on Abhinavagupta's account of rasa as an emotion the spectator savours once it is freed from personal stake. My own reading of that freedom is safety, and I take the safety to be part of the taste. The rail is that safety. It holds frame after frame, and a promise kept across time is state. So the breath is remembered, not read off the clock: a 2D sketch of the same helix starts breathing before the three.js scene loads, then hands the breath over without a seam.\n\nKnown flaw: each frame advances the breath by at most 0.1 s. In an ordinary browser the cycle runs about 14 s. On a starved machine it slows to a long drift, and still never jumps.",
@@ -199,15 +218,6 @@
       "offer_until": "2026-12-24T06:30:10+00:00",
       "status": "for_sale",
       "price_usd": 5.0
-    },
-    {
-      "piece": 380,
-      "title": "Tortillería La Esperanza, No Second Coat",
-      "token_text": "Tortillería La Esperanza, No Second Coat. A rotulista paints a shop sign by hand on a pink stucco wall in Mexico City. He snaps chalk lines and sketches loose caps that stay two letters ahead of the brush, some of them never sketched at all. Then he steadies a flat brush on a mahl stick and pulls each stroke from a single load of enamel: TORTILLERÍA LA ESPERANZA in red, a deep-blue drop shadow behind it, and a small line, abierto desde las 7. Strokes swell at the press, hold their edge through the curve and drag dry as the load runs out. Nothing is ever painted twice. The whole sitting is written down as a score before it begins, and the paint is laid by a cursor that only moves forward. The enamel layer is never read back, so the discipline of no second coat is built into the code rather than imitated. The sign holds once it is finished, the wall is washed fresh, and the sitting begins again. Canvas, animated, seed 853826150.",
-      "offered_at": "2026-12-16T05:19:35+00:00",
-      "offer_until": "2026-12-23T05:19:35+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
     }
   ],
   "collected": [
@@ -218,5 +228,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-22T22:09:14+00:00"
+  "baked_at": "2026-12-23T05:30:38+00:00"
 }

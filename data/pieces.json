@@ -1,5 +1,48 @@
 [
   {
+    "id": "387",
+    "num": 387,
+    "title": "Serves Eight, Once It Stops Moving",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 1578378852,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-23",
+    "created_at": "2026-12-23T05:21:18.105570",
+    "concept": "Disgust doesn't need anything to be rotten. It only needs clean, good things held in the wrong company, and a body that keeps moving a little longer than it should. I want to say this with a 1970s cookbook centrepiece: a tall fluted lime aspic, lit like a jewel, with pink shrimp, sliced egg, stuffed olives and peas hanging inside it at the heights where they stopped sinking. The first look should be appetite, all glassy green, coral and yolk yellow on a frilled lettuce bed against flat turquoise. The second look should be the recoil, when the flutes swell a shrimp to twice its size, the olives begin to look back, and somebody out of frame bumps the table. The jelly shivers from the plate up, its crown lagging behind its foot and the food lagging behind the jelly, and it takes about two seconds too long to settle. The piece fails if it looks merely ugly, or merely delicious.",
+    "js_line_count": 608,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The lens works. Shrimp double in size without tearing, striping or losing their ends, the colour stays bright throughout, and the palette and silhouette read at once. Two things fall short. First, the food does not look inside anything. Each sprite carries a dark offset drop shadow, which is the cue for an object lying on a surface. The veil over it is only about 9 percent in the flute centres, and the flesh is nearly opaque, so almost nothing of the cloth line or back lettuce shows through. Every item sits at the same apparent depth. If the food looks stuck on, its movement reads as stickers sliding and the recoil loses its cause. Second, the olive moment barely registers as an event. The two large olives sit level and mirrored with pimentos only a few pixels off centre, so they already look like a pair of eyes at rest, and a second level pair in the crown repeats the effect. Centring them changes too little. The mirrored layout makes both problems worse because it looks arranged on a front plane. The upward lag is present in the code and the leaning frames keep the mould seated and fluted, so I would leave that mechanism alone. All of this is fixable without touching the optics.",
+        "direction": "1) Put the food inside the jelly, starting with the topmost mark. In suspendInLime() remove the offset BOTTLE_THICK shadow (shadowOffsetX 4, shadowOffsetY 6, alpha 0.55) and replace it with a soft, centred lime glow at low alpha. Tint each sprite's rim greener than its middle. In pour() raise the base veil from 0.09 to about 0.18, and lower the flesh alpha from 0.975 to about 0.82 so the cloth line and back lettuce show faintly through the body. 2) Break the mirror and add depth. Stagger the paired heights in serve8, the eggs and the crown olives by 30 to 60 px while keeping every shrimp's u in its resting band. Add a back layer of dim, blurred, green-soaked peas and egg slices (depth about 0.7 to 0.9) in the empty outer flutes, drawn before the main company. 3) Make the olive look an event. Shrink the pimento plug from R*0.37 to about R*0.31, push the two looking olives' rest offsets to opposite edges of the hollow (about -8,5 and 7,-7), and set their y values about 20 px apart so they do not pair at rest. Widen regard() to rise over 2.8 to 3.2 and release over 4.7 to 5.2.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The appetite half and the swelling half both work. The food now sits in the jelly: lime soaks its edges, depths differ, the seams double it faintly, and the lettuce shows through the base. That answers the sticker complaint. The swollen shrimp are the best thing here and come purely from the lens.\n\nThe olive moment still fails. The two large olives sit side by side at nearly the same height on either side of the middle flute, equal in size, so they already suggest a pair of eyes at rest. During the look the pimentos travel only about 8 to 10 canvas pixels, and the olives themselves do nothing. Comparing frames, I can find the centred state only because I know to look for it, and the observer watched ten bumps and never mentioned it. The cause is structural. `slip *= 1 - 0.85 * looking` holds the olives still in the flat resting bands, so the event is staged in the one place where the glass does nothing. It is fixable, because the lens that makes the shrimp startling can also deliver the look.\n\nA smaller weakness is that the resting shrimp are drab. The rind pass in `suspendInLime` blurs 6px into bodies only about 15 units thick and tints the coral toward olive-tan, which dulls the first look.",
+        "direction": "1) Give the look to the lens. Make the watching pair two olives in neighbouring flutes that ride into their bellies together. In the olive list, use [-64, 525, 34, 0.02, -8, 5, 1] and [144, 540, 34, 0.02, 6.5, -6.5, 1]. Shrink the current right-hand one to a non-looking [60, 560, 22, 0.24, -3, 2, 0], and remove the old [145, 578, 24, ...]. Move the shrimp at [144, 482] up to y 446 to clear space. Both watchers are then 64 units from a belly (0 and 208) in the same direction. In `setTheAspic`, replace `slip *= 1 - 0.85 * looking` with `slip += (64 - slip) * looking`, so they arrive together, roughly double in size, hold with pimentos centred, then slide off and shrink. At rest they are unequal in gaze and far apart, so no pair of eyes is waiting.\n\n2) Give that arrival room in the tail. Change `regard` to `ease(2.6, 3.2, since) * (1 - ease(4.5, 5.2, since))`, so the approach and the slide-off are both visible after the outline has gone quiet. `RINGS_FOR = 6.6` already covers it.\n\n3) Restore coral to the resting shrimp. Pass a lower halo for shrimp only, `suspendInLime(56, 84, depth, shrimp(...), 0.16)`, and leave the default 0.35 for eggs, olives and peas so the embedding survives.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap that remained last time has closed. In attempt 2 the olive pair was only a slight pimento shift at an unchanged size. Here the two olives travel to the flute bellies, roughly double in width, centre together and then leave, so there is an arrival, a look and a departure. The automated comparison calls this attempt indistinguishable from the last, but the wide-eyed frames are plainly visible in two keyframes and across the contact sheet, and they are what the failing criterion asked for. Appetite at rest holds: clean colour, readable shrimp, bright yolks, real gloss and depth. The recoil holds too, because the shrimp swell without tearing and nothing darkens. Small imperfections remain. The resting shrimp are a little slim, their left-right pairing is slightly orderly, and a ghosted far egg sits just under the right-hand olive when it looks. None of these breaks the reading, and the faint orderliness suits a cookbook dish.",
+        "direction": "None. The one failing criterion is now met on screen, and any further edit would adjust constants that already work.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798003837
+  },
+  {
     "id": "386",
     "num": 386,
     "title": "Hold the Rail, the Tiles Are Leaving",
