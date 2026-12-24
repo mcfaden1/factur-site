@@ -1,5 +1,48 @@
 [
   {
+    "id": "388",
+    "num": 388,
+    "title": "The Peas Had Nothing to Do With It",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 1438918681,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-24",
+    "created_at": "2026-12-24T06:10:10.650291",
+    "concept": "Anger almost never lands on its cause. It lands on whatever is nearest, and the bystanders are the ones who leave the ground. A family dinner is laid on a tomato-red cloth under one hard lamp, and a fist we never see has just hit the near left corner of the table. Plates, forks, a gravy boat, a full wine glass and some eighty peas hang in the air, highest near the blow and barely lifted at the far end, each one cut loose from its own shadow. Time thickens at the top of the jump so you can look around inside a quarter second of rage. Then everything comes down slightly wrong: a fork across a plate, wine on the cloth, one pea still rolling through the silence, which is the worse part. The next blow starts from that mess, because nobody at this table is going to straighten it.",
+    "js_line_count": 958,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The structure works. The near-left plate's gap to its shadow is roughly a fifth of the frame, the near-right plate's is under half that, and the far plates barely separate, so the blow has a direction without a fist. The later hangs clearly start from the disordered table, with the purple stain and moved cutlery still in place. The silence reads as silence, and the lone pea crosses the open red at lower left where it can be followed.\n\nThe failure is in the objects' own marks during the hang, which is the image people meet first. In the air the cutlery stops being steel. The near-left fork and knife turn dark oxblood, almost the colour of the cloth, because they are pure metal reflecting an environment map whose whole lower half is red. At rest they are clean grey. So the forks and knives are identified by their shadows, not by themselves, and the near knife in the opening is a small dark sliver.\n\nThe wine glass has a related problem. In the opening frame its bowl sits directly in front of the serving dish and a crowd of peas, so the most eloquent object on the table becomes a maroon smudge with a ghost stem. The wine then lands behind the glass and under the near-right plate's edge, so after the first fall the stain is mostly hidden. It only becomes obvious from the second blow on.\n\nA smaller weakness is that pea shadows on the white plates read a little like printed spots. I would leave that, since it is honest lamp behaviour and the moving peas explain it. All of this is fixable in materials and placement. The idea is sound.",
+        "direction": "1. Keep steel grey at every tilt. Give `steel` its own environment map instead of sharing `whatSteelSees`: same upper stops, but replace the lower stops ('#33211c' at .47, '#5e140d' at .53, '#a82617' at 1) with greys carrying only a hint of red, about '#5c5652' at .47, '#7a706a' at .53, '#8f7468' at 1. Drop `steel` metalness from 1 to about 0.7 so the lamp adds some diffuse grey. Expected change: airborne fork and knife faces go from dark oxblood to a mid grey clearly lighter than the cloth, while resting cutlery barely shifts. China, wine, gravy and glass keep the existing map.\n\n2. Clear the background behind the glass in the opening. Move `dish` home from (2.2, -.3) to about (3.7, -.5), which still clears both right-hand plates and the table edge, and shift `glass` home x from .2 to about -.1. The tilted bowl and pouring wine should then sit against bare red. Check the projected bowl against the dish outline at phi .5 before running, and re-check the pea route, because the random sequence downstream may shift.\n\n3. Let the first stain show. In `soakIn()` for blow 0, extend the wine run past the glass mouth toward the viewer (add about +.5 in z across the nine blots) so a readable patch of purple lies on open cloth in the first silence, not only beneath the glass and plate.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap is small. The separation of object from shadow works immediately and carries the whole idea. The force clearly comes from the near left: that plate has the largest gap and steepest tilt, while the far plates barely clear the cloth. The previous failure is visibly repaired. Forks and knives read as steel against the red both in the air and at rest. The glass bowl now sits to the right of the serving dish over cloth, with its foot-and-stem shadow confirming what it is. The aftermath holds up, with the fork across the plate, the stains staying, and later jumps starting from displaced positions. What remains weak is the wine in flight. It is dark maroon over dark red at the shaded right side, so the glass reads as tipped before it reads as spilling. The gravy pour and the later stain carry the idea of spillage instead. The upper quarter of the frame is empty black, which suits the unseen person but gives the peas little to stand against except their own brightness. Neither weakness breaks the piece.",
+        "direction": "None required. If the piece were ever reopened, the only thing worth touching is the airborne wine: a slightly lighter, more translucent WINE_IN_AIR, or a wine.outward aimed so the tongue crosses lit cloth or a plate and not the dark right edge.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap is small. The detached shadows do the main work: every object is visibly cut loose from the place it was sitting. The direction of the blow reads without a hand, because the near-left plate has the largest gap and tilt and the far plates have the least. The settled frames carry the second half of the idea, with the fork across the plate, the stains, the scattered peas and one pea alone on bare cloth. Later launches keep the stains and the displaced crockery.\n\nTwo weaknesses remain. The wine leaving the glass is dark red against red, so in the hang it reads as a tinted glass with a dark patch near it more than as a pour. The pea shadows falling on the cream plates can briefly look like spots painted on the china. Neither breaks the reading of the scene. The hard shadows that cause the spots are the same ones that make everything look airborne, so softening them would cost more than it gained. The last revision made no visible difference, which suggests further adjustment of constants is finished.",
+        "direction": "None. The remaining weaknesses are side effects of choices that carry the piece: hard shadows and a red cloth. Changing them would put the airborne reading at risk.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798093144
+  },
+  {
     "id": "387",
     "num": 387,
     "title": "Serves Eight, Once It Stops Moving",

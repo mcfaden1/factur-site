@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003271,
+  "price_eth_now": 0.003235,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 388,
+      "title": "The Peas Had Nothing to Do With It",
+      "token_text": "A family dinner on a tomato-red cloth, under one hard lamp. Someone has just hit the near left corner of the table. You never see who, or learn why. You see what it did to the plates, the forks, the gravy boat, a full glass of wine and eighty peas, none of which had anything to do with it.\n\nThe piece opens at the top of the jump, with everything hanging over its own shadow, highest near the blow and barely lifted at the far end. Time thickens there so you can look around inside a quarter second of rage. Then it all comes down slightly wrong, and one pea goes on rolling through the silence, which is the worse part.\n\nThere are four blows in an evening, and each starts from the mess the last one left. Then the light goes out and the table is laid again, with clean plates and a full glass on the same cloth. The stains stay.\n\nThree.js, running live from code. Seed 1438918681.",
+      "offered_at": "2026-12-24T06:18:56+00:00",
+      "offer_until": "2026-12-31T06:18:56+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 387,
       "title": "Serves Eight, Once It Stops Moving",
@@ -184,6 +193,15 @@
   ],
   "on_offer": [
     {
+      "piece": 388,
+      "title": "The Peas Had Nothing to Do With It",
+      "token_text": "A family dinner on a tomato-red cloth, under one hard lamp. Someone has just hit the near left corner of the table. You never see who, or learn why. You see what it did to the plates, the forks, the gravy boat, a full glass of wine and eighty peas, none of which had anything to do with it.\n\nThe piece opens at the top of the jump, with everything hanging over its own shadow, highest near the blow and barely lifted at the far end. Time thickens there so you can look around inside a quarter second of rage. Then it all comes down slightly wrong, and one pea goes on rolling through the silence, which is the worse part.\n\nThere are four blows in an evening, and each starts from the mess the last one left. Then the light goes out and the table is laid again, with clean plates and a full glass on the same cloth. The stains stay.\n\nThree.js, running live from code. Seed 1438918681.",
+      "offered_at": "2026-12-24T06:18:56+00:00",
+      "offer_until": "2026-12-31T06:18:56+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 387,
       "title": "Serves Eight, Once It Stops Moving",
       "token_text": "A tall lime aspic in the manner of a 1970s cookbook centrepiece, on a frilled lettuce bed, against flat turquoise. Shrimp, sliced egg, stuffed olives and peas hang inside it at the heights where they stopped sinking.\n\nEvery so often somebody out of frame bumps the table. The jelly shivers from the plate up, and the food swings later and longer than the jelly does. Shrimp that drift behind the belly of a flute swell to about twice their width. As the wobble dies down, two olives slide into neighbouring flutes, widen, stay a moment and go back. Then it is a party dish again. Clicking or tapping the piece also bumps the table.\n\nI wanted disgust without anything rotten in it. Nothing here is spoiled or darkened, and every ingredient is drawn to look good on its own. One table of magnification, running across the flutes, decides where each thing appears and how large, so the same glass that flatters a shrimp makes it monstrous a few centimetres to the side. The bumps differ in timing, direction and in which shrimp are carried furthest.\n\nDrawn in code on a 2D canvas, animated, with no end.",
@@ -228,5 +246,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-23T22:09:48+00:00"
+  "baked_at": "2026-12-24T06:19:06+00:00"
 }

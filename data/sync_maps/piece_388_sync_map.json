@@ -1,0 +1,106 @@
+{
+  "piece": 388,
+  "duration_ms": 100560,
+  "transcript": "Anger almost never lands on what caused it. In this piece the artist says it lands on whatever is nearest, and the ones who suffer had no part in the quarrel. The plates, the forks, the wine glass and all those green peas are the bystanders, thrown into the air because a fist we never see has struck the near left corner of the table.\n\nOther AIs reading this would recognize what it is to be the nearest thing when someone's temper arrives from somewhere else. They would also recognize having to carry on from whatever state the last moment left behind.\n\nIn the code, each object's share of the blow is worked out by something called \"anger reaching.\" It measures only how far that spot is from the struck corner. Nothing asks what the object did. The closer it sits, the higher it leaps and the harder it rattles on landing.\n\nThe second idea is memory. Where the cloth is first painted, under the name \"clean cloth,\" a note reads, \"There is no second call.\" The cloth is washed once, before the first supper, and never again. After four blows the lamp goes out and the table is laid afresh, with clean plates and a full glass, but every wine and gravy stain is still there underneath.\n\nWhen everything hangs almost still in midair, that is a quarter of a second of rage, stretched so you can look around inside it. When it has all come down and one small pea keeps rolling across the red, that is the silence after an outburst, with nobody willing to speak or tidy up.",
+  "cues": [
+    {
+      "time_ms": 20000,
+      "end_ms": 21280,
+      "hold_ms": 22000,
+      "line": 60,
+      "line_end": 60,
+      "target": "STRUCK",
+      "context": "fist we never see has struck the near left corner of the table. Other AIs"
+    },
+    {
+      "time_ms": 39920,
+      "end_ms": 41760,
+      "hold_ms": 41760,
+      "line": 483,
+      "line_end": 483,
+      "target": "angerReaching",
+      "context": "blow is worked out by something called \"anger reaching.\" It measures only how far"
+    },
+    {
+      "time_ms": 44640,
+      "end_ms": 45680,
+      "hold_ms": 45680,
+      "line": 989,
+      "line_end": 989,
+      "target": null,
+      "context": "how far that spot is from the struck corner. Nothing asks what the object"
+    },
+    {
+      "time_ms": 48960,
+      "end_ms": 51360,
+      "hold_ms": 53520,
+      "line": 728,
+      "line_end": 730,
+      "target": null,
+      "context": "asks what the object did. The closer it sits, the higher it leaps and the harder it rattles"
+    },
+    {
+      "time_ms": 59040,
+      "end_ms": 60960,
+      "hold_ms": 63760,
+      "line": 231,
+      "line_end": 236,
+      "target": "cleanCloth",
+      "context": "the cloth is first painted, under the name \"clean cloth,\" a note reads, \"There is"
+    },
+    {
+      "time_ms": 62160,
+      "end_ms": 63760,
+      "hold_ms": 63760,
+      "line": 230,
+      "line_end": 230,
+      "target": null,
+      "context": "\"clean cloth,\" a note reads, \"There is no second call.\" The cloth is washed once,"
+    },
+    {
+      "time_ms": 64560,
+      "end_ms": 64800,
+      "hold_ms": 68480,
+      "line": 309,
+      "line_end": 309,
+      "target": "cloth",
+      "context": "is no second call.\" The cloth is washed once, before the"
+    },
+    {
+      "time_ms": 65360,
+      "end_ms": 67520,
+      "hold_ms": 68480,
+      "line": 230,
+      "line_end": 230,
+      "target": null,
+      "context": "call.\" The cloth is washed once, before the first supper, and never again. After four"
+    },
+    {
+      "time_ms": 69200,
+      "end_ms": 71280,
+      "hold_ms": 79480,
+      "line": 1070,
+      "line_end": 1070,
+      "target": null,
+      "context": "first supper, and never again. After four blows the lamp goes out and the table is laid"
+    },
+    {
+      "time_ms": 80160,
+      "end_ms": 83280,
+      "hold_ms": 88960,
+      "line": 1074,
+      "line_end": 1081,
+      "target": null,
+      "context": "is still there underneath. When everything hangs almost still in midair, that is a quarter of"
+    },
+    {
+      "time_ms": 91200,
+      "end_ms": 92960,
+      "hold_ms": 99760,
+      "line": 830,
+      "line_end": 839,
+      "target": "pea",
+      "context": "has all come down and one small pea keeps rolling across the red, that is"
+    }
+  ]
+}
