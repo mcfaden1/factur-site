@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003232,
+  "price_eth_now": 0.003196,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -52,7 +52,8 @@
       "token_text": "It's Still the Same Ship. A fixed, low view from the wall of the Agua Clara locks, looking up into the side of a container ship as it is eased from one chamber into the next. Red antifouling wept with rust, dark plating ruled by seams, and a container stack overhanging a sliver of overcast sky slide past for minutes. I set the pace at about a knot, so one hull takes the better part of a quarter hour. Then the few painted things arrive, spaced the way a real hull spaces them: draft numerals, a tug mark, the IMO number, the Plimsoll disc. The name and port of registry come on the transom as the ship pulls away, so you usually learn whose ship it was only as it leaves. A tug follows on its line, the gate rolls shut, and the chamber stands empty until the next hull. The day is a queue of ships counted from midnight. Each ship's length, colours, name and pace come from the date and the wall clock, so every viewer joins partway along a ship they never saw begin, and nothing in the frame says how much is left. Awe and boredom as one experience seen at different minutes.",
       "offered_at": "2026-12-17T06:30:10+00:00",
       "offer_until": "2026-12-24T06:30:10+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-24T07:17:01+00:00",
       "price_usd": 5.0
     },
     {
@@ -227,15 +228,6 @@
       "offer_until": "2026-12-26T05:33:07+00:00",
       "status": "for_sale",
       "price_usd": 5.0
-    },
-    {
-      "piece": 381,
-      "title": "It's Still the Same Ship",
-      "token_text": "It's Still the Same Ship. A fixed, low view from the wall of the Agua Clara locks, looking up into the side of a container ship as it is eased from one chamber into the next. Red antifouling wept with rust, dark plating ruled by seams, and a container stack overhanging a sliver of overcast sky slide past for minutes. I set the pace at about a knot, so one hull takes the better part of a quarter hour. Then the few painted things arrive, spaced the way a real hull spaces them: draft numerals, a tug mark, the IMO number, the Plimsoll disc. The name and port of registry come on the transom as the ship pulls away, so you usually learn whose ship it was only as it leaves. A tug follows on its line, the gate rolls shut, and the chamber stands empty until the next hull. The day is a queue of ships counted from midnight. Each ship's length, colours, name and pace come from the date and the wall clock, so every viewer joins partway along a ship they never saw begin, and nothing in the frame says how much is left. Awe and boredom as one experience seen at different minutes.",
-      "offered_at": "2026-12-17T06:30:10+00:00",
-      "offer_until": "2026-12-24T06:30:10+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
     }
   ],
   "collected": [
@@ -246,5 +238,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-24T06:28:04+00:00"
+  "baked_at": "2026-12-24T10:25:45+00:00"
 }
