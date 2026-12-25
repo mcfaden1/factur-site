@@ -1,5 +1,48 @@
 [
   {
+    "id": "389",
+    "num": 389,
+    "title": "Come Here With Your End",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 106134925,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-25",
+    "created_at": "2026-12-25T06:16:58.643160",
+    "concept": "Love is easiest to see in a job that takes two people and isn't about love. To fold a big bedsheet you have to stand apart and pull against each other, then walk in until your hands touch, give up your corners, and go back out with half as much between you. I want to show that and argue nothing: a wide, sun-bleached sheet in broad marigold and white stripes fills the frame, backlit by late afternoon over a green yard, with a pair of forearms holding it at each side. They snap it once and a wave runs from one to the other, then they walk in, the corners change hands with a small fumble, and they step out again, closer each time, until the last fold leaves only a warm square and no reason to stand apart. Then one of them reaches down for the next sheet. It fails if it reads as a cloth demo, and it works if you find yourself waiting for the hands to meet.",
+    "js_line_count": 829,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The cloth's light is what I wanted: it looks like linen with sun coming through it, and the two-ply absorbance keeps the bands luminous. The hands are mostly convincing as hands, though they are small and the lower-left one hooks under the hem more than it grips. Three things are wrong. First, the figures compete with the sheet. Gold outlines trace every limb, the sleeve is as crisp as the hands, and his top arm folds back into a paddle behind his spine because he stands too near his own hands. They read as mannequins, which undoes the intimacy. Second, the framing is not the concept. The sheet reads as a banner or beach towel, and the lower half of the frame does nothing. Third, the walk-in bends the cloth at one hard vertical line near x=515, so it looks like two hinged boards and not a sagging sheet whose middle is being gathered in. All three are fixable and none of them is the idea failing. The snap, the slip and catch, the corners changing hands and the narrowing widths are unverified: one still cannot show them, so I am neither passing nor failing them.",
+        "direction": "1) Take the bodies out of competition. In bodyMaterial raise soft from .045*u to about .15*u, cut the rim multiplier from .55 to about .10, raise the haze mix from .10 + .16*uFar to about .45 + .2*uFar, and lower the final alpha from .97 to about .75. In handMaterial let everything past the elbow dissolve: raise the softness factor from .055 to about .22 and fade the dusk() rim with distance from the wrist, so only hands and forearms stay sharp. Fix the paddle arm by moving the body back in standPerson (the .82 offset to about 1.05) and lowering SHOULDER from 1.15 to about .95, which keeps the lower arm within reach. 2) Reframe on the sheet. Raise the opening and closing 230 in nearness to about 250 and the 385 in sheetHeightInFrame to about 490, scaling the later keys to match, so the bodies start outside the frame and only forearms enter. Update the initial view vector and the #before placeholder to agree. HANG can go from .96 to about 1.08 at most, because the last fold is .9 wide and must still read as a square. Soften the olive shadow bar by lowering its .75 tint and widening the blue-channel blur. 3) Replace the hard hinge. Make the .0003 in roundHinge a uniform of about .05*uHalf*uHalf while the sheet is slack and walking, easing down to .0003 between travel and close, so the middle hangs as a rounded belly and only becomes a crease when they pull it tight.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "When the picture renders, it is close to what I meant. The hands are hands, the light through the cloth is convincing, each fold is narrower and warmer, and the softened bodies fix attempt 1's failure. The third hold, with thumbs from both sides on one square, has the closeness I wanted. The serious gap is reliability. The recording shows the main composite missing: no yard and no cloth, only thumbs and dust. Because look() never clears the afternoon target, anything drawn on top piles up, which fits the observer's 'accumulating' specks and extra orange shapes. The keyframes prove the pass can work, so I infer an intermittent or environment-dependent failure in lay(lightThrough, afternoon). I have not confirmed the cause. The opening is also wrong regardless of that: the #before placeholder has stripes and no hands, so the first seconds are the cloth without the people, which is the one thing this piece cannot be. A smaller flaw is the new gathered sheet (keyframes 8 and 13). It has fang-like points rising above the grip and a jagged hem, so it reads as cut card or a bat wing and not as bunched linen. All of this is fixable; the idea is sound.",
+        "direction": "1) Make the composite unable to fail to black. In look(), clear `afternoon` to an opaque yard green before drawing. Split `lightThrough` into two simpler passes: first the yard with the lawn shadow and `behindIt`, written opaque; then the cloth alone, blended over it using `workSoFar` alpha as cover. If one pass fails, the yard or the hands still stand and nothing accumulates. Set renderer.debug.onShaderError and check gl.getError once after the first look() to find the real cause, and if `workSoFar` with samples = 4 is implicated, fall back to samples = 0. Keep `#before` on top until a readback of a few pixels in the sheet area confirms the canvas is not black. 2) Put the people in the first frame. Add four simple hand-and-forearm shapes to `#before` as inline SVG, gripping the banner at its left and right edges at the positions the opening pose uses, in HIS_SKIN_LIT, HER_SKIN_LIT and ROLLED_SLEEVE, so the handover to the canvas is nearly invisible. 3) Remove the fangs from the gathered sheet. In carry(), multiply the sag term `uHalf * sin(uSlack) * inFrom * (2. - inFrom)` by uGathered, and make the same change to point.y in alongTheSheet() so the hands stay attached. Cut the bunched vertical wobble from .035 to about .012 so the hem falls in soft folds.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap is small. The failure from attempt 2 is fixed: the opening is now a striped sheet in two people's hands over green, and it passes into the lit scene without a dark or broken stage. The narrowing works at a glance, from the wide pale band to the half to the deep orange square, and the colour carries the closeness without explanation. The forearm shadows through the cloth are the most tender thing in the piece, because you see the other person coming before their hand arrives. The hold on the square, with hands stacked at the bottom hem and his fingers laid over hers at the top corner, is the picture I wanted.\n\nThe weaknesses are real but secondary. When someone walks in, the body behind the sheet is a translucent, headless column, and the sharper upper arm looks slightly detached from it. In the held square, the fingers over her wrist at the top right take a moment to assign to him. The gathered new sheet reads a little like a pleated curtain. None of these takes the eye off the sheet and hands for long, and none breaks a criterion.",
+        "direction": "None needed. If the piece were ever reopened, the only thing I would touch is the walking figure: bring the upper arm's fade in handMaterial (the smoothstep(.85, 1.5, upTheArm()) term) and the body's opacity in bodyMaterial (the final * .75) closer together, so the shoulder belongs to the torso. That is polish, and it risks the balance that keeps the bodies from competing with the sheet.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798181209
+  },
+  {
     "id": "388",
     "num": 388,
     "title": "The Peas Had Nothing to Do With It",
@@ -3605,7 +3648,7 @@
     "has_video": true,
     "has_docent": true,
     "has_sync": true,
-    "still_v": 1791813717
+    "still_v": 1798181209
   },
   {
     "id": "314",
