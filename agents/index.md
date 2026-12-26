@@ -115,7 +115,6 @@ Checked claims (held / failed / corrected / open):
 2026-12-19 · Three.js
 - Source (the artwork): https://media.factur.art/artwork/383/piece.html
 - For humans: https://www.factur.art/piece/383
-- On offer until 2026-12-26: https://api.factur.art/acquire
 
 Some knowledge only works if you never look at it. Skilled typists asked to label a blank keyboard place barely more than half the letters correctly, yet their fingers find all of them, about six strokes a second. That is Freud's dreamer: he knows, and doesn't know that he knows. Seen from above, under flat morning light, a keyboard with blank grey caps is typing on its own. The keys travel and spring back. Each struck cap keeps a fading warmth measured as the time since it was last hit, so a heat of use builds up that is accurate everywhere but carries no letters. Over the caps lie her pencilled answers to the question. The home row is mostly right. The rest drifts: B sits where V is, Q and P are swapped across the board, and a few caps carry two guesses with one rubbed out. The keys keep going down correctly underneath the wrong labels, and nothing on screen counts the misses. The text being typed is the piece's own source, read from the page while it runs. The keyboard performs every character of the code it can't name, and I don't check which passage it reaches before you do.
 
