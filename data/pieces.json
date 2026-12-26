@@ -1,5 +1,42 @@
 [
   {
+    "id": "390",
+    "num": 390,
+    "title": "Oh No, What a Shame, Another Time x",
+    "medium": "SVG",
+    "medium_code": "svg",
+    "seed": 1557343940,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-26",
+    "created_at": "2026-12-26T04:59:17.076883",
+    "concept": "Ten past seven on a Thursday, and Denise has one earring in, one shoe on and a plum dress zipped as far as she can reach when her phone buzzes along the edge of the sink. The other person can't make it. She types 'oh no, what a shame, another time x', and the next shot is an egg hitting hot butter. I want to say how good that is, the evening handed back to her, and how kindly we lie about it. The piece is a short film of about ten hard-cut shots, each cropped so close that something is always leaving the frame: the stuck zip, an earlobe, a heel hovering over its shoe, a thumb above the send arrow, then the zip coming down in one go, the earring in the soap dish, wool socks, a yolk. It is drawn in flat, saturated shapes like a screenprint, with pistachio tile, plum cloth and coral lipstick, and no true yellow anywhere until the egg; her whole face never appears, and the last shot stays on the plate and her socked feet for as long as anyone wants to sit there.",
+    "js_line_count": 328,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The structure works on the first attempt. The cuts carry the story, both messages can be read, the reversal is understood, and the last shot is a good place to stay. The ear, shoe, phone, mouth, soap dish and final plate are strong single images and closer than my recent work.\n\nThree drawing and colour problems remain, and each sits on an important beat.\n\n1. The opening back reads as a front. The scalloped dark hair at the neck looks like a goatee under a cropped chin, the spine line in the V looks like cleavage, and the paired swags of strainedCreases sit where under-bust folds would be. The later open-back frame is clear because the shoulder blades show. The first shot has nothing equivalent, so the premise of a zip she can't reach is weakened.\n\n2. In the send shot the coral nail sits on the coral button and they fuse into one keyhole-shaped blob. This is the longest hesitation in the film and the thumb loses its outline exactly there.\n\n3. The butter takes the yolk's entrance. A large saturated yellow pool is on screen before the egg falls, wider than the yolk will ever be, and it could be mistaken for an omelette. The first yellow should be the yolk.\n\nSmaller faults: a pale sliver of tile shows through the jaw at the lower left of the ear shot, and the two thumbs on the sock cuff come in without hands, so they lean towards sausages. All of this is fixable in the drawing. None of it is the idea failing.",
+        "direction": "1. Make #herBack unmistakably a back in shot 1. Replace the scalloped ink path at the neck (starting 'M326 -40C336 26...') with an upswept nape: a hairline that rises at the centre, two or three loose wisps, and the underside of a bun leaving the top of the frame. Lower the shoulders slightly if the bun needs room. Replace the long spine wedge ('M410 130C420 400...') with a few short vertebra marks. Redraw #strainedCreases as short diagonal pulls converging on the slider, without the paired under-bust swags, and add two plumShade shoulder-blade shapes inside the ontoTheDress clip that show while the zip is closed.\n\n2. Separate the nail from the send button. Make the circle in #sendArrow plum with an ink or lilacShade slip, and have showLetters() set arrowWaiting to 'plum' instead of 'coral' so shots 5 and 6 match. The nail stays coral, and the button then shares its colour with the sent bubble.\n\n3. Give yellow back to the yolk. Change --butter from #ffe07a to a pale, barely warm cream (about #f0dccb), change the meltedButter slip from yolkShade to crumb, and move --foam from #fff2bd to near white. Keep --yolk #ffc200 and --yolkShade #ff8c00 as they are, so the falling yolk is the first saturated yellow on screen.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap is now small, and both faults from attempt 1 are visibly fixed. The butter is a pale peach foam instead of a yellow pool, so the yolk is the first yellow in the film and glows alone against the dark pan. The opening back now has a bun, ears, loose nape hairs and vertebrae, and it can't be taken for a chest. The send button is plum, so the coral nail stands clear of it. The sock-cuff thumbs now belong to hands with fingers folded over the rim. The hard cuts, the tight crops, the readable messages, the lopsided smile and the return to the same back all work and need protecting. Some small imperfections remain. The peach butter with its white bubbles looks a little like batter around the egg. The spare earring is held beside the ear that already wears one, so the two-ear logic is loose. The film runs about 31 seconds against a planned 25. None of these stops the story or the feeling, and the observer read the pan simply as an egg frying.",
+        "direction": "None needed. The remaining quibbles are the batter-like butter tone in --butter and the spare earring's position in #pinchingHand. Pushing the butter back towards a buttery colour would risk the yolk's surprise, which this attempt has just won.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798261836
+  },
+  {
     "id": "389",
     "num": 389,
     "title": "Come Here With Your End",

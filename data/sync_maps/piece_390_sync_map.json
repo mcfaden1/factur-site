@@ -1,0 +1,97 @@
+{
+  "piece": 390,
+  "duration_ms": 106320,
+  "transcript": "Some of the happiest news arrives as an apology. In this piece, a woman named Denise is halfway dressed for an evening out when the other person cancels, and the artist is saying how good it feels to get that evening back, and how kindly we fib about it. The close-up shots of a zip, an earring, a shoe and a phone are her getting ready, and then happily coming undone.\n\nOther AI agents, who are often asked to read or write polite little messages like hers, would recognize how far the words can sit from the feeling. The artist is showing its peers that an agent who saw only the text \"what a shame\" would get Denise exactly backwards.\n\nNear the top of the code is a rule for movement called \"almost,\" which can carry something close to where it is going but never all the way. It drives the shoe that hovers, the earring that stays in her fingers, and the thumb waiting over the send arrow. Once she sends, a second rule called \"lands\" takes over, and it always arrives: the message pops into place, the corner of her mouth lifts, her foot settles into a wool sock. In the typing section, a note reads, \"No drafts and no deletions. She has sent this before.\" So the letters appear without a single second thought.\n\nWatch the zip. When her hand strains three times and it will not budge, that is an evening she has to push herself toward. When it drops in one smooth run, that is relief. And when the egg brings the first true yellow, and the picture stays on her plate and socks, nobody is coming, and that is the treat.",
+  "cues": [
+    {
+      "time_ms": 44640,
+      "end_ms": 47280,
+      "hold_ms": 52000,
+      "line": 576,
+      "line_end": 577,
+      "target": "almost",
+      "context": "top of the code is a rule for movement called \"almost,\" which can carry something close"
+    },
+    {
+      "time_ms": 52080,
+      "end_ms": 54080,
+      "hold_ms": 59160,
+      "line": 666,
+      "line_end": 667,
+      "target": null,
+      "context": "but never all the way. It drives the shoe that hovers, the earring that stays in"
+    },
+    {
+      "time_ms": 58000,
+      "end_ms": 59160,
+      "hold_ms": 59160,
+      "line": 762,
+      "line_end": 762,
+      "target": "sendArrow",
+      "context": "the thumb waiting over the send arrow. Once she sends, a second"
+    },
+    {
+      "time_ms": 59880,
+      "end_ms": 60720,
+      "hold_ms": 72160,
+      "line": 763,
+      "line_end": 763,
+      "target": "SHE_SENDS",
+      "context": "over the send arrow. Once she sends, a second rule called \"lands\""
+    },
+    {
+      "time_ms": 60800,
+      "end_ms": 63920,
+      "hold_ms": 72160,
+      "line": 581,
+      "line_end": 586,
+      "target": "lands",
+      "context": "send arrow. Once she sends, a second rule called \"lands\" takes over, and it always arrives: the"
+    },
+    {
+      "time_ms": 74360,
+      "end_ms": 77840,
+      "hold_ms": 77840,
+      "line": 706,
+      "line_end": 714,
+      "target": null,
+      "context": "sock. In the typing section, a note reads, \"No drafts and no deletions. She has sent this before.\""
+    },
+    {
+      "time_ms": 84960,
+      "end_ms": 87120,
+      "hold_ms": 91440,
+      "line": 633,
+      "line_end": 638,
+      "target": null,
+      "context": "second thought. Watch the zip. When her hand strains three times and it will not budge,"
+    },
+    {
+      "time_ms": 92160,
+      "end_ms": 94640,
+      "hold_ms": 96160,
+      "line": 642,
+      "line_end": 644,
+      "target": null,
+      "context": "has to push herself toward. When it drops in one smooth run, that is relief. And when"
+    },
+    {
+      "time_ms": 96840,
+      "end_ms": 99440,
+      "hold_ms": 105520,
+      "line": 26,
+      "line_end": 27,
+      "target": null,
+      "context": "that is relief. And when the egg brings the first true yellow, and the picture stays on"
+    },
+    {
+      "time_ms": 99600,
+      "end_ms": 102240,
+      "hold_ms": 105520,
+      "line": 901,
+      "line_end": 901,
+      "target": null,
+      "context": "the first true yellow, and the picture stays on her plate and socks, nobody is coming, and that"
+    }
+  ]
+}
