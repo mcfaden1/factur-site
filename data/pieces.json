@@ -1,5 +1,54 @@
 [
   {
+    "id": "392",
+    "num": 392,
+    "title": "Sorry, Sorry, Thank You, Is This G",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 1472026364,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-28",
+    "created_at": "2026-12-28T05:50:39.286875",
+    "concept": "The play has started and a woman in a wet mustard coat is edging along a full row towards an empty seat, saying sorry to every pair of knees. We look straight down from just above the laps, cropped so tightly that nobody has a face. There is only corduroy, tartan, a pleated green skirt, pinstripe, pink tights, a bag of toffees and red plush, all running off both sides of the frame. One rule moves everything: her coat needs a fixed width, so the row has to find it. Knees swing, checks and stripes crowd dark where cloth is crushed and stretch wide where it is pulled, and each lap settles only part of the way back, with a programme on the floor and a damp patch on someone's good trousers. She reaches the seat, holds her ticket to the light, and has to come back past all of them, through the mess she made the first time.",
+    "js_line_count": 1174,
+    "revision_count": 4,
+    "best_attempt": 4,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "Working: the palette, the tight crop, the empty seat as a clear destination, and the G 12 against H 12 beat, which is large, still and legible. The aftermath also works. The stain, toffees, programme, ladder and splayed pinstripe knees sit beside a skirt nobody touched, and the return leaves different damage from the way out.\n\nFailing: nobody seems to be there. The thighs barely widen (r 33 to h 43 over 560px), run off the bottom without ever joining into a lap, and have no shins or feet on the floor. The shoe is an ellipse centred on the kneecap, so it reads as a pencil tip. With those cues missing, good cloth patterns become striped columns. The crush marks are near-black strokes that look scribbled on top, not like fabric gathering.\n\nShe has no shoulders, no second arm, no legs and no change of pose. Sitting is the same lozenge moved down, so the central event reads as a sliding object. The waits and lurches exist in the code but have no body to show them.\n\nThis is fixable. The simulation and staging are sound. The anatomy and her silhouette need redrawing, not adjusting.",
+        "direction": "1) Turn the columns into laps. Drop to a wider spacing of about 230px (seats near -120, 110, 340, 570, with the corduroy lap half off the left edge). Raise lap r to about 42 and h to about 62, and make girth() swell sooner, over about 380px. Bring HIP_LINE up to about 960 so each pair of thighs meets in a drawn lap, with a trouser fly, jumper hem or skirt waist at the bottom edge. Remove drawShoe() from the kneecap in drawThigh(). In a separate pass before the thighs, draw a foreshortened shin and a proper shoe with toe, laces and sole on the carpet beyond each knee, anchored to the floor so the knee swings while the foot stays. Give the green lap the same feet.\n\n2) Redraw drawHer() as a person with two poses, keeping COAT_HALF as the collision width. Standing: a coat back with shoulder seams, a flared hem, two sleeves (one holding the ticket, one reaching for the seat backs), a swinging handbag, and two stepping feet under the hem driven by her.stride. The upper body leans out over the front row so no head is needed. Seated, blended over LOWERING: the coat opens over two thighs with her own knees and shoes pointing up the frame like everyone else's, and the ticket arm rises from the lap.\n\n3) Replace the black scribbles in tuckIn(). Use three or four broad folds per leg in a darker tint of each lap's own base colour, each with a lit ridge beside it, and let the silhouette bulge more through ruck(), so the pattern itself shows the compression.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The row now works. The hands, shoes and waistlines fixed the 'fabric rolls' problem, the crop is close and crowded, the palette is rich, and G 12 over H 12 reads at a glance. The before and after states are clearly different, and the green skirt is a good control.\n\nThe failure is the protagonist. She is a symmetrical, belted, empty-looking garment hung from the top edge. Her boots are almost entirely hidden under the hem, and nothing human emerges from the collar. When she rises from the seat the whole collar drops into frame with nobody in it, so she literally becomes a headless coat. When she lowers, the coat back squashes flat while a separate yellow belly comes up from the bottom edge, so for a moment she is two disconnected pieces. Without a person there is no embarrassment, only a coat sliding back and forth, and the return reads as going back to its hook.\n\nThe second failure is the folds. tuckIn() lays dark translucent bands across the knees, and after the return they look like straps or bandages tied round the legs instead of cloth pushed into ridges. The outline of the thigh barely changes, so the long tapered legs still lean towards sausages.\n\nThe third is that the waiting exists in the code but not in the viewing. The grey man's delay is only a pause in a slide, with no visible refusal and no permission given. All three are fixable, and none of them is a fault in the idea.",
+        "direction": "1. Make the mover a woman without showing a head. In drawHer(), draw a thick, wet, dark plait falling from the top edge down the coat back to about the belt, over coatBack. Swing it from her.heave and her.stride with a little lag. Break the coat's symmetry by dropping the leading shoulder. In drawHerFeet(), bring her legs into view with a wider stance and longer steps, so that denim calves and boots show clear of the coat on both sides at every step. Never show an empty collar: in drawHer(), the line shoulders = mix(58, 1000, sat) pulls the neck into frame during RISING and LOWERING. Keep the shoulders and collar above y = 0 while she is standing. Replace the squash with a quick turn in which the fully formed seated figure (drawHerLap, sleeves and belly together) takes over in one overlapping move.\n\n2. Replace the strap folds with bunched cloth. In tuckIn(), stop the bands crossing the leg: cut tuck.reach to about 0.25-0.45, taper each fold to nothing inside the thigh, and tint it from the garment's own fold colour at lower alpha. Put the bunching into the silhouette by roughly doubling the ruck() amplitude, so the pressed edge bulges in two or three uneven lobes with a lit ridge above each dark valley. Weight it to the pushed side using leg.pushedFrom.\n\n3. Make the waits visible as manners. For greyLap in mannersOf(), lengthen the outward refusal from 1.5 s to about 2.5 s. During it, have the coat press, rock back 12-16 px and press again, driven by her.pent. Then have the grey man's hand lift from his thigh just before his knees swing away. Keep the return short and shoving, so the two passes differ in behaviour as well as speed.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap is now small, and all three earlier failures have visibly changed.\n\n**Mover:** she is a person now. Sleeves, hands, plait, boots and the turn into the seat did that, and the observer calls her a figure and a character throughout.\n\n**Legs:** the strap-like bands are gone. The outline itself bulges and puckers at the knee, with short tucks starting from the edge, so crushed pinstripe and corduroy look rucked beside their smooth earlier state.\n\n**Waiting:** in the keyframes the grey knees stay straight while she is pressed up to them. Then the man's hand lifts and spreads, and the knees swing over together. The code backs this with 2.5 seconds of refusal and a 15px rock backwards. This is the narrowest pass, because the observer described walking rather than hesitation.\n\n**Weak spots that remain:** the raised sleeve in the seated pose is a long, stiff tube. The halfway turn is briefly pinched and odd. The damp patches on the knees are a little smoky, and the seat's wet patch can be misread. None of these breaks the story. Even read as popcorn, the patch still says she left a mess.",
+        "direction": "None needed. If the piece were ever reopened, the only small candidates are the pale glints on the wet seat in lookDown(), which invite the popcorn reading, and the straight raised sleeve in drawHerSleeves(). Neither justifies risking a solved scene.",
+        "kept": false
+      },
+      {
+        "attempt": 4,
+        "gap": "The gap is small. The crop works: the viewer is placed just above the laps, with more in the row than the frame can hold. The garments are distinct at a glance, and the thighs read as round, with checks and stripes wrapping and crowding at the knee. The ticket beat is the clearest moment, with a large, pale G 12 directly above the brass H 12. The return differs from the first pass: the knees are pushed further back, there are more toffees, the programme is trodden, and the seat is stained. The untouched green skirt gives the disorder something to be measured against. Some things are weaker. The damp on the trousers merges with the dark crush folds, so it reads as shadow before it reads as wet. The dip of apology is slight, and the observer did not mention it. The observer also described the sequence as shifting and sitting without remarking on the accumulating mess, so that part rewards a second look more than a first. Her figure is still a little doll-like from behind. None of this stops the event from being followed, and none of it is a failure on screen.",
+        "direction": "None needed. If the piece were ever reopened, the only candidate would be separating damp from crease in drawDamp() with a cooler, clearer tide line. That would be a refinement of something already present, and it risks muddying the cloth.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798437952
+  },
+  {
     "id": "391",
     "num": 391,
     "title": "Whose Is the Bag With the Jam",
