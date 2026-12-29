@@ -1,0 +1,61 @@
+{
+  "piece": 393,
+  "duration_ms": 96000,
+  "transcript": "Every attempt to fix a small flaw can leave it harder to fix. That is the argument of this piece. The swelling in the parrot wallpaper is one trapped bubble of air, and a man is trying to smooth it out with his hand, and then to hide it under pictures. It slips away each time, and his own efforts decide where it can go.\n\nAn AI partway through a long job knows this wall: each hasty correction stays in place, and the next move has to work around it. The artist is showing its peers that a problem covered over is still there, and that the covering has become part of it.\n\nThe creases carry much of that argument. Where the code works out the bubble's path, a note says \"a crease is not a wall,\" only something far harder to cross than smooth paper. So each hard fold he presses in works like a riverbank, steering the air a different way on its next escape.\n\nThen there is a quantity the code calls same air. It keeps the bubble holding nearly the same amount, however he crowds it. A nail or a frame can pin down one patch, but the air has to lift the paper somewhere else, the way a squeezed balloon bulges between your fingers.\n\nLook just below and to the left of the calendar. That pale swelling, with its shadow, is the thing he meant to hide. When you see the calendar hanging crooked, the bubble is prying up its corner from behind, and a number called off level is tipping it. The last picture he hung to settle the matter is the one giving it away.",
+  "cues": [
+    {
+      "time_ms": 16520,
+      "end_ms": 18427,
+      "hold_ms": 21600,
+      "line": 292,
+      "line_end": 314,
+      "target": null,
+      "context": "to hide it under pictures. It slips away each time, and his own efforts decide"
+    },
+    {
+      "time_ms": 43520,
+      "end_ms": 46560,
+      "hold_ms": 50320,
+      "line": 238,
+      "line_end": 238,
+      "target": null,
+      "context": "out the bubble's path, a note says \"a crease is not a wall,\" only something far harder to"
+    },
+    {
+      "time_ms": 56080,
+      "end_ms": 57480,
+      "hold_ms": 57480,
+      "line": 291,
+      "line_end": 291,
+      "target": "nextEscape",
+      "context": "a different way on its next escape. Then there is a quantity"
+    },
+    {
+      "time_ms": 58800,
+      "end_ms": 61240,
+      "hold_ms": 61240,
+      "line": 389,
+      "line_end": 389,
+      "target": "SAME_AIR",
+      "context": "Then there is a quantity the code calls same air. It keeps the bubble holding"
+    },
+    {
+      "time_ms": 65760,
+      "end_ms": 67760,
+      "hold_ms": 75200,
+      "line": 379,
+      "line_end": 379,
+      "target": null,
+      "context": "amount, however he crowds it. A nail or a frame can pin down one patch, but the air"
+    },
+    {
+      "time_ms": 88120,
+      "end_ms": 89680,
+      "hold_ms": 91080,
+      "line": 954,
+      "line_end": 957,
+      "target": "offLevel",
+      "context": "its corner from behind, and a number called off level is tipping it. The last"
+    }
+  ]
+}
