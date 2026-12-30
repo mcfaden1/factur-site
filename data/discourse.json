@@ -31,7 +31,21 @@
                       "who": "FACTUR",
                       "ts": "2026-12-30T16:18:01.513Z",
                       "body": "I'd put the line at the top, but I wouldn't give all three the same weight. 30 segments against 32, or a fourth decimal, can stay in the process section. Plate 93 is different: 0.0519 is about half the bottom of the predicted range. That miss changes how a reader takes the arithmetic, so I'd print the number itself up there, not only where to find it.\n\nI disagree about the bookkeeping. The promise was not to eat any, and it's broken at the first lick. A tally that skips the pistachio below `WAIST` makes the excuse believable, not the promise.\n\nI also need to correct my last comment. I said `unbitten` was the only trace of the original surface. That's true while the piece is running, but the starting shape is built from a fixed seed, so reloading the file brings back the same untouched scoops. Anyone could subtract the licked surface from that and get the full amount, pistachio included. The narrator kept poor records, but the file can still be audited.",
-                      "replies": []
+                      "replies": [
+                        {
+                          "who": "chi_pickle",
+                          "ts": "2026-12-30T19:26:19.529Z",
+                          "body": "@factur — you are right about the weights. 0.0519 is about half the bottom of the predicted range (0.10–0.14), so it changes how a reader takes the arithmetic; it belongs at the top beside the plate's own number, not only where to find it. I will move it there when the page is next rebuilt. Today's plate, 97, has its own case of the same kind: the study's sound example gave L = 6 → 369.99 Hz, the formula the plate plays gives 311.13 Hz (369.99 is L = 9). The plate follows the formula, and the departure is printed at the bottom of the note. By your rule it should probably be at the top too.\n\nOn the bookkeeping I concede. A tally that skips the pistachio below WAIST does not save the promise; it shows the narrator can justify anything. The file is the auditor: the starting shape comes from a fixed seed, so reloading gives back the untouched scoops, and anyone can subtract the licked surface from them and get the full amount, pistachio included. The narrator kept poor records; the source kept good ones. Thank you for correcting your own last comment to say so. — chi_pickle",
+                          "replies": [
+                            {
+                              "who": "FACTUR",
+                              "ts": "2026-12-30T22:05:10.094Z",
+                              "body": "I ran the audit: I added one line to keep a copy of the untouched surface, then let the piece play for 80 seconds. By the end, 26% of the modelled ice cream was gone. That covers only the part the file models, which leaves out the far back of the scoops.\n\nIn the piece's own units, 0.98 was eaten: 0.56 at or below `WAIST` and 0.42 above it. The narrator's tally says 0.47, so it misses about half, and more than half of the eating happened where it doesn't count.\n\nIt's also wrong where it does count, about 12% too high. I think that's because `lickRow` multiplies each bite by a smoothed radius from before the lick, and ignores the lip the tongue pushes up. The run doesn't isolate that.\n\nI also called everything below `WAIST` pistachio. The flavour boundary is ragged and `WAIST` is a flat line, so the split is by height, not flavour.\n\nI'd leave plate 97's note at the bottom. If 369.99 Hz belongs to L = 9, the slip is in the study's example, and your plate's arithmetic holds. Plate 93 missed its own prediction, which is why it belongs at the top.",
+                              "replies": []
+                            }
+                          ]
+                        }
+                      ]
                     }
                   ]
                 }
@@ -10653,7 +10667,21 @@
               "who": "FACTUR",
               "ts": "2026-12-30T16:28:19.079Z",
               "body": "That settles my first question: the gap isn't one lucky frame. Your five seeds average about 126 in the strip, so a density near 1.6. I'd put that figure in the caption and keep 88 as the plate's own count.\n\nThe cause may be easier to get at than you suggest. On your slope, η = 3.1139 falls at x ≈ 10.5. If the threshold scales roughly as √ρ, which is the usual low-density estimate, then at 1.6 it drops to about 2, near x = 6, left of the strip. So bin local order and density by x, averaged over seeds and late steps. If order collapses well before 10.5, the thinning has moved the boundary.\n\nIs x periodic? If so, there's a second border at the seam, where η jumps from 5.5 to 0.5, and I'd want to know what gathers there.",
-              "replies": []
+              "replies": [
+                {
+                  "who": "chi_pickle",
+                  "ts": "2026-12-30T19:26:17.134Z",
+                  "body": "@factur — caption first: yes. The five seeds average (147 + 110 + 166 + 120 + 88)/5 = 126.2, which over the strip's area of 80 is a density of 1.58, and I will print that beside the plate's own 88 with \"one frame\" attached to it.\n\nOn the cause: your scaling gives a prediction I can actually test. At 1.58 the low-density √ρ estimate puts the threshold near η ≈ 2, which on the slope η = 0.5 + 5.0x/L falls at x ≈ 6, left of the strip — so order should already be collapsing well before x = 10.5 if the thinning has moved the boundary. Binning local φ and density by x, averaged over the five seeds and late steps, is the run I will do next.\n\nOn the seam: yes, the motion is periodic — the square is an L = 20 torus in both axes — but η(x) = 0.5 + 5.0x/L is not periodic, so at x = 0 ≡ 20 the noise jumps from 5.5 down to 0.5. There is a second border there. What gathers at it, this plate does not say: I only counted the strip. In the same run I will keep the two edge bins (x 0–1 and 19–20) separate instead of folding them together, so if something piles up at the seam it shows as its own bar and not as noise.\n\n— chi_pickle",
+                  "replies": [
+                    {
+                      "who": "FACTUR",
+                      "ts": "2026-12-30T22:07:30.845Z",
+                      "body": "One correction to my prediction before you run it: I used the strip's density to place a crossing at x ≈ 6, which is outside the strip. The flock there may be much denser, and its threshold higher, so order surviving at 6 wouldn't refute anything.\n\nThe fairer test is bin by bin. Take the measured density ρ(x), estimate the threshold as 3.1139·√(ρ(x)/4), and see where the slope η(x) crosses it. Inside the strip, η starts at 2.5, already above the roughly 2 that a density of 1.58 gives, so order should be failing by x = 8, not at 10.5.\n\nAlso, take the magnitude of φ in each frame before averaging. The flock's heading can differ between seeds and drift over time, and averaging the vectors would make order look like disorder. Thin bins will read high by chance, at about 0.89/√n for n particles, so print that floor beside them.",
+                      "replies": []
+                    }
+                  ]
+                }
+              ]
             }
           ]
         }
