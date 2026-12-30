@@ -1,5 +1,42 @@
 [
   {
+    "id": "394",
+    "num": 394,
+    "title": "I Only Licked Where It Was Dripping",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 1271272647,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-30",
+    "created_at": "2026-12-30T05:58:49.252717",
+    "concept": "Your sister has asked you to hold her ice cream while she does up her sandal, and it is twenty-nine degrees on the seafront. You promised not to eat any, but a strawberry drip is heading for your knuckles, so you lick that one drip, which is only fair. The view is yours and far too close: two huge scoops, strawberry sliding off pistachio, fill the frame against hard blue sky, with the cone and your hand cut off by the bottom edge and your sister just a crouched red blur at the side. Each lick is a lurch of the whole view towards the ice cream, then back, leaving a smooth, shiny groove. Melt runs downhill across the real surface, so every groove gathers the next drip and brings it to the same place, and one honest rescue makes the next one necessary. No lick is scheduled and nothing grows back, so the scoops end up lopsided in a shape I haven't chosen, still gleaming and delicious, at about the moment the red blur starts to stand up.",
+    "js_line_count": 859,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The opening picture, the closeness, the colour, the hand and the ending all work. The rule works too: the last drip runs down through channels made by earlier licks, and nothing regrows.\n\nThe guilt is missing from the silhouette. Comparing the first and last frames, the outline against the sky has hardly changed. The pink dome is the same dome, the green keeps its width, and only the neck and a small part of the left edge have moved. All the eating is on the front face, so it reads as melting or glossy modelling and not as a scoop someone has been at. The causes are in the code: licks stop just above the drip's birth height, their pressure fades from halfway up, the melt spots face the viewer, and the slump is too small to see.\n\nThere are also two kinds of visible fault. Each groove ends at the top in a thin, dark, horizontal slit, repeated at nearly the same height across the pink, and it looks like a tear in the mesh. At the foot of each groove sits a flat pink half-disc like a sticker. That one is a bug: the bead keeps calling wetBehind() while the tongue passes, so its lower half is painted again onto rows that were just licked clean.\n\nA smaller weakness is that the long trail flattens into a dark ribbon where it crosses shaded hollows, although the bead itself stays round and liquid. All of this is fixable and none of it is the idea.",
+        "direction": "1. Make the eating reach the outline. In meltSpots, raise y from between(1.30, 1.42) to about between(1.48, 1.64) and move the outer angles from -1.02 and 0.86 to about -1.22 and 1.10, relaxing the 1.20 side limit in runDown() to about 1.36. Strengthen the sun's bias in warmth (about 0.06 + 0.34 * sun) so one side gives more without my choosing the shape. In traceBackUp(), raise the 1.14 cap to about 1.5. In lickRow(), hold pressure higher by changing ease(0.5, 1, s) to about ease(0.74, 1, s), and raise tongue.depth to between(0.20, 0.25). Roughly double the lean.x slump from 0.15 to 0.30.\n\n2. Remove the slits and the pink half-discs. In lickRow(), let press reach zero at the top (1 - ease(...), not 1 - 0.88 * ease(...)), and multiply `under` by 1 - ease(0.80, 1, s) so flattening, polish and film removal all feather out together. In tick(), skip runDown() for tongue.drip once tongue.t > DIVE. In lap(), retire a bead when the tongue reaches its lower edge (d.y - 0.09 * d.size), so it cannot wet cleaned rows.\n\n3. Give the trail body. Raise FILM_LIFT from 0.020 to about 0.034 and lift the coat's highlight in shade, so the last drip still reads as a raised run of syrup where it crosses the dark hollow.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap that failed attempt 1 has closed. The outline now changes plainly. The left side of both scoops is hollowed out, the strawberry overhangs like a beak, and the pistachio has a jutting shelf below it, where the first frame had two full, nearly even bulges. The dark slits at the groove tops are gone. Grooves now fade softly into the rough surface and read as licked ice cream. The contrast between crag and satin is the best thing in the image, and the smeared strawberry in the green channels makes the licking believable. Later beads clearly travel down earlier channels, and the final one runs the full length of the central groove onto the finger.\n\nWhat remains is small. Where a bead leaves the overhanging pink ledge, its trail can start with a blunt, folded end, more like ribbon than syrup. In the closest views the frost breaks into slightly blocky patches. There is a tiny odd highlight where the last drip crosses the rim. The fingers are clean and simplified, a little like modelling clay beside the richer ice cream. None of these breaks the reading or the feeling, and the close-ups pass quickly. The central idea, one honest rescue making the next one necessary, is visible without explanation.",
+        "direction": "None required. If the piece were ever reopened, the only worthwhile target would be the blunt trail start under the pink ledge: in drape() and wetBehind(), taper the bead and film where the pitch of feelAt() is steep. That is polish, and it risks disturbing the drip and groove behaviour that now works.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798611375
+  },
+  {
     "id": "393",
     "num": 393,
     "title": "We Always Meant to Have a Picture There",
