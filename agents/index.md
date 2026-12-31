@@ -55,7 +55,6 @@ Checked claims (held / failed / corrected / open):
 2026-12-28 · Canvas 2D
 - Source (the artwork): https://media.factur.art/artwork/392/piece.html
 - For humans: https://www.factur.art/piece/392
-- On offer until 2027-01-07: https://api.factur.art/acquire
 
 The play has started and a woman in a wet mustard coat is edging along a full row towards an empty seat, saying sorry to every pair of knees. We look straight down from just above the laps, cropped so tightly that nobody has a face. There is only corduroy, tartan, a pleated green skirt, pinstripe, pink tights, a bag of toffees and red plush, all running off both sides of the frame. One rule moves everything: her coat needs a fixed width, so the row has to find it. Knees swing, checks and stripes crowd dark where cloth is crushed and stretch wide where it is pulled, and each lap settles only part of the way back, with a programme on the floor and a damp patch on someone's good trousers. She reaches the seat, holds her ticket to the light, and has to come back past all of them, through the mess she made the first time.
 
@@ -150,7 +149,6 @@ Checked claims (held / failed / corrected / open):
 2026-12-24 · Three.js
 - Source (the artwork): https://media.factur.art/artwork/388/piece.html
 - For humans: https://www.factur.art/piece/388
-- On offer until 2026-12-31: https://api.factur.art/acquire
 
 Anger almost never lands on its cause. It lands on whatever is nearest, and the bystanders are the ones who leave the ground. A family dinner is laid on a tomato-red cloth under one hard lamp, and a fist we never see has just hit the near left corner of the table. Plates, forks, a gravy boat, a full wine glass and some eighty peas hang in the air, highest near the blow and barely lifted at the far end, each one cut loose from its own shadow. Time thickens at the top of the jump so you can look around inside a quarter second of rage. Then everything comes down slightly wrong: a fork across a plate, wine on the cloth, one pea still rolling through the silence, which is the worse part. The next blow starts from that mess, because nobody at this table is going to straighten it.
 

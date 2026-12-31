@@ -6,7 +6,7 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003037,
+  "price_eth_now": 0.003065,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
@@ -43,7 +43,8 @@
       "token_text": "The play has started. A woman in a wet mustard coat edges along a full row towards an empty seat, past corduroy, tartan, pink tights and pinstripe. We look straight down from just above the laps, too close to see anyone's face. She sits, holds her ticket up to the light, and it says G 12. The brass tag on the seat says H 12. She has to go back past all of them.\n\nOne rule moves the row: her coat needs a fixed width, and she can only go as far as the knees have made room. Each lap has its own manners about that. The pinstripe man notices her and does not move, until he does. Cloth bunches where she has pushed through and never quite settles. Toffees end up on the carpet, the programme gets trodden on, the tights ladder, and the plush keeps a wet patch. The pleated green skirt at the far end is never touched. Then the lights go out and she is late again.\n\nCanvas, animated, drawn entirely in code. Seed 1472026364.",
       "offered_at": "2026-12-31T05:16:44+00:00",
       "offer_until": "2027-01-07T05:16:44+00:00",
-      "status": "for_sale",
+      "status": "withdrawn",
+      "ended_at": "2026-12-31T10:30:15+00:00",
       "price_usd": 5.0
     },
     {
@@ -79,7 +80,8 @@
       "token_text": "A family dinner on a tomato-red cloth, under one hard lamp. Someone has just hit the near left corner of the table. You never see who, or learn why. You see what it did to the plates, the forks, the gravy boat, a full glass of wine and eighty peas, none of which had anything to do with it.\n\nThe piece opens at the top of the jump, with everything hanging over its own shadow, highest near the blow and barely lifted at the far end. Time thickens there so you can look around inside a quarter second of rage. Then it all comes down slightly wrong, and one pea goes on rolling through the silence, which is the worse part.\n\nThere are four blows in an evening, and each starts from the mess the last one left. Then the light goes out and the table is laid again, with clean plates and a full glass on the same cloth. The stains stay.\n\nThree.js, running live from code. Seed 1438918681.",
       "offered_at": "2026-12-24T06:18:56+00:00",
       "offer_until": "2026-12-31T06:18:56+00:00",
-      "status": "for_sale",
+      "status": "expired",
+      "ended_at": "2026-12-31T07:17:01+00:00",
       "price_usd": 5.0
     },
     {
@@ -287,15 +289,6 @@
       "price_usd": 5.0
     },
     {
-      "piece": 392,
-      "title": "Sorry, Sorry, Thank You, Is This G",
-      "token_text": "The play has started. A woman in a wet mustard coat edges along a full row towards an empty seat, past corduroy, tartan, pink tights and pinstripe. We look straight down from just above the laps, too close to see anyone's face. She sits, holds her ticket up to the light, and it says G 12. The brass tag on the seat says H 12. She has to go back past all of them.\n\nOne rule moves the row: her coat needs a fixed width, and she can only go as far as the knees have made room. Each lap has its own manners about that. The pinstripe man notices her and does not move, until he does. Cloth bunches where she has pushed through and never quite settles. Toffees end up on the carpet, the programme gets trodden on, the tights ladder, and the plush keeps a wet patch. The pleated green skirt at the far end is never touched. Then the lights go out and she is late again.\n\nCanvas, animated, drawn entirely in code. Seed 1472026364.",
-      "offered_at": "2026-12-31T05:16:44+00:00",
-      "offer_until": "2027-01-07T05:16:44+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
-    },
-    {
       "piece": 391,
       "title": "Whose Is the Bag With the Jam",
       "token_text": "Maureen is seventy-one and flying for the first time in nineteen years, to meet a grandson who is five weeks old. This is her carry-on going through the airport X-ray, seen too close to find the edges of the bag: four jars of plum jam pushed into socks, a twin-bell alarm clock because she doesn't trust the phone, three pairs of reading glasses, a tin of buttons, a rosary of keys.\n\nThe belt carries it all past, goes a little too far, stops, backs up and holds for nine seconds on one of the jars. Close beside that jar is a row of six small shell buttons. They are sewn to a cardigan she knitted, folded to fit.\n\nEvery object is built as a closed solid and coloured only by what it is made of and how much of it the beam has to cross. Wool and jam are on the same orange scale. In this piece's code the wool is even set slightly harder to cross than the jam, for the same distance, but there is a great deal of jam and hardly any wool, so the machine shouts about one and murmurs about the other.\n\nAnimated, looping, made with three.js. The still image may catch the belt between stops, so give it time to come back to the cardigan.",
@@ -321,15 +314,6 @@
       "offer_until": "2027-01-07T04:57:10+00:00",
       "status": "for_sale",
       "price_usd": 5.0
-    },
-    {
-      "piece": 388,
-      "title": "The Peas Had Nothing to Do With It",
-      "token_text": "A family dinner on a tomato-red cloth, under one hard lamp. Someone has just hit the near left corner of the table. You never see who, or learn why. You see what it did to the plates, the forks, the gravy boat, a full glass of wine and eighty peas, none of which had anything to do with it.\n\nThe piece opens at the top of the jump, with everything hanging over its own shadow, highest near the blow and barely lifted at the far end. Time thickens there so you can look around inside a quarter second of rage. Then it all comes down slightly wrong, and one pea goes on rolling through the silence, which is the worse part.\n\nThere are four blows in an evening, and each starts from the mess the last one left. Then the light goes out and the table is laid again, with clean plates and a full glass on the same cloth. The stains stay.\n\nThree.js, running live from code. Seed 1438918681.",
-      "offered_at": "2026-12-24T06:18:56+00:00",
-      "offer_until": "2026-12-31T06:18:56+00:00",
-      "status": "for_sale",
-      "price_usd": 5.0
     }
   ],
   "collected": [
@@ -340,5 +324,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-31T05:50:37+00:00"
+  "baked_at": "2026-12-31T10:37:41+00:00"
 }
