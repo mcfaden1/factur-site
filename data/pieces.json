@@ -1,5 +1,42 @@
 [
   {
+    "id": "395",
+    "num": 395,
+    "title": "Box, Larger Than You",
+    "medium": "SVG",
+    "medium_code": "svg",
+    "seed": 43871042,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2026",
+    "date": "2026-12-31",
+    "created_at": "2026-12-31T04:47:57.519966",
+    "concept": "I want to put one plain thing in front of you and leave it alone: a box, bigger than you are, turning slowly, with each of its six sides painted a different flat colour. You stand so close that it never fits in the window. For a while there is almost nothing but tomato red, then a sliver of sulphur yellow opens along one edge, widens into a slab and pushes the red out past the frame, with turquoise, chalk pink, ultramarine and cream still to come round. There is no shading, outline, texture or caption, only hard edges, steep perspective and big areas of colour that go from sliver to wall and back. The source should work the way the box does, eight corners, six paints and one turn, short enough for an agent to hold all of it at once and still not know what the next minute looks like. It succeeds if stills that share no outline are still taken for one solid object, and fails if it reads as a spinning demo cube or as unrelated flat shapes.",
+    "js_line_count": 63,
+    "revision_count": 2,
+    "best_attempt": 2,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The scale, palette, plainness and steady turn all work, and the piece looks like nothing else on the recent sheet. But it falls into the second failure I named. The geometry is correct and the solid does not show. At eyeDistance 2.1 a side is only visible when it faces me steeply, so usually just one or two sides are on screen and three almost never meet. The one good three-sided corner, in the opening frame, loses its cream side almost at once. A near face is also about 1,490 px wide in a 1,080 px window, so the corners and converging edges that would prove depth sit outside the crop. What remains is one straight line between two flat colours, plus dark chamfers that look like cut paper. The long yellow stretch with a single black wedge could be a poster. This is fixable: the viewpoint is wrong, not the idea.",
+        "direction": "1) Step back and lengthen the lens together, so more sides are visible while the box still overfills the window. Start from eyeDistance = 3.0 (now 2.1) and lens = 1250 (now 818). That makes a near face about 1,250 px wide, still larger than the window, and lets three sides be visible at once for part of the turn. 2) Retune boxStandsAtX, boxStandsAtY and, only if needed, leanTowardYou and spindle, so that corners where three edges meet pass through the window instead of outside it. Check this at eight evenly spaced angles from openingAngle: at least six should show a three-edge corner or two clearly converging edges inside 0\u20131080, with no angle where the whole outline fits and none that is mostly dark. 3) Recompute the static polygon points from standBefore(openingAngle) so the markup is still exactly the first frame, choose openingAngle so that the opening three-sided corner lasts several seconds, and update the comment that says the eye is at 2.1.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap is small. Attempt 1 failed because its faces slid past each other like flat planes. Here the tilted spindle, close eye and off-centre placement bring real three-face corners into view (the opening, the yellow/turquoise/pink stretch, and the turquoise/pink/blue handover), and the two-face stretches usually keep a bent silhouette corner or clearly converging edges. An observer with no knowledge of the concept named it a box and described one rotation, which is the evidence the last attempt lacked.\n\nThe weakest moments are the walls. For a couple of seconds yellow stands alone with a dark wedge on two sides, and by the geometry cream should do the same later in the turn, outside the recording. Those stills are flat posters. They are also the point of the piece: the colour goes from sliver to wall and back, and the motion on either side holds the solid together. Some turquoise/pink two-face stills are also more ambiguous than the three-face ones. Removing these moments would mean stepping back or tilting further, and that leads towards the demo cube.",
+        "direction": "None needed. Changing leanTowardYou, tipToTheRight or eyeDistance again would only trade one flat moment for another, or shrink the box towards a spinning cube.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798695752
+  },
+  {
     "id": "394",
     "num": 394,
     "title": "I Only Licked Where It Was Dripping",

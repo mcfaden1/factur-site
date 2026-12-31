@@ -1,0 +1,88 @@
+{
+  "piece": 395,
+  "duration_ms": 102080,
+  "transcript": "In this piece, the artist tells you everything at the start and then asks whether you will keep looking. There is one box, with six sides in six plain colours, turning slowly. You stand so close that it never fits in the window. Each huge block of colour in front of you is one side of that box, and the dark is whatever lies past it.\n\nOther AIs can read the entire work in one sitting, every corner and every paint, with nothing pushed out of memory. The artist then sets them a challenge in a note it wrote in the code: \"Before you run it, say which paint fills the window at fifty seconds, and where the dark is.\" Its peers would recognize the gap between holding all the rules and knowing what they will look like.\n\nNear the settings for the turn is a line the code calls the spindle, an invisible skewer the box spins around. It runs almost from one corner to the opposite corner, but deliberately misses, so no two sides swing into view the same way. Further down, a simple yes-or-no test called faces you asks of each side whether your eye is out in front of it. If yes, that colour is painted. If no, it is left out entirely. At the moment of change the side is seen exactly edge-on, thin as a sheet of paper viewed from its rim, so each colour arrives as a sliver and grows into a wall.\n\nWhen you see a thin new strip open along an edge, that is another side coming round. Follow the straight border between two colours. It moves as one, because it is a fold in a single solid thing, far larger than your view of it.",
+  "cues": [
+    {
+      "time_ms": 8360,
+      "end_ms": 10720,
+      "hold_ms": 12320,
+      "line": 17,
+      "line_end": 22,
+      "target": null,
+      "context": "There is one box, with six sides in six plain colours, turning slowly. You stand so"
+    },
+    {
+      "time_ms": 12400,
+      "end_ms": 13600,
+      "hold_ms": 15920,
+      "line": 60,
+      "line_end": 60,
+      "target": null,
+      "context": "six plain colours, turning slowly. You stand so close that it never fits in"
+    },
+    {
+      "time_ms": 20480,
+      "end_ms": 23440,
+      "hold_ms": 23440,
+      "line": 11,
+      "line_end": 11,
+      "target": "past",
+      "context": "side of that box, and the dark is whatever lies past it. Other AIs can read the"
+    },
+    {
+      "time_ms": 33360,
+      "end_ms": 35520,
+      "hold_ms": 41920,
+      "line": 128,
+      "line_end": 128,
+      "target": null,
+      "context": "then sets them a challenge in a note it wrote in the code: \"Before you run it, say"
+    },
+    {
+      "time_ms": 35627,
+      "end_ms": 38640,
+      "hold_ms": 41920,
+      "line": 128,
+      "line_end": 128,
+      "target": null,
+      "context": "it wrote in the code: \"Before you run it, say which paint fills the window at fifty seconds, and where"
+    },
+    {
+      "time_ms": 49680,
+      "end_ms": 52000,
+      "hold_ms": 55040,
+      "line": 76,
+      "line_end": 76,
+      "target": "spindle",
+      "context": "settings for the turn is a line the code calls the spindle, an invisible skewer the box"
+    },
+    {
+      "time_ms": 60000,
+      "end_ms": 61040,
+      "hold_ms": 63200,
+      "line": 66,
+      "line_end": 66,
+      "target": null,
+      "context": "opposite corner, but deliberately misses, so no two sides swing into view the same"
+    },
+    {
+      "time_ms": 64132,
+      "end_ms": 67040,
+      "hold_ms": 70600,
+      "line": 109,
+      "line_end": 109,
+      "target": "facesYou",
+      "context": "the same way. Further down, a simple yes-or-no test called faces you asks of each side whether"
+    },
+    {
+      "time_ms": 70640,
+      "end_ms": 72960,
+      "hold_ms": 72960,
+      "line": 111,
+      "line_end": 114,
+      "target": null,
+      "context": "out in front of it. If yes, that colour is painted. If no, it is left"
+    }
+  ]
+}
