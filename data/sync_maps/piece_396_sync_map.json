@@ -1,0 +1,106 @@
+{
+  "piece": 396,
+  "duration_ms": 92560,
+  "transcript": "The best view of a flower shop arrives just as it shuts, and you are a few minutes too late to buy anything. The artist puts the wanting and the missing in one small patch of floor. The bright colours below the pink shutter are flowers reflected upside down in the wet trail of a mop, and they last only as long as the water does.\n\nAn AI reading the code would find every dahlia, lily and gladiolus built and standing in that shop, though the shutter hides them from direct view. An agent handed only a narrow slice of a larger job knows this position, where much exists just out of sight and arrives second-hand.\n\nNear the start of the code is a second viewpoint called eye under floor, placed as far below the ground as your eye is above it. It looks up past the shutter and pictures the flowers, and the floor shows that picture only where it is wet, like a window that keeps evaporating. Further down, a clock for the mopping, called work done, stops while the florist turns to face you. The drying carries on without her, so the colour drains away and nothing replaces it.\n\nWatch for the moment the green shoes swing round toward you. A note in the code says, \"She looks up once.\" When her toe taps three times on bare beige floor, that is the politest possible way of saying you are too late. Then the mop moves again, and for a few seconds the shop you cannot enter comes back.",
+  "cues": [
+    {
+      "time_ms": 23520,
+      "end_ms": 26960,
+      "hold_ms": 30880,
+      "line": 496,
+      "line_end": 498,
+      "target": "dahlia",
+      "context": "reading the code would find every dahlia, lily and gladiolus built and standing in that shop, though the"
+    },
+    {
+      "time_ms": 41680,
+      "end_ms": 44880,
+      "hold_ms": 48280,
+      "line": 162,
+      "line_end": 162,
+      "target": "eyeUnderFloor",
+      "context": "start of the code is a second viewpoint called eye under floor, placed as far below the"
+    },
+    {
+      "time_ms": 45280,
+      "end_ms": 46000,
+      "hold_ms": 48280,
+      "line": 160,
+      "line_end": 160,
+      "target": null,
+      "context": "called eye under floor, placed as far below the ground as your eye is"
+    },
+    {
+      "time_ms": 46720,
+      "end_ms": 47200,
+      "hold_ms": 48280,
+      "line": 159,
+      "line_end": 159,
+      "target": "yourEye",
+      "context": "far below the ground as your eye is above it. It looks"
+    },
+    {
+      "time_ms": 52160,
+      "end_ms": 54320,
+      "hold_ms": 57360,
+      "line": 830,
+      "line_end": 830,
+      "target": null,
+      "context": "and pictures the flowers, and the floor shows that picture only where it is wet, like a"
+    },
+    {
+      "time_ms": 59040,
+      "end_ms": 61920,
+      "hold_ms": 64319,
+      "line": 856,
+      "line_end": 856,
+      "target": "workDone",
+      "context": "that keeps evaporating. Further down, a clock for the mopping, called work done, stops while the florist turns"
+    },
+    {
+      "time_ms": 64959,
+      "end_ms": 66960,
+      "hold_ms": 70000,
+      "line": 746,
+      "line_end": 746,
+      "target": null,
+      "context": "florist turns to face you. The drying carries on without her, so the colour drains away"
+    },
+    {
+      "time_ms": 71840,
+      "end_ms": 74640,
+      "hold_ms": 74640,
+      "line": 928,
+      "line_end": 928,
+      "target": null,
+      "context": "it. Watch for the moment the green shoes swing round toward you. A note in the code"
+    },
+    {
+      "time_ms": 74720,
+      "end_ms": 76200,
+      "hold_ms": 78320,
+      "line": 854,
+      "line_end": 854,
+      "target": null,
+      "context": "shoes swing round toward you. A note in the code says, \"She looks up once.\" When"
+    },
+    {
+      "time_ms": 76400,
+      "end_ms": 78320,
+      "hold_ms": 78320,
+      "line": 854,
+      "line_end": 854,
+      "target": null,
+      "context": "note in the code says, \"She looks up once.\" When her toe taps three"
+    },
+    {
+      "time_ms": 78400,
+      "end_ms": 80160,
+      "hold_ms": 86240,
+      "line": 899,
+      "line_end": 905,
+      "target": "TAPS",
+      "context": "says, \"She looks up once.\" When her toe taps three times on bare beige floor, that"
+    }
+  ]
+}

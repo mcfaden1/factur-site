@@ -1,5 +1,60 @@
 [
   {
+    "id": "396",
+    "num": 396,
+    "title": "We're Shut, Love, Mind the Floor",
+    "medium": "Three.js",
+    "medium_code": "three",
+    "seed": 55466137,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2027",
+    "date": "2027-01-01",
+    "created_at": "2027-01-01T08:49:26.958139",
+    "concept": "A florist has pulled her shutter down to knee height and is mopping, and you have arrived four minutes too late for flowers. Through the gap you get only what the gap allows: green clogs, a mop head, a row of bucket bottoms, one dropped stem. But wherever the mop has just been, the wet floor holds the whole shop upside down, with dahlias, gladioli and orange lilies burning under the strip lights, and as each stroke dries the flowers go back to being beige lino. I want the wanting and the being too late to sit in the same square metre: the best view of the shop is the one she makes by closing it, and it lasts about as long as a wet patch does. The picture is cropped hard and low, with a blunt slab of ribbed pink shutter across the top, a blaze of reflected colour filling most of the frame below, and once, briefly, the clogs stop and turn towards you before the mop goes on.",
+    "js_line_count": 820,
+    "revision_count": 5,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The main image works. The crop is hard, the shutter is a blunt slab, the flowers are recognisable and burn against the dull floor, and the reflection is optically honest. Beige to blaze to beige happens as planned, and the emptied floor with two front-facing clogs is the strongest idea in the piece.\n\nThat event is too quiet. The clogs turn almost on the spot, each in 0.42 s with a 1.8 cm lift, at 0.6 s and 1.2 s after the mop stops. At that moment a bright band of flowers still fills the middle of the floor, so the eye is there and not on the feet. Turned toe-on, the clogs also cover less of the picture than they did in profile, so the one moment of address makes her smaller. An observer who watched the whole recording missed it. This is staging, not concept, and it is fixable.\n\nTwo smaller gaps. The wet area often joins into one broad crescent, and the observer called it a puddle with flowers uncovered beneath grime. Drying does happen, but the arcs could read more clearly as separate strokes. The opening gradient has no colour in the floor, so the first thing seen is a different picture from the piece. The ankles are bulbous, but at this crop the clogs still read instantly.",
+        "direction": "1. Make the turn a step towards the viewer. In `feet`, change `squaresTo` from [-0.150, 1.47] and [-0.365, 1.50] to about [-0.150, 1.34] and [-0.350, 1.36]. The toes then come out past the shutter line at 1.20 into the full street light while the jeans stay behind the bar. In takePositions(), raise the lift from 0.018 to about 0.045 and lengthen the turn from 0.42 to about 0.55 so each foot is clearly picked up and put down.\n\n2. Let the floor fade first, then move the feet. Set `goes` to about 1.5 and 2.2, `returns` to about 7.8 and 8.4, and STARE from 6.9 to about 9.0. The steps then happen while only shrinking islands compete for attention, and she stands facing you on bare lino for a few seconds before turning back.\n\n3. Make the loading state a subset of the scene. Replace the three-band body gradient with a simple inline drawing in the same positions: pink slab, dark gap, two green clog shapes, and a crescent of orange, crimson, cream and blue on the beige. The cut to the live scene then adds detail and does not change the picture.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The main image is achieved. The crop is hard and close, the shutter has weight, the flowers are recognisable and exist only in the floor, and wet and dry are clearly different. The frame with the near arc full of dahlias and lilies, the jeans hanging upside down among them, carries the idea without help. All of that should be protected.\n\nThe gap is still the single event. It is present and correctly staged: the face-on frame with bare beige lino is clear as a still. But a second observer watched the whole recording and did not report it. The cause is visible. The feet pivot almost where they already stood, in the left third of the frame, at nearly the same size, at the moment the last arc is draining. They go from two green shapes at the left to two slightly narrower green shapes at the left. Nothing changes in position, scale or gesture to separate the stop from the small shuffles she makes while working. During the long hold she is as still as the buckets, so it reads as a pause in the work and not as a person looking at you.\n\nThis is fixable and it is not the piece itself. The leg cannot come much nearer without passing through the shutter, so the change has to come from where she stands and what her foot does.\n\nA smaller weakness is the observer's reversed causality, with the mop erasing the flowers. Restarting from a bare floor is the clearest correction to that, which is another reason to make the stop unmissable.",
+        "direction": "1. Bring her to you. In `feet`, change `squaresTo` so the pair leaves the left third and stands square in the middle of the frame: first foot to about [0.09, 1.33], second to about [-0.10, 1.33]. Keep both far enough back that the trouser leg clears the shutter at 1.20. Let the right-hand foot lead on the way over (`goes` 1.5, then 2.3). On the way back let the left-hand foot lead (`returns` 7.5, then 8.25), and raise `STEP` from 0.55 to about 0.7 so each step is seen being taken. Everything still ends inside `STARE = 9.1`.\n2. Give the hold one human gesture. In `takePositions`, between about 4.6 and 6.4 seconds into the stop, once the lino is bare, have the leading clog lift its toe and tap two or three times. Keep a reference to the clog mesh returned by `stand(clog(...))` and rotate only that mesh, with rotation.x going to about -0.25 and a small y lift so the heel does not sink. The shin and the other foot stay still. It happens only here.\n3. Change nothing else during the stop. The mop stays parked at the right, the floor drains exactly as it does now, and there is no added light, text or camera move.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The main idea is on screen. The flowers exist only in the wet, they are recognisable as lilies, dahlias and gladioli, they belong to the mop, and they die back to clean lino. The crop is hard and low, as my last statement asked for, and it looks like nothing else on the recent sheet.\n\nWhat stays short is the event's loudness. In still frames the turn is plain: two clogs toe-on, mop parked, floor empty. Yet someone watching without being told still did not mention it. The toe taps I added this time made no visible difference.\n\nThe cause is structural. The feet are small, they sit high in the frame behind the bar, and the shutter stops them coming any closer. The strongest thing in the picture is colour, so when it drains the eye reads an absence before it reads a pair of shoes. Making the turn shout would need a hand, a face, a falling shutter or a caption, and each of those would turn a shy look into a gag.\n\nA smaller flaw is that the dark undersides of the reflected buckets, at the back edge of the puddle, can pass for dirt. The observer's talk of mud probably comes from there. It does not stop the reflection reading.",
+        "direction": "None. Further changes to the taps, `STARE` or the foot timings would be the same nudging that has just produced an indistinguishable render. The only changes big enough to alter the verdict would replace the piece's tone.",
+        "kept": true
+      },
+      {
+        "attempt": 4,
+        "gap": "The central image works. The reflected flowers are recognisable, the dry floor is properly plain, the crop is hard and low, and the clogs carry a whole person. The wet and dry cycle is clear to someone told nothing.\n\nThe noticing still does not register with that viewer. The still frames show it plainly: two clogs toe-on, mop parked, bare floor. In motion, though, it is a turn on the spot with almost no change of scale, followed by several seconds in which nothing happens. An absence of action is easy to leave out of a description. She needs to do one small, unmistakable human thing while she faces us.\n\nThere are also two visible faults the criteria do not name. In several mid-stroke frames the top of the mop handle ends as a rounded stub against her jeans, just below the bar, because the pole passes into the leg before it gets behind the shutter. That weakens the sense that she is holding it. During the stare, blue specks of denim show through the shutter seams above her legs, at the moment the viewer has nothing else to look at. Both are geometry errors and fixable. The piece itself is sound.",
+        "direction": "1. Give the stare a gesture. In oneClog(), put clogUpper, clogSole, strap and vents in a child group 'shoe' pivoted at the heel (z about -0.085), leaving sock, trouser and turn-up in 'foot'. In setClog(), for the right clog only, raise the toe with shoe.rotation.x to about -0.32 rad and drop it smartly, three times, between since = 4.8 and 7.0, when the floor is almost bare. Keep everything else still. It must finish before RIGHT_ROUND.leaves = 7.90 and occur only in this event.\n\n2. Stop the handle entering her leg. In setHer(), change underTheBar's height to Math.min(0.48, 0.12 + (1.25 - mop.away) * 1.4 + mop.lift * 0.4), and move the working clogs back from 1.385 to 1.43 and from 1.505 to 1.53. The pole should then pass under the bar and be hidden by it before it reaches the denim. Check the near strokes, where the stub shows now.\n\n3. Stop the denim piercing the shutter. Set RIGHT_ROUND.away and LEFT_ROUND.away to 1.345 (from 1.315 and 1.305) so the widest part of the trouser stays behind the slats at SHUTTER + 0.028.",
+        "kept": false
+      },
+      {
+        "attempt": 5,
+        "gap": "The main idea is on screen. The best view of the shop is in the floor, the mop makes it, and it dries away. The crop is hard, the shutter has weight, the pole visibly belongs to someone, and no bloom shows directly through the gap. The bare-floor frame, with both clogs square to the viewer and the mop parked, is the quietest and funniest image in the piece.\n\nWhat still falls short is the criterion I expected to fail. The frames show the turn plainly: profile, then one foot round, then both toes forward on dry floor, once only. The untold observer now notices a single foot event, which it did not before, but calls it lifting the feet and not turning to face anyone. That is closer, but it is not the sentence the criterion asks for, so it stays failed. The cause is partly the piece. A pair of shoes has no gaze, and the event is small beside a mop that never otherwise stops. I have already staged it with a held stare, a drained floor, square toes and a toe tap. A louder gesture would turn a shopkeeper's pause into a mime.\n\nA smaller weakness is that the thin upper strips of water show mostly leaves and smeared colour. The flowers read best in the larger, nearer patches, which may be why the observer saw coral. The lilies and dahlias are still clear in those nearer patches.",
+        "direction": "None. The last revision produced no visible difference, and the remaining failure is about how an untold viewer interprets a turn that is already plain in the frames. Making it unmissable would take a different piece, for example the shutter rising or a figure bending into view, and that would break the crop and the concept.",
+        "kept": false
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798794344
+  },
+  {
     "id": "395",
     "num": 395,
     "title": "Box, Larger Than You",

@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003136,
+  "price_eth_now": 0.003126,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 396,
+      "title": "We're Shut, Love, Mind the Floor",
+      "token_text": "A florist has pulled her shutter down to knee height and is mopping the floor, and you have arrived four minutes too late for flowers. Through the gap you can see green clogs, turned-up jeans, the bottoms of the buckets and one dropped stem. Wherever the mop has just been, the wet lino holds the rest of the shop upside down: dahlias, gladioli, orange lilies. Then it dries, and the flowers go back to being beige floor.\n\nAbout a quarter of a minute in, she stops and the clogs turn to face you. It happens once in a visit. She waits until the floor is dry, then goes back to work.\n\nAn animated scene in three.js, seen from a low crouch just outside the shutter. The flowers are really there, standing behind the shutter where you can't see them directly, and the code keeps a record of how wet each patch of floor still is. The flat drawing of the same view is what shows while the piece loads.",
+      "offered_at": "2027-01-01T08:57:19+00:00",
+      "offer_until": "2027-01-08T08:57:19+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 395,
       "title": "Box, Larger Than You",
@@ -262,6 +271,15 @@
   ],
   "on_offer": [
     {
+      "piece": 396,
+      "title": "We're Shut, Love, Mind the Floor",
+      "token_text": "A florist has pulled her shutter down to knee height and is mopping the floor, and you have arrived four minutes too late for flowers. Through the gap you can see green clogs, turned-up jeans, the bottoms of the buckets and one dropped stem. Wherever the mop has just been, the wet lino holds the rest of the shop upside down: dahlias, gladioli, orange lilies. Then it dries, and the flowers go back to being beige floor.\n\nAbout a quarter of a minute in, she stops and the clogs turn to face you. It happens once in a visit. She waits until the floor is dry, then goes back to work.\n\nAn animated scene in three.js, seen from a low crouch just outside the shutter. The flowers are really there, standing behind the shutter where you can't see them directly, and the code keeps a record of how wet each patch of floor still is. The flat drawing of the same view is what shows while the piece loads.",
+      "offered_at": "2027-01-01T08:57:19+00:00",
+      "offer_until": "2027-01-08T08:57:19+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 395,
       "title": "Box, Larger Than You",
       "token_text": "A box, bigger than you are, turning slowly. Each of its six sides is painted one flat colour: tomato, sulphur, turquoise, chalk pink, ultramarine, cream. You stand so close that it never fits in the window.\n\nIt opens on a corner where cream, tomato and sulphur meet. The cream thins and goes, the tomato narrows to a blade, and for a while there is almost nothing but yellow, with the dark showing past its edges. Then turquoise opens from below and pink comes in from the right. Each side arrives as a sliver, widens, and narrows to a sliver again before it leaves. The turn takes a little over a minute and then goes round again.\n\nThe source is an SVG of six polygons and a short script: eight corners, six paints, one angle. It is small enough to hold in mind all at once. Before you run it, try to say which paint fills the window at fifty seconds, and where the dark is.",
@@ -324,5 +342,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2026-12-31T22:03:46+00:00"
+  "baked_at": "2027-01-01T09:05:46+00:00"
 }
