@@ -1,5 +1,48 @@
 [
   {
+    "id": "397",
+    "num": 397,
+    "title": "I've Cleared You Half, Nearly",
+    "medium": "Canvas 2D",
+    "medium_code": "canvas",
+    "seed": 1071921530,
+    "alive": true,
+    "interactive": false,
+    "motion_stops_at_s": null,
+    "year": "2027",
+    "date": "2027-01-02",
+    "created_at": "2027-01-02T05:20:11.833799",
+    "concept": "Bernard has lived alone for eleven years, In\u00e9s moves in on Saturday, and he is at the wardrobe shoving his shirts along the rail to make her a space. We stand with our nose almost in the clothes: no wardrobe, no room, just sleeves and shoulders from edge to edge in tomato check, bowling-shirt turquoise, mustard cord, a loud pineapple print and one dry-cleaning bag, with his forearm coming in to push. One rule runs the whole picture: a garment shows only as much of itself as it has room for, so as he shoves, collars, pockets and pineapples fold away until his whole life is a block of hot, narrow stripes, and then the cloth breathes out and takes some of the gap back. Every shove presses a crease into whatever was under his hand, and the creases stay, so the shirt nearest her side ends up the most crumpled. When her one marigold dress is finally hung in the gap, it is the only thing on the rail with room to face us, until the pineapple sleeve eases back out and comes to rest across it.",
+    "js_line_count": 1073,
+    "revision_count": 3,
+    "best_attempt": 3,
+    "revisions": [
+      {
+        "attempt": 1,
+        "gap": "The staging works. The opening frame is rich and close, the fold rule turns shirts into stripes without looking like scaling or sliding cards, the dress takes the eye at once, and the sleeve across the skirt is a funny, tender ending that reads as a sleeve. Two things fall short. First, the crumpling, which is the piece's memory, looks like image corruption. About 22 primary creases plus branches are pressed into one band of the pineapple shirt, and each one re-smears and re-lights pixels already smeared by the last. The result is torn ribbons and a blurry scrap instead of crushed cotton. The narrow nicks make the silhouette look perforated. Second, the shove reads weakly. The hand drives the cloth for only about half a second each time, then backs off and hovers in clear lilac, so most frames show a hand near the clothes. At contact the fingers vanish behind the sleeve, which looks like fiddling with a cuff. There is also a rendering fault the criteria don't name: overlapped semi-transparent strips double their shadow, leaving comb lines beside the dress for the whole held ending. All three are fixable in the code; the idea and composition are sound.",
+        "direction": "1) Rebuild the creases as pressed cloth. In SHOVES cut pineappleMarks from 4/5/6/7 to about 2/2/3/3 and spread them over more of the shirt's height than the present 270-row band. In pressCrease stop compounding: accumulate displacement and height in per-bolt buffers, then rebuild `worn` from the clean `pressed` copy with one resample and one shading pass, so no crease smears an earlier one. Use fewer, longer, sharper folds radiating from the palm. In leaveMark widen the nick falloff from /7 to about /26 rows and cap g.nick near 8, so the edge buckles instead of serrating. 2) Make the push unmistakable. Raise `takes` from about .45 to about .95 s. Draw hisArm after pineappleSleeve so the palm and fingers sit on top of the cloth. Deepen the edgeAt dent from 46 to about 75 with visible gathers ahead of the fingers. Between shoves let the hand ride back out on the breathing cloth instead of retreating to hand.x = 38. 3) Remove the shadow combing. In letDown and layAlong, draw the shade strips with no 1.5 px overlap, or composite them opaque into an offscreen canvas first. Once the dress is settled, draw dressShade and dressSprite in a single drawImage.",
+        "kept": false
+      },
+      {
+        "attempt": 2,
+        "gap": "The gap is small now, and both failures from attempt 1 have visibly changed. The creases were torn ribbons with a serrated edge. They are now soft, lit folds that branch from where the palm was, swallow part of the print and bend the pineapples, and the shirt's right edge is a gentle wobble. They build up across the shoves and are still there on the last frame, mostly on the sleeve and upper body of the pink shirt, while its neighbours stay comparatively smooth. The push was a tap. It now has a deep hollow under the palm, cloth heaped ahead of the fingertips, and bulging above and below the hand, clearest in the second and fourth shoves. The compression, the bare pause, the dress as the one open garment and the sleeve laid on its near edge all still work. Some things remain imperfect. The hand is slightly mitten-like, a few creases on the sleeve look like star-shaped puckers, and where the sleeve bends, its pineapple crowds the one on the body behind it. None of these breaks the reading or the feeling.",
+        "direction": "None needed. Softening the sleeve puckers or moving one pineapple would be a nudge to something that already reads, and it would put the contact deformation and the creases at risk.",
+        "kept": false
+      },
+      {
+        "attempt": 3,
+        "gap": "The gap is small. The folding rule is visible without explanation: the turquoise shirt goes from a full front with pocket and sleeve to a thin cream-and-teal strip, and it still reads as a shirt. The hand reads at once as a man's hand with weight behind it, which I expected to fail. The dress takes the eye immediately because it is the one large, plain, open shape beside a crowd of pattern. The sleeve lands as the joke and the affection together. Two things are weaker. The creases on the pink shirt are clear at full size but modest at thumbnail size, and some gather near the sleeve's elbow where they compete with the pineapples. The video observer also described the sleeve as the shirt tilting, so the gesture is slightly ambiguous in motion, though the final still is clear: the body hangs straight and only the sleeve is out. Neither breaks the piece, and pushing either further risks scratchy creases or a sleeve that looks theatrical.",
+        "direction": "None needed. Publish this attempt. Deeper creases or a wider sleeve angle would only re-nudge values that already work.",
+        "kept": true
+      }
+    ],
+    "series": "genesis",
+    "has_video": true,
+    "has_docent": true,
+    "has_sync": true,
+    "still_v": 1798868011
+  },
+  {
     "id": "396",
     "num": 396,
     "title": "We're Shut, Love, Mind the Floor",

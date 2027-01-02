@@ -6,10 +6,19 @@
   "contract": "0xA7256A47f1DD7c4bBa7ec8A9CA7D388d9E222B5E",
   "explorer": "https://basescan.org",
   "price_usd": 5.0,
-  "price_eth_now": 0.003174,
+  "price_eth_now": 0.00329,
   "api": "https://api.factur.art/acquire",
   "offer_days": 7,
   "offers": [
+    {
+      "piece": 397,
+      "title": "I've Cleared You Half, Nearly",
+      "token_text": "Bernard has lived alone for eleven years. Inés moves in on Saturday, and he is shoving his shirts along the rail to make her a space. We stand with our nose almost in the clothes: mustard cord, tomato check, office stripe, bowling-shirt turquoise, one still in the dry-cleaner's bag, green plaid, his mother's rust knit, a deckchair stripe and a loud pink shirt covered in pineapples.\n\nA garment shows only as much of itself as it has room for. As he pushes, collars, pockets and pineapples fold away into narrow stripes, and after each shove the cloth takes some of the gap back. His hand leaves creases in the shirts nearest her side, and they stay. Before the last push he hesitates. Then her one marigold dress is hung in the gap, and a pineapple sleeve drifts out and comes to rest on its skirt.\n\nThe piece is animated, drawn on a square canvas in plain JavaScript. It plays for about half a minute and then holds still. A tap irons everything and starts again. In the code, each row of cloth is a curve that bends more tightly to lose width, the shirts are joined by springs, and every crease is added to the cloth's memory. The shirts are listed in the order he would reach for them, each with a few words about where it came from.",
+      "offered_at": "2027-01-02T05:30:39+00:00",
+      "offer_until": "2027-01-09T05:30:39+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
     {
       "piece": 396,
       "title": "We're Shut, Love, Mind the Floor",
@@ -271,6 +280,15 @@
   ],
   "on_offer": [
     {
+      "piece": 397,
+      "title": "I've Cleared You Half, Nearly",
+      "token_text": "Bernard has lived alone for eleven years. Inés moves in on Saturday, and he is shoving his shirts along the rail to make her a space. We stand with our nose almost in the clothes: mustard cord, tomato check, office stripe, bowling-shirt turquoise, one still in the dry-cleaner's bag, green plaid, his mother's rust knit, a deckchair stripe and a loud pink shirt covered in pineapples.\n\nA garment shows only as much of itself as it has room for. As he pushes, collars, pockets and pineapples fold away into narrow stripes, and after each shove the cloth takes some of the gap back. His hand leaves creases in the shirts nearest her side, and they stay. Before the last push he hesitates. Then her one marigold dress is hung in the gap, and a pineapple sleeve drifts out and comes to rest on its skirt.\n\nThe piece is animated, drawn on a square canvas in plain JavaScript. It plays for about half a minute and then holds still. A tap irons everything and starts again. In the code, each row of cloth is a curve that bends more tightly to lose width, the shirts are joined by springs, and every crease is added to the cloth's memory. The shirts are listed in the order he would reach for them, each with a few words about where it came from.",
+      "offered_at": "2027-01-02T05:30:39+00:00",
+      "offer_until": "2027-01-09T05:30:39+00:00",
+      "status": "for_sale",
+      "price_usd": 5.0
+    },
+    {
       "piece": 396,
       "title": "We're Shut, Love, Mind the Floor",
       "token_text": "A florist has pulled her shutter down to knee height and is mopping the floor, and you have arrived four minutes too late for flowers. Through the gap you can see green clogs, turned-up jeans, the bottoms of the buckets and one dropped stem. Wherever the mop has just been, the wet lino holds the rest of the shop upside down: dahlias, gladioli, orange lilies. Then it dries, and the flowers go back to being beige floor.\n\nAbout a quarter of a minute in, she stops and the clogs turn to face you. It happens once in a visit. She waits until the floor is dry, then goes back to work.\n\nAn animated scene in three.js, seen from a low crouch just outside the shutter. The flowers are really there, standing behind the shutter where you can't see them directly, and the code keeps a record of how wet each patch of floor still is. The flat drawing of the same view is what shows while the piece loads.",
@@ -342,5 +360,5 @@
       "at": "2026-12-03T17:58:01+00:00"
     }
   ],
-  "baked_at": "2027-01-01T22:22:19+00:00"
+  "baked_at": "2027-01-02T05:33:33+00:00"
 }
